@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { AnimatePresence, motion } from 'framer-motion';
 import { Compass, Clock, BarChart, ChevronLeft, CheckCircle, PlayCircle } from 'lucide-react';
 
 // --- MOCK DATA ---

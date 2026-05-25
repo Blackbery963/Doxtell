@@ -73,7 +73,7 @@ export default function Lightbox({ item, onClose }) {
       initial={{ opacity: 0 }}
       animate={{ opacity: 1, transition: { duration: 0.25 } }}
       exit={{ opacity: 0, transition: { duration: 0.2 } }}
-      className="fixed inset-0 z-[100] flex overflow-hidden bg-black/95"
+      className="fixed inset-0 z-100 flex overflow-hidden bg-black/95"
     >
       {/* ── Media area ── */}
       <motion.div
@@ -104,7 +104,7 @@ export default function Lightbox({ item, onClose }) {
               <img
                 src={currentMedia?.url}
                 alt={item.title}
-                className="max-w-full max-h-full rounded-sm object-contain select-none"
+                className="max-w-full max-h-full rounded-sm object-contain select-none "
                 style={{ maxHeight: 'calc(100vh - 80px)' }}
               />
             )}
@@ -168,7 +168,7 @@ export default function Lightbox({ item, onClose }) {
         {showInfo && (
           <>
             <motion.div
-              className="md:hidden absolute inset-0 z-[109]"
+              className="md:hidden absolute inset-0 z-109"
               initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
               onClick={() => setShowInfo(false)}
             />
@@ -177,7 +177,7 @@ export default function Lightbox({ item, onClose }) {
               animate={isMobile ? { y: 0, opacity: 1 } : { x: 0, opacity: 1 }}
               exit={isMobile ? { y: '100%', opacity: 0 } : { x: '100%', opacity: 0 }}
               transition={{ duration: 0.4, ease: [0.25, 0.46, 0.45, 0.94] }}
-              className="fixed z-[110] bg-white dark:bg-zinc-950 flex flex-col bottom-0 left-0 right-0 h-[72vh] rounded-t-2xl md:static md:h-full md:rounded-none md:w-[380px] md:border-l md:border-zinc-800/60"
+              className="fixed z-110 bg-white dark:bg-zinc-950 flex flex-col bottom-0 left-0 right-0 h-[72vh] rounded-t-2xl md:static md:h-full md:rounded-none md:w-95 md:border-l md:border-zinc-800/60"
             >
               <div className="flex items-center justify-between px-6 py-4 border-b border-zinc-100 dark:border-zinc-800/60">
                 <span className="text-xs font-semibold text-zinc-500 uppercase">Details</span>
@@ -225,3 +225,4 @@ export default function Lightbox({ item, onClose }) {
     </motion.div>
   );
 }
+

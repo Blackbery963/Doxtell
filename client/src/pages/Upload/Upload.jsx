@@ -207,6 +207,14 @@ const Upload = () => {
         toast.error("Every masterpiece needs a title!");
         return;
       }
+      
+      const price = Number(formData.price);
+      // If marked for sale, price must be greater than zero
+
+      if(formData.isForSale && (!price || price <= 0) ){
+        toast.error("Please set a valid price for your creation. Price must be greater than zero.");
+        return;
+      }
 
       // Open progress modal
       setUploadProgress({

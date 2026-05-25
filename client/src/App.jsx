@@ -55,6 +55,7 @@ import StorePage from "./pages/Store/Store";
 import OrderDashboard from "./pages/OrderDashboard/OrderDashboard";
 import NotificationsPage from "./pages/Notification/Notification";
 import CartDashboard from "./pages/CartDashboard/CartDashboard";
+import CommunityHub from "./pages/Community/CommunityHub";
 
 // ─── Connection quality check ─────────────────────────────────────────────────
 // Pings a tiny resource and measures round-trip time.
@@ -106,7 +107,7 @@ export default function App() {
 
   useEffect(() => {
     // Run once on mount
-    checkConnection();
+    // checkConnection();
 
     // Browser online/offline events
     const handleOnline  = () => checkConnection(); // re-ping, don't trust the event alone
@@ -200,7 +201,7 @@ export default function App() {
         <Route path="/community"                element={<Community/>}/>
         <Route path="/community/create"         element={<CreateCommunityPage/>}/>
         <Route path="/community/dashboard"      element={<CommunityDashboard/>}/>
-
+        <Route path="/community/hub"            element={<CommunityHub/>}/>
 
         {/* for store page */}
         <Route path="/artstore"                 element={<StorePage/>}/>

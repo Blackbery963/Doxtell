@@ -10,6 +10,7 @@ import {
   Flame,
   HeartHandshake,
   Images,
+  Store,
 } from "lucide-react";
 
 import {
@@ -21,7 +22,7 @@ import { useTheme } from "../../../context/Theme.context";
 const mainNavItems = [
   { id: "explore",    label: "Explore",    icon: Compass,     path: "/" },
   { id: "search",     label: "Search",     icon: Search,      path: "/search" },
-  { id: "artstore",   label: "Art Store",  icon: ShoppingBag, path: "/artstore" },
+  { id: "artstore",   label: "Art Store",  icon: Store,       path: "/artstore" },
   { id: "artist",     label: "Artist",     icon: UserPlus,    path: "/discover-artist" },
   { id: "diary",      label: "Diary",      icon: Album,       path: "/journal" },
 ];

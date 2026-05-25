@@ -52,9 +52,10 @@ const mediaSchema = new Schema({
     status: { type: String, enum: ["draft", "published"], default: "published" },
     
     forSale: { type: Boolean, default: false },
+
     price: {
         type: Number,
-        min: 0, //price can't be negative
+        min: 1, //price can't be zero or negative if its for sale 
         required: function() { return this.forSale === true; }
     },
     stocks:{
@@ -63,6 +64,7 @@ const mediaSchema = new Schema({
         required: function() {return this.forSale === true;
         }
     },
+    
     currency: { 
         type: String, 
         enum: ["USD", "INR", "EUR", "GBP"], // Added strict currency enforcement

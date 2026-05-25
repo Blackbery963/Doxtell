@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { motion, AnimatePresence } from 'framer-motion';
+import { AnimatePresence, motion } from 'framer-motion';
 import {
   Home, Users, Medal, Blocks, Star, Calendar, Menu, X,
   ChevronRight, Trophy, Clock, ArrowRight, Heart, BookOpen,
@@ -8,9 +8,9 @@ import {
   Plus
 } from 'lucide-react';
 import Logo from "../../assets/Logo.jpeg";
-import ArticlesFeed from '../../components/communityComponents/article';
-import GuidesFeed from '../../components/communityComponents/guide';
-import ResearchFeed from '../../components/communityComponents/research';
+import ArticlesFeed from '../../components/communityComponents/ResourceComponents/article';
+import GuidesFeed from '../../components/communityComponents/ResourceComponents/guide';
+import ResearchFeed from '../../components/communityComponents/ResourceComponents/research';
 
 // === MOCK DATA ===
 const featuredCommunities = [
@@ -37,104 +37,7 @@ const spotlightData = {
   work2: "https://images.pexels.com/photos/1988686/pexels-photo-1988686.jpeg"
 };
 
-const researchPapers = [
-  {
-    id: 1,
-    title: "The Science of Color Theory in Digital Art",
-    author: "Dr. Marcus Chen",
-    readTime: "12 min",
-    category: "Theory",
-    excerpt: "Exploring how color psychology impacts visual hierarchy and emotional resonance in digital compositions.",
-    image: "https://images.pexels.com/photos/2537090/pexels-photo-2537090.jpeg",
-    date: "Oct 15, 2026"
-  },
-  {
-    id: 2,
-    title: "Neural Networks & Creative AI Systems",
-    author: "Prof. Sarah Nakamura",
-    readTime: "18 min",
-    category: "Technology",
-    excerpt: "Deep dive into how AI is revolutionizing the creative process and shaping future artistic workflows.",
-    image: "https://images.pexels.com/photos/3862633/pexels-photo-3862633.jpeg",
-    date: "Oct 12, 2026"
-  },
-  {
-    id: 3,
-    title: "Composition Dynamics: A Mathematical Approach",
-    author: "James Wilson",
-    readTime: "14 min",
-    category: "Technique",
-    excerpt: "Understanding the geometric principles that make compositions visually compelling and balanced.",
-    image: "https://images.pexels.com/photos/3097427/pexels-photo-3097427.jpeg",
-    date: "Oct 8, 2026"
-  }
-];
 
-const guides = [
-  {
-    id: 1,
-    title: "Mastering Professional Lighting Techniques",
-    author: "Alex Rivera",
-    readTime: "18 min",
-    category: "Technique",
-    excerpt: "Step-by-step breakdown of professional lighting techniques used in AAA game development and film.",
-    image: "https://images.pexels.com/photos/3945683/pexels-photo-3945683.jpeg",
-    date: "Oct 14, 2026"
-  },
-  {
-    id: 2,
-    title: "Building Your Creative Portfolio: Complete Guide",
-    author: "Sophie Laurent",
-    readTime: "22 min",
-    category: "Career",
-    excerpt: "Strategies for curating, presenting, and marketing your artwork to industry professionals.",
-    image: "https://images.pexels.com/photos/3561339/pexels-photo-3561339.jpeg",
-    date: "Oct 10, 2026"
-  },
-  {
-    id: 3,
-    title: "Digital Painting Workflow Optimization",
-    author: "Marcus Rodriguez",
-    readTime: "16 min",
-    category: "Workflow",
-    excerpt: "Proven techniques to streamline your painting process and increase productivity without sacrificing quality.",
-    image: "https://images.pexels.com/photos/2693857/pexels-photo-2693857.jpeg",
-    date: "Oct 6, 2026"
-  }
-];
-
-const articles = [
-  {
-    id: 1,
-    title: "The Evolution of Digital Illustration Trends in 2026",
-    author: "Luna Wei",
-    readTime: "8 min",
-    category: "Trends",
-    excerpt: "Analysis of emerging styles and techniques shaping the future of digital art in the current creative landscape.",
-    image: "https://images.pexels.com/photos/3587620/pexels-photo-3587620.jpeg",
-    date: "Oct 16, 2026"
-  },
-  {
-    id: 2,
-    title: "Community Spotlight: Female Digital Artists Making Waves",
-    author: "David Chen",
-    readTime: "10 min",
-    category: "Community",
-    excerpt: "Celebrating the remarkable achievements and contributions of women artists in the digital space.",
-    image: "https://images.pexels.com/photos/3807517/pexels-photo-3807517.jpeg",
-    date: "Oct 13, 2026"
-  },
-  {
-    id: 3,
-    title: "From Traditional to Digital: A Career Transition Guide",
-    author: "Elena Volkova",
-    readTime: "11 min",
-    category: "Career",
-    excerpt: "Insights from artists who successfully transitioned from traditional mediums to digital platforms.",
-    image: "https://images.pexels.com/photos/2696299/pexels-photo-2696299.jpeg",
-    date: "Oct 9, 2026"
-  }
-];
 
 const eventsData = [
   { date: "24", month: "OCT", title: "Global Sketch Meet", time: "18:00 GMT • Live" },
@@ -146,7 +49,6 @@ const MobileSidebar = ({ isOpen, setIsOpen }) => {
   const navItems = [
     { icon: Home, label: "Home", to: "/", active: true },
     { icon: Users, label: "Communities", to: "/Community/Hub" },
-    { icon: Medal, label: "Challenges", to: "/Community/Challenges/Hub" },
     { icon: Blocks, label: "Resources", to: "/Community/Resources/Hub" },
   ];
 
@@ -255,7 +157,6 @@ const DesktopSidebar = () => {
   const navItems = [
     { icon: Home, label: "Home", to: "/", active: true },
     { icon: Users, label: "Communities", to: "/Community/Hub" },
-    { icon: Medal, label: "Challenges", to: "/Community/Challenges/Hub" },
     { icon: Blocks, label: "Resources", to: "/Community/Resources/Hub" },
   ];
 
@@ -420,6 +321,7 @@ const Community = () => {
             </motion.div>
           </div>
         </div>
+        
       </nav>
 
       {/* Mobile Sidebar */}

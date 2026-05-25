@@ -395,7 +395,7 @@
 
 
 import React, { useState, useEffect, useRef } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { AnimatePresence } from 'framer-motion';
 import { 
   Users, Settings, Image as ImageIcon, Search, Menu, X, Heart, MessageCircle, MapPin, Send, 
   Paperclip, Smile, MoreVertical, Shield, Globe, Lock, Edit3, Check, XCircle, FileText, Map, Palette, Camera,

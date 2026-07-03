@@ -15,13 +15,13 @@ import {
 // Your existing FAQ data
 const faqSections = [
   {
-    title: "Getting to Know Painters' Diary",
+    title: "Getting to Know Hearthen",
     questions: [
-      { q: "What is Painters' Diary?", a: "Painters' Diary is an art-focused platform for artists to share their work, maintain a visual diary, and collaborate with other creatives. It's designed to foster a supportive community where artists can showcase their portfolios, document their creative process, and connect with like-minded individuals." },
-      { q: "Who can join Painters' Diary?", a: "Any artist from anywhere in the world can join, whether you’re a painter, illustrator, digital artist, sculptor, photographer, or creator of any kind. We welcome beginners, hobbyists, and professionals alike." },
-      { q: "Do I need to be a professional artist to join?", a: "No, absolutely not! Painters' Diary is open to artists at all levels, from beginners exploring their creativity to seasoned professionals. Our goal is to create an inclusive space for everyone passionate about art." },
-      { q: "How do I sign up for Painters' Diary?", a: "Signing up is easy! Click on the 'Sign Up' button on our homepage, provide your email address, create a username and password, and verify your email. You can also sign up using Google or Apple accounts for quicker access." },
-      { q: "Is Painters' Diary free to use?", a: "Yes, all core features of Painters' Diary are free, including uploading artwork, maintaining a diary, and basic collaborations. We may introduce premium features in the future for enhanced tools, but the essentials will always remain free." },
+      { q: "What is Hearthen?", a: "Hearthen is an art-focused platform for artists to share their work, maintain a visual diary, and collaborate with other creatives. It's designed to foster a supportive community where artists can showcase their portfolios, document their creative process, and connect with like-minded individuals." },
+      { q: "Who can join Hearthen?", a: "Any artist from anywhere in the world can join, whether you’re a painter, illustrator, digital artist, sculptor, photographer, or creator of any kind. We welcome beginners, hobbyists, and professionals alike." },
+      { q: "Do I need to be a professional artist to join?", a: "No, absolutely not! Hearthen is open to artists at all levels, from beginners exploring their creativity to seasoned professionals. Our goal is to create an inclusive space for everyone passionate about art." },
+      { q: "How do I sign up for Hearthen?", a: "Signing up is easy! Click on the 'Sign Up' button on our homepage, provide your email address, create a username and password, and verify your email. You can also sign up using Google or Apple accounts for quicker access." },
+      { q: "Is Hearthen free to use?", a: "Yes, all core features of Hearthen are free, including uploading artwork, maintaining a diary, and basic collaborations. We may introduce premium features in the future for enhanced tools, but the essentials will always remain free." },
       { q: "Can I follow other artists?", a: "Yes, following artists is a great way to stay inspired and engaged. Follow your favorite creators and receive updates on their latest works, diary entries, and collaborations directly in your feed." }
     ]
   },
@@ -71,8 +71,8 @@ const faqSections = [
   {
     title: "Policies and Guidelines",
     questions: [
-      { q: "What content is allowed on Painters' Diary?", a: "We allow original artwork, sketches, and creative content. Prohibited: Hate speech, explicit violence, or non-artistic spam. All uploads must comply with copyright laws." },
-      { q: "How does Painters' Diary handle copyright issues?", a: "Users must upload only their own work or with permission. We use automated tools to detect infringements and respond to DMCA notices promptly." },
+      { q: "What content is allowed on Hearthen?", a: "We allow original artwork, sketches, and creative content. Prohibited: Hate speech, explicit violence, or non-artistic spam. All uploads must comply with copyright laws." },
+      { q: "How does Hearthen handle copyright issues?", a: "Users must upload only their own work or with permission. We use automated tools to detect infringements and respond to DMCA notices promptly." },
       { q: "What happens if my content is reported?", a: "Reports are reviewed by moderators. If violated, content may be removed, and repeated offenses could lead to account suspension." }
     ]
   },
@@ -118,7 +118,7 @@ export default function FAQs() {
                 <ImageIcon className="w-5 h-5 text-white dark:text-black" />
               </div>
               <span className="text-xl font-black tracking-tight text-zinc-900 dark:text-white font-Eagle">
-                Painters' Diary
+                Hearthen
               </span>
             </Link>
 
@@ -183,7 +183,7 @@ export default function FAQs() {
             Frequently Asked Questions
           </h1>
           <p className='text-lg text-zinc-600 dark:text-zinc-400 leading-relaxed'>
-            Everything you need to know about navigating and making the most out of your Painters' Diary experience.
+            Everything you need to know about navigating and making the most out of your Hearthen experience.
           </p>
         </motion.div>
       </section>

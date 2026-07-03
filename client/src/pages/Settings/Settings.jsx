@@ -169,7 +169,7 @@ const Settings = () => {
   };
 
   return (
-    <div className="min-h-screen bg-zinc-50 dark:bg-black transition-colors duration-300 relative">
+    <div className="min-h-screen  bg-zinc-50 dark:bg-black transition-colors duration-300 relative">
       <Toaster position='top-center' richColors theme='system'/>
       
       {/* --- HEADER --- */}
@@ -177,7 +177,7 @@ const Settings = () => {
         <div className="max-w-2xl mx-auto px-4 h-16 flex items-center justify-between">
           <Link to="/" className="flex items-center gap-3">
             <span className="font-bold text-lg tracking-tight text-zinc-900 dark:text-white font-Eagle">
-              Painters' Diary
+              Hearthen
             </span>
           </Link>
           
@@ -284,7 +284,7 @@ const Settings = () => {
         <div className="rounded-2xl overflow-hidden shadow-sm border border-zinc-200 dark:border-zinc-800">
           <SettingItem icon={LifeBuoy} label="Help Center" to="/help" />
           <SettingItem icon={HelpCircle} label="FAQs" to="/faqs" />
-          <SettingItem icon={Info} label="About Painters' Diary" to="/about" />
+          <SettingItem icon={Info} label="About Hearthen" to="/about" />
         </div>
 
         {/* LEGAL */}

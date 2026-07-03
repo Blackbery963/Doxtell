@@ -56,6 +56,8 @@ import OrderDashboard from "./pages/OrderDashboard/OrderDashboard";
 import NotificationsPage from "./pages/Notification/Notification";
 import CartDashboard from "./pages/CartDashboard/CartDashboard";
 import CommunityHub from "./pages/Community/CommunityHub";
+import InsightHub from "./pages/Insights/InsightHub"
+import CreateInsight from "./pages/Insights/CreateInsight"
 
 // ─── Connection quality check ─────────────────────────────────────────────────
 // Pings a tiny resource and measures round-trip time.
@@ -203,6 +205,9 @@ export default function App() {
         <Route path="/community/dashboard"      element={<CommunityDashboard/>}/>
         <Route path="/community/hub"            element={<CommunityHub/>}/>
 
+
+        <Route path="/insights/hub"             element={<InsightHub/>}/>
+        <Route path="/insights/create"          element={<CreateInsight/>}/>
         {/* for store page */}
         <Route path="/artstore"                 element={<StorePage/>}/>
         <Route path="/order-dashboard"          element={<OrderDashboard/>}/>

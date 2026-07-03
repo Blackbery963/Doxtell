@@ -15,7 +15,7 @@ export const createDiary = async (req, res) => {
     const {
       diaryType,
       title,
-      description,
+      description, 
       vibe,
       location,
       weather,

@@ -290,7 +290,7 @@ const ResetPassword = () => {
             <div className="bg-[#1f7d53] p-1 rounded-lg h-10 w-10 flex items-center justify-center overflow-hidden">
               <img src={logo} alt="Logo" className="rounded-lg" />
             </div>
-            <span className="text-xl font-bold tracking-wide font-Eagle">Painters' Diary</span>
+            <span className="text-xl font-bold tracking-wide font-Eagle">Hearthen</span>
           </div>
           <h1 className="text-2xl lg:text-5xl font-bold text-center lg:text-left leading-tight">
             Account <span className="text-[#1f7d53]">Recovery</span>

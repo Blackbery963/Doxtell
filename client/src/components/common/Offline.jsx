@@ -178,7 +178,7 @@ export default function OfflinePage({ status = "offline", onRetry }) {
         </motion.div>
 
         <p className="text-neutral-400 dark:text-white/20 text-xs mt-8 font-medium">
-          Painters' Diary
+          Hearthen
         </p>
       </div>
     </>

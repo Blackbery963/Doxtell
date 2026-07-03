@@ -1,4 +1,4 @@
-// // glass.js — shared design tokens for the Painters' Diary glass system
+// // glass.js — shared design tokens for the Hearthen glass system
 // // Import this in both Header.jsx and Sidebar.jsx
 
 // // ─── The one shell class used by every floating panel ────────────────────────

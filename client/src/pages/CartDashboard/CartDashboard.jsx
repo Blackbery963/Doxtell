@@ -77,7 +77,7 @@ export default function MultiArtistInquiryPage() {
             <span className="text-white dark:text-zinc-900 font-bold text-lg">P</span>
           </div>
           <span className="font-bold text-lg tracking-tight hidden sm:block" style={{ fontFamily: "'Quicksand', sans-serif" }}>
-            Painters' Diary
+            Hearthen
           </span>
         </Link>
         

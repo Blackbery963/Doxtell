@@ -55,7 +55,7 @@ const mediaSchema = new Schema({
 
     price: {
         type: Number,
-        min: 1, //price can't be zero or negative if its for sale 
+        min: 0, //price can't be zero or negative if its for sale 
         required: function() { return this.forSale === true; }
     },
     stocks:{

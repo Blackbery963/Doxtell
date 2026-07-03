@@ -11,7 +11,7 @@ const MOCK_USER = {
   nickname: "Black",
   isVerified: true,
   profession: "Hobbyist",
-  bio: "Founder and CEO of Painters' Diary",
+  bio: "Founder and CEO of Hearthen",
   stats: { following: 6, followers: 1, posts: 16 },
   location: "Siliguri, West Bengal, India",
   joined: "March 2026",
@@ -21,7 +21,7 @@ const MOCK_USER = {
 };
 
 export default function Profile() {
-  const [activeTab, setActiveTab] = useState('artworks');
+  // const [activeTab, setActiveTab] = useState('artworks');
 
   return (
     // Dynamic background and text colors for light/dark mode

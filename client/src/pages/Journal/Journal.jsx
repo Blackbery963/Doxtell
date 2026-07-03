@@ -100,7 +100,7 @@ const JournalPage = () => {
                   <img src={Logo} alt="Logo" className="w-full h-full object-cover" />
                 </div>
                 <h1 className="text-lg font-semibold tracking-tight font-Eagle">
-                  Painters' Diary
+                  Hearthen
                 </h1>
               </Link>
             </div>

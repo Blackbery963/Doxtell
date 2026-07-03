@@ -191,7 +191,7 @@ const Signup = () => {
             transition={{ delay: 0.3 }}
             className="text-2xl font-bold font-Eagle tracking-wide shadow-black drop-shadow-lg"
           >
-            Painters' Diary
+            Hearthen
           </motion.h1>
         </div>
       </div>
@@ -208,7 +208,7 @@ const Signup = () => {
             <div className="bg-[#1f7d53] p-1 rounded-lg h-10 w-10 flex items-center justify-center overflow-hidden">
               <img src={logo} alt="Logo" className='rounded-lg' />
             </div>
-            <span className="text-xl font-bold tracking-wide font-Eagle">Painters' Diary</span>
+            <span className="text-xl font-bold tracking-wide font-Eagle">Hearthen</span>
           </div>
           <div className="max-w-md">
             <h1 className="text-5xl font-bold leading-tight mb-6">
@@ -219,7 +219,7 @@ const Signup = () => {
             </p>
           </div>
           <div className="text-sm text-gray-400">
-            © 2025 Painters' Diary. All rights reserved.
+            © 2025 Hearthen. All rights reserved.
           </div>
         </div>
       </div>

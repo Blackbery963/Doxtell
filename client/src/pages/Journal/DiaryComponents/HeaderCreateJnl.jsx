@@ -20,7 +20,7 @@ const Header = ({ isCreating, startNewCreation, isMobileMenuOpen, setIsMobileMen
               <img src={Logo} alt="" />
             </div>
             <h1 className="text-lg dark:text-gray-100 text-gray-800  font-semibold tracking-tight font-Eagle">
-              Painters' Diary
+              Hearthen
             </h1>
           </Link>
         </div>

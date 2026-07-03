@@ -35,7 +35,7 @@ function About() {
               Archive. Connect. <span className="italic text-zinc-400">Create.</span>
             </h1>
             <p className="text-sm md:text-base text-zinc-500 dark:text-zinc-400 max-w-xl mx-auto leading-relaxed">
-              Painters' Diary is a digital sanctuary for the modern artist. We strip away the noise of social media to focus on what matters: the integrity of your work and the depth of your process.
+              Hearthen is a digital sanctuary for the modern artist. We strip away the noise of social media to focus on what matters: the integrity of your work and the depth of your process.
             </p>
           </motion.div>
         </section>
@@ -173,7 +173,7 @@ function About() {
         <div className="max-w-6xl mx-auto px-4 flex flex-col md:flex-row justify-between items-center gap-4">
           <div className="flex items-center gap-2 opacity-50">
             <div className="w-4 h-4 bg-black dark:bg-white rounded-sm"></div>
-            <span className="text-xs font-bold text-zinc-600 dark:text-zinc-400">Painters' Diary © 2025</span>
+            <span className="text-xs font-bold text-zinc-600 dark:text-zinc-400">Hearthen © 2025</span>
           </div>
           <div className="flex gap-6">
              <Link to="/Legal/Privacy" className="text-[10px] uppercase font-bold text-zinc-400 hover:text-black dark:hover:text-white transition-colors">Privacy</Link>

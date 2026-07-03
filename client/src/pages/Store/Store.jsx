@@ -172,7 +172,7 @@
 //               <img src={Logo} alt="" />
 //             </div>
 //             <span className="font-extrabold text-lg tracking-tight hidden sm:block font-Eagle">
-//               Painters' Diary
+//               Hearthen
 //             </span>
 //           </Link>
           
@@ -669,7 +669,7 @@ export default function StorePage() {
               <img src={Logo} alt="Logo" />
             </div>
             <span className="font-extrabold text-lg tracking-tight hidden sm:block font-Eagle">
-              Painters' Diary
+              Hearthen
             </span>
           </Link>
           <div className="flex items-center gap-4 md:gap-6">

@@ -6,7 +6,7 @@ export default function ProtectedRoute() {
 
     if(loading){
         return <div>
-            Painters' Diary Loading ...  </div>
+            Hearthen Loading ...  </div>
     }
 
     if(!accessToken){

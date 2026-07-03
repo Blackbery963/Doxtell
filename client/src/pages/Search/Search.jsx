@@ -123,7 +123,7 @@ const SearchPage = () => {
         {/* Top Navigation */}
         <div className="absolute top-0 left-0 w-full p-6 flex justify-between items-center z-20">
             <Link to="/" className="text-xl font-bold tracking-tight text-white drop-shadow-md font-Eagle">
-              Painters' Diary
+              Hearthen
             </Link>
             <Link to="/account">
                <div className="w-9 h-9 rounded-full border-2 border-white/30 overflow-hidden hover:border-white transition-colors">

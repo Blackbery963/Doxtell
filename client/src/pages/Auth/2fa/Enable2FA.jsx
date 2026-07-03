@@ -358,7 +358,7 @@ export default function Enable2FA() {
               <div className="bg-[#1f7d53] p-0.5 rounded-lg flex h-8 w-8 items-center justify-center">
                 <img className=" h-fit w-fit rounded-lg" src={Logo} alt="" />
               </div>
-              <span className="text-xl font-bold text-gray-900 dark:text-white tracking-wide font-Eagle">Painters' Diary</span>
+              <span className="text-xl font-bold text-gray-900 dark:text-white tracking-wide font-Eagle">Hearthen</span>
             </div>
           </Link>
           <div className="flex items-center gap-5 text-gray-600 dark:text-gray-400">
@@ -396,7 +396,7 @@ export default function Enable2FA() {
                 {step === 3 && "You're Protected"}
               </h2>
               <p className="text-gray-500 dark:text-white/40 text-[13px] mt-1.5">
-                {step === 1 && "Secure your Painters' Diary account with TOTP"}
+                {step === 1 && "Secure your Hearthen account with TOTP"}
                 {step === 2 && "Open your authenticator app and scan the code below"}
                 {step === 3 && "Two-factor authentication is now active on your account"}
               </p>

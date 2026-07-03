@@ -9,7 +9,7 @@ const TermsAndConditions = () => {
   const legalText = [
     {
       title: "ARTICLE I: RECITALS AND DEFINITIONS",
-      content: `1.1 PREAMBLE. This Terms of Service Agreement (hereinafter referred to as the "Agreement") is a master agreement between Painters' Diary ("Service Provider", "Us", "We") and the entity or individual ("Subscriber", "User", "You") accessing the proprietary digital ecosystem. 
+      content: `1.1 PREAMBLE. This Terms of Service Agreement (hereinafter referred to as the "Agreement") is a master agreement between Hearthen ("Service Provider", "Us", "We") and the entity or individual ("Subscriber", "User", "You") accessing the proprietary digital ecosystem. 
 
 1.2 DEFINITIONS. 
 (a) "Constructive Notice" implies knowledge of a fact presumed by law to have been acquired, irrespective of actual knowledge.

@@ -104,7 +104,7 @@ const Login = () => {
             transition={{ delay: 0.3 }}
             className="text-2xl font-bold font-Eagle tracking-wide drop-shadow-md"
           >
-            Painters' Diary
+            Hearthen
           </motion.h1>
         </div>
       </div>
@@ -122,7 +122,7 @@ const Login = () => {
             <div className="bg-[#1f7d53] p-1 rounded-lg h-10 w-10 flex items-center justify-center overflow-hidden">
               <img src={logo} alt="Logo" className='rounded-lg' />
             </div>
-            <span className="text-xl font-bold tracking-wide font-Eagle">Painters' Diary</span>
+            <span className="text-xl font-bold tracking-wide font-Eagle">Hearthen</span>
           </div>
 
           <div className="max-w-md">
@@ -135,7 +135,7 @@ const Login = () => {
           </div>
           
           <div className="text-sm text-gray-400 font-Quicksand">
-            © 2025 Painters' Diary.
+            © 2025 Hearthen.
           </div>
         </div>
       </div>

@@ -87,7 +87,7 @@ const MobileSidebar = ({ isOpen, setIsOpen }) => {
               <div className="w-8 h-8 rounded-lg overflow-hidden border border-zinc-200 dark:border-zinc-800">
                 <img src={Logo} alt="Logo" className="w-full h-full object-cover" />
               </div>
-              <span className="font-bold text-lg tracking-tight font-serif">Painters' Diary</span>
+              <span className="font-bold text-lg tracking-tight font-serif">Hearthen</span>
             </Link>
             <motion.button
               whileHover={{ rotate: 90 }}
@@ -294,7 +294,7 @@ const Community = () => {
             <div className="w-8 h-8 rounded-lg overflow-hidden border border-zinc-200 dark:border-zinc-800">
               <img src={Logo} alt="Logo" className="w-full h-full object-cover" />
             </div>
-            <span className="font-bold text-lg tracking-tight font-serif">Painters' Diary</span>
+            <span className="font-bold text-lg tracking-tight font-serif">Hearthen</span>
           </Link>
 
           {/* Search Bar */}
@@ -647,7 +647,7 @@ const Community = () => {
 
             {/* FOOTER */}
             <div className="text-xs text-zinc-500 space-y-2">
-              <p className="font-medium">© 2026 Painters' Diary</p>
+              <p className="font-medium">© 2026 Hearthen</p>
               <p className="flex items-center gap-1">
                 Crafted with <Heart size={12} className="text-red-500 fill-current" /> for Creative Minds
               </p>

@@ -61,7 +61,7 @@ function StudioManager() {
       
       {/* Header */}
       <header className="fixed mx-auto max-w-400 top-0 inset-x-0 z-50 h-16 px-4 md:px-8 flex items-center justify-between bg-white/80 dark:bg-black/80 backdrop-blur-lg border-b border-zinc-200 dark:border-zinc-900 w-full">
-        <h1 className="font-bold text-lg lg:text-xl tracking-tight font-Eagle">Painters' Diary</h1>
+        <h1 className="font-bold text-lg lg:text-xl tracking-tight font-Eagle">Hearthen</h1>
         <div className="flex gap-3">
              <Link to="/feature/dashboard" className="p-2 rounded-full hover:bg-zinc-100 dark:hover:bg-zinc-800">
                 <ChartColumnIncreasing className="w-5 h-5" />

@@ -97,7 +97,7 @@ function Dashboard() {
                 {/* <LayoutGrid className="w-5 h-5 text-white dark:text-black" /> */}
                 <img src={Logo} alt="" />
             </div>
-            <h1 className="text-lg font-bold tracking-tight font-Eagle">Painters' Diary</h1>
+            <h1 className="text-lg font-bold tracking-tight font-Eagle">Hearthen</h1>
         </div>
         </Link>
         <div className="flex items-center gap-4 md:gap-6">

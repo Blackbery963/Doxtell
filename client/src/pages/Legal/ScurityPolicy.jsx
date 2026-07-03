@@ -8,7 +8,7 @@ function SecurityPolicy() {
   const policySections = [
     {
       title: "ARTICLE I: PREAMBLE AND DEFINITIONS",
-      content: `THIS PRIVACY POLICY ("Policy") constitutes a legally binding agreement between Painters' Diary ("Data Controller", "Us", "We") and the User ("Data Subject", "You"). By accessing the Platform, You hereby explicitly acknowledge and consent to the data processing practices stipulated herein.
+      content: `THIS PRIVACY POLICY ("Policy") constitutes a legally binding agreement between Hearthen ("Data Controller", "Us", "We") and the User ("Data Subject", "You"). By accessing the Platform, You hereby explicitly acknowledge and consent to the data processing practices stipulated herein.
 
 1.1 "Personally Identifiable Information" (PII) refers to any representation of information that permits the identity of an individual to whom the information applies to be reasonably inferred by either direct or indirect means.
 
@@ -91,7 +91,7 @@ function SecurityPolicy() {
       <header className="fixed top-0 left-0 w-full h-16 bg-white dark:bg-black border-b border-zinc-200 dark:border-zinc-800 flex items-center justify-between px-6 z-50">
         <div className="flex items-center">
           <Link to="/" className="text-lg font-bold tracking-tight text-black dark:text-white font-Eagle">
-            Painters' Diary
+            Hearthen
           </Link>
         </div>
         <div>

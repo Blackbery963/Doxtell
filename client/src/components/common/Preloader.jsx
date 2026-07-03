@@ -24,7 +24,7 @@ const Preloader = () => {
       {/* 2. TEXT / BRAND NAME */}
       <div className=' flex flex-col items-center justify-center'>
       <h1 className="mb-4 text-2xl font-semibold tracking-widest dark:text-gray-200 text-zinc-800 font-Eagle">
-        Painters' Diary
+        Hearthen
       </h1>
        <p className=' text-[12px] font-Playfair text-zinc-800 dark:text-zinc-100'>Loading Your Creative Space...</p>
       </div>
@@ -39,7 +39,7 @@ const Preloader = () => {
       
       {/* Optional: Footer Text (like 'From Meta') */}
       <div className="absolute bottom-10 text-sm text-gray-500">
-        From Painters' DIary
+        From Hearthen
       </div>
 
     </div>

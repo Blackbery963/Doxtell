@@ -148,7 +148,7 @@
 // // //                         <PopoverItem icon={<ImageIcon size={16}/>} label="Image or Video" />
 // // //                         <PopoverItem icon={<FileText size={16}/>} label="Document or PDF" />
 // // //                         <div className="h-px bg-zinc-200 dark:bg-zinc-800 my-1 mx-2" />
-// // //                         <span className="text-[10px] font-bold uppercase tracking-widest text-zinc-400 px-3 py-2 block">Painters' Diary Creations</span>
+// // //                         <span className="text-[10px] font-bold uppercase tracking-widest text-zinc-400 px-3 py-2 block">Hearthen Creations</span>
 // // //                         <PopoverItem icon={<Palette size={16}/>} label="Share Artwork" color="text-purple-500" />
 // // //                         <PopoverItem icon={<Map size={16}/>} label="Share Travel Log" color="text-green-500" />
 // // //                       </div>
@@ -587,7 +587,7 @@ export default function CommunityDashboard() {
                             <PopoverItem icon={<ImageIcon size={16}/>} label="Image or Video" />
                             <PopoverItem icon={<FileText size={16}/>} label="Document or PDF" />
                             <div className="h-px bg-zinc-200 dark:bg-zinc-800 my-1 mx-2" />
-                            <span className="text-[10px] font-bold uppercase tracking-widest text-zinc-400 px-3 py-2 block">Painters' Diary Tools</span>
+                            <span className="text-[10px] font-bold uppercase tracking-widest text-zinc-400 px-3 py-2 block">Hearthen Tools</span>
                             <PopoverItem icon={<Palette size={16}/>} label="Share Artwork" color="text-purple-500" />
                             <PopoverItem icon={<Map size={16}/>} label="Share Travel Log" color="text-green-500" />
                           </div>

@@ -7,6 +7,7 @@ import postRouter from './routes/post.routes.js';
 import profileRouter from './routes/profile.routes.js';
 import diaryRouter from './routes/diary.routes.js';
 import communityRouter from './routes/community.routes.js';
+import insightsRouter from './routes/insights.routes.js';
 
 const app = express ();
 
@@ -42,7 +43,11 @@ app.use("/api/profile", profileRouter)
 // for diary routes, we can add it here when we have the controller and routes ready
 app.use("/api/diary", diaryRouter)
 
+//for the apu calls of the communities 
 app.use("/api/community", communityRouter)
+
+//for the api calls of the insights for deepdive and the playbook 
+app.use("/api/insights", insightsRouter)
 
 
 export default app;

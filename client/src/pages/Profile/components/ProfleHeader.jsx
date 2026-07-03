@@ -7,7 +7,7 @@ import {
   SlidersHorizontalIcon 
 } from 'lucide-react';
 import Logo from '../../../assets/Logo.jpeg';
-import { toast } from 'sonner';
+import { toast, Toaster } from 'sonner';
 import axios from 'axios';
 import LogoutModel from '../../../components/models/model.logout';
 import { getProfileInfo } from '../../../service/profile.service';
@@ -64,8 +64,8 @@ const profileHeader = () => {
         { withCredentials: true }
       );
 
-      localStorage.removeItem("accessToken");
-      toast.success("Logged out successfully 👋");
+      // localStorage.removeItem("accessToken");
+      toast.success("Logged out successfully 👋. See you soon");
 
       setTimeout(() => {
         setIsLogoutModalOpen(false);
@@ -81,6 +81,7 @@ const profileHeader = () => {
 
   return (
     <>
+    <Toaster richColors theme='system' position='top-center'/>
       <header className="fixed top-0 left-0 right-0 z-50 h-16 
         bg-white/70 dark:bg-zinc-950/70 
         backdrop-blur-xl border-b border-zinc-200/50 dark:border-zinc-800/50
@@ -93,8 +94,8 @@ const profileHeader = () => {
             <div className="w-8 h-8 bg-black dark:bg-white overflow-hidden rounded-lg flex items-center justify-center text-white dark:text-black font-bold text-sm shadow-md transition-transform group-hover:scale-105">
               <img src={Logo} alt="Logo" className="w-full h-full object-cover" />
             </div>
-            <h1 className="font-bold text-xl text-zinc-900 dark:text-white font-Eagle leading-relaxed tracking-wide">
-              Painters' Diary
+            <h1 className="font-bold text-xl text-zinc-900 dark:text-white font-Lugrasimo leading-relaxed tracking-wide">
+              Hearthen
             </h1>
           </Link>
 

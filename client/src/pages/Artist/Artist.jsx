@@ -282,7 +282,7 @@ export default function DiscoverPeople() {
             {/* Logo and user button  */}
           <div className=' flex items-center justify-between '>
           <Link to={"/"}>
-          <h1 className='text-xl font-bold tracking-tight leading-relaxed font-Eagle'> Painters' Diary</h1>
+          <h1 className='text-xl font-bold tracking-tight leading-relaxed font-Eagle'> Hearthen</h1>
           </Link>
           <Link to={"/profile"}><User size={16}/></Link>
            </div>

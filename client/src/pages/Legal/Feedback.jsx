@@ -251,7 +251,7 @@ const FeedbackPage = () => {
         className="mt-8 text-[10.5px] text-zinc-300 dark:text-zinc-700"
         style={{ fontFamily: "'Quicksand', sans-serif" }}
       >
-        Painters' Diary © 2026 — Built for the minimalist artist.
+        Hearthen © 2026 — Built for the minimalist artist.
       </p>
     </div>
   );

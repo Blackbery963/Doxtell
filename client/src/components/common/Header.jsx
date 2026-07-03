@@ -19,8 +19,8 @@ function Header() {
             <div className=' h-8 w-8 rounded-lg overflow-hidden'>
                 <img src={Logo} alt="" />
             </div>
-          <h1 className="text-xl md:text-2xl font-bold font-Eagle tracking-tighter leading-relaxed text-zinc-900 dark:text-white group-hover:opacity-70 transition-opacity">
-            Painters' Diary
+          <h1 className="text-xl font-bold font-Lugrasimo tracking-tight  text-zinc-900 dark:text-white group-hover:opacity-70 transition-opacity">
+            Hearthen
           </h1>
           </div>
         </Link>

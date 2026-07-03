@@ -202,7 +202,7 @@ const handleSubmit = async () => {
               <div className="w-8 h-8 bg-zinc-900 dark:bg-white rounded-lg flex items-center justify-center overflow-hidden">
                 <img src={Logo} alt="Logo" className="w-full h-full object-cover" />
               </div>
-              <span className="font-Eagle">Painters' Diary</span>
+              <span className="font-Eagle">Hearthen</span>
             </Link>
             
             <div className="flex items-center gap-5 text-zinc-500">

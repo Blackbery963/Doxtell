@@ -109,7 +109,7 @@ export default function NotificationsPage() {
             <img src={Logo} alt="" />
           </div>
           <span className="font-bold text-lg tracking-tight hidden sm:block font-Eagle">
-            Painters' Diary
+            Hearthen
           </span>
         </Link>
         

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import {  AnimatePresence } from 'framer-motion';
+import {  AnimatePresence, motion } from 'framer-motion';
 import { 
   X, Heart, Bookmark, Eye, Send, ShoppingCart, 
   ChevronLeft, ChevronRight, Image as ImageIcon, Share2

@@ -26,14 +26,14 @@ export const createPlaybook = async (req, res) => {
         }
 
         //Read time validation 
-        const parsedReadTime = Number(readTime)
+        // const parsedReadTime = Number(readTime)
 
-        if(isNaN(parsedReadTime)  || parsedReadTime <= 0){
-            return res.status(400).json({
-                success: false,
-                message: "Read time must be a valid number "
-            })
-        }
+        // if(isNaN(parsedReadTime)  || parsedReadTime <= 0){
+        //     return res.status(400).json({
+        //         success: false,
+        //         message: "Read time must be a valid number "
+        //     })
+        // }
 
         //Parse steps and it's title and description 
 
@@ -100,51 +100,95 @@ export const createPlaybook = async (req, res) => {
             })
         }
 
+        const galleryFiles = files.galleryImages || []
+
         // gallery image validation 
-        if(files?.galleryImages?.length > 6 ) {
+        if(galleryFiles.length > 6 ) {
             return res.status(400).json({
                 success: false,
                 message:"Maximum 6 gallery images are allowed "
             })
         }
 
-        const coverFile  = files.coverImage[0];
-        const galleryFiles = files.galleryImages || []
+
+        let uploadCover = {url: "", fileKey: ""};
+        let uploadGallery = []
+
+
+        try {
+            const coverFile = files.coverImage[0]
+            const coverResult = await PlaybookCloudinary(coverFile.path, "/Playbook")
+
+            uploadCover ={
+                url: coverResult.secure_url,
+                fileKey: coverResult.public_id
+            }
+
+
+            if(galleryFiles.length > 0){
+                const galleryResult = await Promise.all(
+                    galleryFiles.map(file => PlaybookCloudinary(file.path, "/Playbook"))
+                )
+
+                uploadGallery = galleryResult.map( result => ({
+                    url: result.secure_url,
+                    fileKey: result.public_id
+                }))
+            }
+
+        } catch (error) {
+             console.error("Cloudinary Upload Error:", error);
+            return res.status(500).json({ 
+                success: false,
+                message: "Failed to upload images to Cloudinary",
+                details: error.message 
+            });
+        }
+
+        // const coverFile  = files.coverImage[0];
+        // const galleryFiles = files.galleryImages || []
         
 
-        //-------------------
-        // Upload Cover Image
-        //-------------------
+        // //-------------------
+        // // Upload Cover Image
+        // //-------------------
 
 
-        const coverResult = await PlaybookCloudinary(
-            coverFile.path,
-            "/Playbook"
-        );
+        // const coverResult = await PlaybookCloudinary(
+        //     coverFile.path,
+        //     "/Playbook"
+        // );
 
-        const uploadCover = {
-            url: coverResult.secure_url,
-            fileKey: coverResult.public_id
-        }
+        // const uploadCover = {
+        //     url: coverResult,
+        //     fileKey: coverResult.public_id || ""
+        // }
 
 
-        //-----------------
-        //Upload gallery images
-        //-----------------
+        // //-----------------
+        // //Upload gallery images
+        // //-----------------
 
-        let uploadGallery = [];
+        // let uploadGallery = [];
 
-        if(galleryFiles.length > 0){
-            const galleryResults = await Promise.all(
-                galleryFiles.map(file => 
-                PlaybookCloudinary(file.path, "/Playbook"))
-            );
+        // if(galleryFiles.length > 0){
+        //     const galleryResults = await Promise.all(
+        //         galleryFiles.map(file => 
+        //         PlaybookCloudinary(file.path, "/Playbook"))
+        //     );
 
-            uploadGallery = galleryResults.map(result => ({
-                url: result.secure_url,
-                fileKey: result.public_id
-            }))
-        }
+        //     uploadGallery = galleryResults.map(result => ({
+        //         url: result,
+        //         fileKey: result.public_id || ""
+        //     }))
+        // }
+
+        // console.log("CLOUDINARY RESULT:", coverResult);
+        // console.log("WHAT IM SAVING:", uploadCover);
+
+
+        // console.log("GALLERY RESULTS:", galleryResults)
+        // console.log("WHAT IM SAVING:", uploadGallery)
 
 
         const newPlaybook = await Playbook.create(
@@ -153,7 +197,7 @@ export const createPlaybook = async (req, res) => {
                 mainTitle,
                 steps,
                 tags,
-                readTime: parsedReadTime,
+                readTime,
                 totalSteps,
                 coverImage: uploadCover,
                 galleryImages: uploadGallery
@@ -177,6 +221,30 @@ export const createPlaybook = async (req, res) => {
         return res.status(500).json({
             success: false,
             message: "Internal server error ",
+            error: error.message
+        })
+    }
+}
+
+
+
+
+export const getAllPlaybooks = async (req, res) => {
+    try {
+        const userId = req.user?._id;
+
+        if(!userId){
+            throw new Error("Unauthorized. Please login first ")
+        }
+
+        const playbook = await Playbook.find({author: userId}).sort({createdAt: -1}).populate("author", "username name profileImage")
+        res.json(playbook)
+
+    } catch (error) {
+        console.error("Error in getAllPlaybooks:", error);
+        
+        res.status(500).json({
+            message: "Failed to fetch playbooks",
             error: error.message
         })
     }

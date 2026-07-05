@@ -31,7 +31,7 @@ import {
   User, ChevronRight, Sparkles, Loader2,
   FileText, ImagePlus, CheckCircle2,
 } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { Toaster, toast } from 'sonner';
 import {createDeepdive, createPlaybook} from '../../service/insight.service.js'
 import { validateDeepDive, validatePlaybook } from '../../utils/validateInsights.utils.js';
@@ -43,6 +43,7 @@ import Step3Preview from './CreateComponents/Step3Preview'
 export default function CreateInsight() {
   const fileInputRef = useRef(null);
   const galleryInputRef = useRef(null);
+  const navigate = useNavigate()
 
   const [currentStep, setCurrentStep] = useState(1);
   const [isPublishing, setIsPublishing] = useState(false);
@@ -52,7 +53,9 @@ export default function CreateInsight() {
   const [tags, setTags] = useState([]);
   const [tagInput, setTagInput] = useState('');
 
-  const [contributors, setContributors] = useState('');
+  // const [contributors, setContributors] = useState('');
+  const [summary, setSummary] = useState('');
+  const [readTime, setReadTime] = useState('');
   const [mainContent, setMainContent] = useState('');
 
   const [steps, setSteps] = useState([{ id: 1, title: '', content: '' }]);
@@ -97,6 +100,17 @@ export default function CreateInsight() {
        });
   };
 
+  // Add this helper function outside your main component
+const calculateReadTime = (text) => {
+  if (!text || typeof text !== 'string') return '1 min';
+  
+  const wpm = 200; // Average reading speed of 200 words per minute
+  const words = text.trim().split(/\s+/).length;
+  const time = Math.ceil(words / wpm);
+  
+  return `${time} min`; // e.g., "3 min"
+};
+
   const handleGalleryUpload = (e) => {
     const files = Array.from(e.target.files);
     const remaining = 6 - galleryImages.length;
@@ -114,13 +128,34 @@ export default function CreateInsight() {
     setGalleryImages(prev => prev.filter(img => img.id !== id));
   };
 
+
+  // ── Form Reset Helper ──────────────────────────────────────────
+  const resetForm = () => {
+    setCurrentStep(1); // Send user back to step 1
+    setTitle('');
+    setTags([]);
+    setTagInput('');
+    setSummary('');
+    setReadTime('');
+    setMainContent('');
+    setSteps([{ id: 1, title: '', content: '' }]);
+    
+    // Clean up object URLs to prevent memory leaks before clearing
+    if (coverImage?.preview) URL.revokeObjectURL(coverImage.preview);
+    galleryImages.forEach(img => URL.revokeObjectURL(img.url));
+    
+    setCoverImage(null);
+    setGalleryImages([]);
+  };
+
+
   // ── Publish handler ──────────────────────────────────────────
   const handlePublish = async () => {
 
     let error = null;
 
     if (resourceType === "Deep Dive") {
-      error = validateDeepDive({title, mainContent, contributors, coverImage, galleryImage: galleryImages})
+      error = validateDeepDive({title, mainContent, summary, coverImage, galleryImage: galleryImages})
     }else{
       error = validatePlaybook({title, steps, coverImage, galleryImage: galleryImages})
     }
@@ -130,16 +165,22 @@ export default function CreateInsight() {
       return
     }
 
+
     try {
+      setIsPublishing(true)
+      const actualCoverImage = coverImage.file ? coverImage.file : coverImage;
+
+      const actualGalleryImages = galleryImages.map(img => img.file);
+     
       if (resourceType == "Deep Dive") {
         await createDeepdive({
          title,
-         summary: contributors,
+         summary,
          content: mainContent,
          readTime: calculateReadTime(mainContent),
          tags,
-         coverImage,
-         galleryImages
+         coverImage: actualCoverImage,
+         galleryImages: actualGalleryImages
         })
       } else {
         await createPlaybook ({
@@ -149,11 +190,18 @@ export default function CreateInsight() {
             title: step.title,
             description: step.content
           })),
-          coverImage,
-          galleryImages
+          coverImage: actualCoverImage,
+          galleryImages: actualGalleryImages
         });
-        toast.success(`${resourceType} created successfully`)
       }
+      // works for both deepdive and playbook
+      toast.success(`${resourceType} created successfully`);
+
+      resetForm();
+      
+      navigate('/insights/hub')
+      
+
     } catch (error) {
       toast.error(error.message)
     } finally {
@@ -255,8 +303,10 @@ export default function CreateInsight() {
             setResourceType={setResourceType}
             title={title}
             setTitle={setTitle}
-            contributors={contributors}
-            setContributors={setContributors}
+            summary={summary}
+            setSummary={setSummary}
+            readTime={readTime}
+            setReadTime={setReadTime}
             mainContent={mainContent}
             setMainContent={setMainContent}
             steps={steps}
@@ -289,7 +339,7 @@ export default function CreateInsight() {
           <Step3Preview
             resourceType={resourceType}
             title={title}
-            contributors={contributors}
+            summary={summary}
             mainContent={mainContent}
             steps={steps}
             coverImage={coverImage}

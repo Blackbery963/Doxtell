@@ -37,7 +37,7 @@ export const createDeepdive = async (deepdiveData) => {
                 })
             }
 
-            const res = await fetch (`${BASE_URL}/api/insight/createDeepdive`, {
+            const res = await fetch (`${BASE_URL}/api/insights/create-deepdive`, {
                 method: "POST",
                 headers: { 
                     Authorization: `Bearer ${token}`
@@ -91,7 +91,7 @@ export const createPlaybook = async(playbookData) => {
                 })
             }
 
-            const res = await fetch (`${BASE_URL}/api/insight/createPlaybook`, {
+            const res = await fetch (`${BASE_URL}/api/insights/create-playbook`, {
                 method: "POST",
                 headers: {
                     Authorization: `Bearer ${token}`
@@ -109,3 +109,69 @@ export const createPlaybook = async(playbookData) => {
         throw new Error ( error.message || "Playbook creation failed")
     }
 } 
+
+
+
+
+// for fetching the deepdives and playbooks 
+
+export const getDeepdives = async ( req, res, error ) => {
+
+    const token = accessTokenStore.get()
+    if(!token){
+        throw new Error ("Unauthorized. Please login first.")
+    }
+
+    try {
+        const res = await fetch (`${BASE_URL}/api/insights/get-deepdive`, {
+            method: "GET",
+            headers: {
+                Authorization: `Bearer ${token}`
+            }
+        })
+
+        const  data = await res.json()
+         if(!res.ok){
+            throw new Error ( error.message || "Failed to fetch deepdives" )
+         }
+
+         return data;
+    } catch (error) {
+        return res.status(500).json({
+            message: "Internal server error",
+            error: error.message
+        })
+    }
+}
+
+
+
+export const getPlaybooks = async (req, res, error ) => {
+    const token = accessTokenStore.get();
+    if(!token) {
+
+        throw new Error ("Unauthorized. Please login first")
+    }
+
+    try {
+        const res = await fetch(`${BASE_URL}/api/insights/get-playbook`, {
+            method: "GET",
+            headers: {
+                Authorization: `Bearer ${token}`
+            }
+        })
+
+        const data = await res.json()
+
+        if(!res.ok){
+            throw new Error (error.message || "Failed to fetch playbooks")
+        }
+        
+        return data;
+    } catch (error) {
+        return res.status(500)({
+            message: "Internal server error",
+            error: error.message
+        })
+    }
+}

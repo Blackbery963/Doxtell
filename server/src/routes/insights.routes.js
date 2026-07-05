@@ -8,6 +8,10 @@ import authMiddleware from "../middlewares/auth.middleware.js";
 
 const insightsRouter = Router();
 
+
+
+// for deeep dive services 
+
 insightsRouter.post(
     "/create-playbook",
     upload.fields([
@@ -19,6 +23,15 @@ insightsRouter.post(
 )
 
 
+insightsRouter.get(
+    '/get-deepdive',
+    authMiddleware,
+    deepdiveController.getAllDeepdives
+)
+
+
+// for the playbook services 
+
 insightsRouter.post(
     "/create-deepdive",
     upload.fields([
@@ -28,5 +41,14 @@ insightsRouter.post(
     authMiddleware,
     deepdiveController.createDeepdive
 )
+
+
+insightsRouter.get(
+    "/get-playbook",
+    authMiddleware,
+    playbookController.getAllPlaybooks
+)
+
+
 
 export default insightsRouter;

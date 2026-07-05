@@ -58,7 +58,7 @@ export default function Step3Preview({
         {/* Cover */}
         {coverImage ? (
           <div className="relative w-full h-56 sm:h-72">
-            <img src={coverImage} alt="Cover" className="w-full h-full object-cover" />
+            <img src={coverImage.preview} alt="Cover" className="w-full h-full object-cover" />
             {/* Strong readable gradient */}
             <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
             {/* Type badge over cover */}

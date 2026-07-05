@@ -117,7 +117,7 @@ export const  getAllDiary = async (req, res) => {
         res.json(diary)
 
     } catch (error) {
-        console.error("Error in getUserPosts:", error); // Logs to your backend terminal
+        console.error("Error in get diaries:", error); // Logs to your backend terminal
         res.status(500).json({
         message: "Failed to fetch diaries",
         error: error.message

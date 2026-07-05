@@ -1,10 +1,10 @@
 
-export const validateDeepDive = ({title,contributors,mainContent,coverImage, galleryImage}) => {
+export const validateDeepDive = ({title,summary,mainContent,coverImage, galleryImage}) => {
 
     if (!title.trim())
         return "Title is required.";
 
-    if (!contributors.trim())
+    if (!summary.trim())
         return "Summary is required.";
 
     if (!mainContent.trim())

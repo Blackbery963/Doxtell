@@ -1,69 +1,85 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { 
   Search, Plus, LayoutGrid, Menu, X, Bookmark, 
-  ChevronDown, ChevronRight, Microscope, Layers, Compass, Sparkles, TextAlignStart, User
+  ChevronDown, ChevronRight, Microscope, Layers, Compass, Sparkles, TextAlignStart, User,
+  AwardIcon, Loader2
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { toast, Toaster } from 'sonner';
 
 // IMPORT YOUR NEW CARDS HERE
 import DeepDiveCard from '../../components/insights/DeepDiveCard.jsx';
 import PlaybookCard from '../../components/insights/PlaybookCard.jsx';
-// --- MOCK DATA ---
-const MOCK_RESOURCES = [
-  {
-    id: 1,
-    title: "State of UI/UX 2026: A User Study",
-    description: "Comprehensive research analyzing how users interact with spatial UI, dark modes, and micro-interactions.",
-    type: "Deep Dive",
-    author: "Design Institute",
-    readTime: "15 min read",
-    coverUrl: "https://images.unsplash.com/photo-1558655146-d09347e92766?q=80&w=2000&auto=format&fit=crop",
-  },
-  {
-    id: 2,
-    title: "Zero to Production: Full-Stack Playbook",
-    description: "A complete step-by-step playbook taking you from an empty repository to a deployed scalable application.",
-    type: "Playbook",
-    author: "DevOps Masters",
-    readTime: "2 hours read",
-    stepsCount: 12, // Added for PlaybookCard
-    difficulty: "Advanced", // Added for PlaybookCard
-    coverUrl: "https://images.unsplash.com/photo-1555099962-4199c345e5dd?q=80&w=2000&auto=format&fit=crop",
-  },
-  {
-    id: 3,
-    title: "The Psychology of Micro-Interactions",
-    description: "A deep dive analyzing how 100ms animations affect user retention, backed by A/B testing data.",
-    type: "Deep Dive",
-    author: "Sarah Drasner",
-    readTime: "25 min read",
-    coverUrl: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=2000&auto=format&fit=crop",
-  },
-  {
-    id: 4,
-    title: "Typography in the Digital Age",
-    description: "Understanding variable fonts, readability heuristics, and responsive font scaling.",
-    type: "Playbook",
-    author: "TypeWolf",
-    readTime: "20 min read",
-    stepsCount: 5, // Added for PlaybookCard
-    difficulty: "Beginner", // Added for PlaybookCard
-    coverUrl: "https://images.unsplash.com/photo-1600132806370-bf17e65e942f?q=80&w=2000&auto=format&fit=crop",
-  }
-];
+
+
+import { getDeepdives } from '../../service/insight.service.js';
+import { getPlaybooks } from '../../service/insight.service.js';
+
 
 export default function InsightHub() {
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
   const [isMyPubsOpen, setIsMyPubsOpen] = useState(true);
   const [activeView, setActiveView] = useState('Explore');
   const [activeCategory, setActiveCategory] = useState('All');
+  const [playbook, setPlaybook] = useState([])
+  const [deepdive, setDeepdive] = useState([])
+  const [isLoading, setIsloading] = useState(false)
 
+
+
+  useEffect (() => {
+    const fetchDeepdive = async () => {
+      try {
+        setIsloading(true)
+      const res = await getDeepdives();
+      const deepdiveData = res.deepdive || res || [];
+      setDeepdive(deepdiveData)
+      } catch (error) {
+        console.log("Failed to fetch deepdives", error);
+        toast.error("Failed to load deepdives. Please try again later")
+      } finally{
+        setIsloading(false)
+      }
+    }
+    fetchDeepdive()
+  }, [])
+
+
+  useEffect (() => {
+    const fetchPlaybook = async () => {
+      try {
+        setIsloading(true)
+        const res = await getPlaybooks()
+        const playbookData = res.playbook || res || [];
+        setPlaybook(playbookData)
+      } catch (error) {
+        console.log("Failed to fetch playbooks", error)
+        toast.error("Failed to load playbooks. Please try again later")
+      }
+    }
+    fetchPlaybook()
+  }, [])
+
+
+// Combine both arrays, injecting the 'type' so your UI knows which card to render
+  const allResources = [
+    ...deepdive.map(item => ({ ...item, type: 'Deep Dive', id: item._id || item.id })),
+    ...playbook.map(item => ({ ...item, type: 'Playbook', id: item._id || item.id }))
+  ];
+
+  // Filter based on the selected category pill
   const filteredResources = activeCategory === 'All'
-    ? MOCK_RESOURCES
-    : MOCK_RESOURCES.filter(res => res.type === activeCategory);
+    ? allResources
+    : allResources.filter(res => res.type === activeCategory);
+
+
+
+
 
   return (
     <div className="min-h-screen bg-zinc-50 dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100 selection:bg-zinc-200 dark:selection:bg-zinc-800 font-sans transition-colors duration-300">
+      
+      <Toaster position='top-center' richColors theme='system'/>
 
       {/* ... KEEP YOUR EXISTING NAVBAR AND SIDEBAR CODE EXACTLY THE SAME ... */}
       <nav className="sticky w-full top-0 z-50 flex items-center justify-between px-4 md:px-6 py-3
@@ -274,7 +290,7 @@ export default function InsightHub() {
             </div>
 
             {/* ── RESOURCES GRID ── */}
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 pb-12">
+            {/* <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 pb-12">
               {filteredResources.length > 0 ? (
                 filteredResources.map((resource) => (
                   // MAGIC HAPPENS HERE: Render the correct card based on the type
@@ -289,7 +305,31 @@ export default function InsightHub() {
                   <p className="text-sm">Try selecting a different category.</p>
                 </div>
               )}
-            </div>
+            </div> */}
+            {/* ── RESOURCES GRID ── */}
+<div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 pb-12">
+  {isLoading ? (
+    // Show a loading spinner while fetching
+    <div className="col-span-full py-16 flex flex-col items-center justify-center text-zinc-400 dark:text-zinc-500">
+      <Loader2 className="w-8 h-8 mb-4 animate-spin text-zinc-400" />
+      <p className="text-sm font-medium">Loading resources...</p>
+    </div>
+  ) : filteredResources.length > 0 ? (
+    // Render the cards once data is loaded
+    filteredResources.map((resource) => (
+      resource.type === 'Playbook' 
+        ? <PlaybookCard key={resource.id} resource={resource} /> 
+        : <DeepDiveCard key={resource.id} resource={resource} />
+    ))
+  ) : (
+    // Show empty state if nothing matches
+    <div className="col-span-full py-16 flex flex-col items-center justify-center text-zinc-400 dark:text-zinc-500">
+      <Sparkles className="w-10 h-10 mb-4 opacity-50" />
+      <p className="text-lg font-medium text-zinc-500 dark:text-zinc-400">No resources found</p>
+      <p className="text-sm">Try selecting a different category.</p>
+    </div>
+  )}
+</div>
 
           </div>
         </main>

@@ -36,7 +36,7 @@ export default function Step1Content({
   setTitle,
   summary,
   setSummary,
-  // readTime,
+  readTime,
   setReadTime,
   mainContent,
   setMainContent,
@@ -173,7 +173,7 @@ export default function Step1Content({
           </label>
           <input
             type="text"
-            // value={readTime || ''}
+            value={readTime || ''}
             onChange={(e) => setReadTime(e.target.value)}
             placeholder={resourceType === 'Deep Dive' ? "e.g., 15 min read" : "e.g., 2 hours"}
             className="w-full bg-zinc-50 dark:bg-zinc-900/50 border border-zinc-200 dark:border-zinc-800 rounded-lg px-4 py-2.5 text-sm text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 dark:placeholder:text-zinc-600 focus:outline-none focus:border-zinc-400 dark:focus:border-zinc-600 transition-colors"

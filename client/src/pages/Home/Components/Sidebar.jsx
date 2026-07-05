@@ -840,7 +840,7 @@ const Sidebar = () => {
         w-[92%] max-w-[400px] h-[58px]
         flex items-center justify-between px-2
         rounded-[20px]
-      " style={{ background: "transparent" }}>
+        "style={{ background: "transparent" }}>
         <div className={`absolute inset-0 rounded-[20px] ${glassShell}`} />
 
         {/* Left pair */}

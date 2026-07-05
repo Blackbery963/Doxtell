@@ -71,9 +71,10 @@ export default function Step2Visual({
                 Change
               </button>
               <button
-                onClick={() =>
-                  URL.revokeObjectURL(coverImage.preview),
-                   setCoverImage(null)}
+                onClick={() => {
+                  URL.revokeObjectURL(coverImage.preview);
+                   setCoverImage(null)
+                }}
                 className="p-2 text-red-400 bg-black/60 rounded-lg
                   border border-white/20 hover:bg-black/80 transition-colors backdrop-blur-sm">
                 <X className="w-4 h-4" />
@@ -81,10 +82,11 @@ export default function Step2Visual({
             </div>
           </div>
         ) : (
+
           <button
             onClick={() => fileInputRef.current?.click()}
             className="w-full h-[180px] flex flex-col items-center justify-center gap-3 rounded-2xl
-              border-2 border-dashed
+              border-2
               border-zinc-300 dark:border-zinc-800
               hover:border-zinc-400 dark:hover:border-zinc-600
               bg-zinc-50 dark:bg-zinc-900/20
@@ -144,7 +146,7 @@ export default function Step2Visual({
           <button
             onClick={() => galleryInputRef.current?.click()}
             className="w-full h-40 flex flex-col items-center justify-center gap-3 rounded-2xl
-              border-2 border-dashed
+              border-2
               border-zinc-300 dark:border-zinc-800
               hover:border-zinc-400 dark:hover:border-zinc-600
               bg-zinc-50 dark:bg-zinc-900/20

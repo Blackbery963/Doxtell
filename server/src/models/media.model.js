@@ -71,7 +71,7 @@ const mediaSchema = new Schema({
         default: "INR" 
     },
 
-    isAwardWinning: { type: Boolean, default: false },
+    // isAwardWinning: { type: Boolean, default: false },
     isFeatured:{ type: Boolean, default: false },
     isDeleted: { type: Boolean, default: false }, // Removed standalone index
 

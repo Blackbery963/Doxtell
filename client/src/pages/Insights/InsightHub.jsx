@@ -104,9 +104,11 @@ export default function InsightHub() {
           </button>
 
           <div className="flex items-center gap-2">
-            <h1 className="text-xl font-Lugrasimo font-bold tracking-tight text-zinc-900 dark:text-zinc-100">
-              Hearthen
-            </h1>
+            <Link to="/">
+              <h1 className="text-xl font-Lugrasimo font-bold tracking-tight text-zinc-900 dark:text-zinc-100">
+                Hearthen
+              </h1>
+            </Link>
           </div>
         </div>
 

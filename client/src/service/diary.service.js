@@ -61,7 +61,7 @@ export const createDiary = async (diaryData) => {
 }
 
 
-export const getUserDiaries = async () => {
+export const getUserDiaries = async ( req, res) => {
     const token = accessTokenStore.get();
 
     if(!token){
@@ -114,3 +114,8 @@ export const diaryById = async () => {
         res.status(500).json({message: "Server error", error: error.message})
     }
 }
+
+
+
+
+

@@ -1,7 +1,7 @@
 import React from 'react'
 import { Link } from 'react-router-dom'
 import { User } from 'lucide-react'
-import Logo from '../../assets/Logo.jpeg'
+import BrandLogo from './Brandlogo'
 
 function Header() {
   return (
@@ -16,11 +16,9 @@ function Header() {
         {/* Left: Logo */}
         <Link to="/" className="group">
         <div className=' flex items-center justify-center gap-2 '>
-            <div className=' h-8 w-8 rounded-lg overflow-hidden'>
-                <img src={Logo} alt="" />
-            </div>
-          <h1 className="text-xl font-bold font-Lugrasimo tracking-tight  text-zinc-900 dark:text-white group-hover:opacity-70 transition-opacity">
-            Hearthen
+          <BrandLogo/>
+          <h1 className="text-lg font-bold font-Eagle tracking-wider text-zinc-900 dark:text-white group-hover:opacity-70 transition-opacity">
+            Doxtell
           </h1>
           </div>
         </Link>

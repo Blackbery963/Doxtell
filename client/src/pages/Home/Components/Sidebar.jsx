@@ -839,9 +839,9 @@ const Sidebar = () => {
         lg:hidden fixed bottom-2.5 inset-x-0 mx-auto z-40
         w-[92%] max-w-[400px] h-[58px]
         flex items-center justify-between px-2
-        rounded-[20px]
+        rounded-full
         "style={{ background: "transparent" }}>
-        <div className={`absolute inset-0 rounded-[20px] ${glassShell}`} />
+        <div className={`absolute inset-0 rounded-full ${glassShell}`} />
 
         {/* Left pair */}
         {mainNavItems.slice(0, 2).map((item) => (

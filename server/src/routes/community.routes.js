@@ -4,7 +4,7 @@ import * as communityController from '../controller/community.controller.js'
 import authMiddleware from "../middlewares/auth.middleware.js";
 
 const communityRouter = Router();
-
+ 
 communityRouter.post(
     "/create-community",
     upload.fields([
@@ -13,6 +13,12 @@ communityRouter.post(
     ]),
     authMiddleware,
     communityController.createCommunity
+)
+
+communityRouter.get(
+    "/get-community",
+    authMiddleware,
+    communityController.getAllCommunities
 )
 
 export default communityRouter;

@@ -107,3 +107,25 @@ export const createCommunity = async (req, res) => {
         });
     }
 };
+
+
+
+export const getAllCommunities = async (req, res) => {
+    try {
+        const userId = req.user?._id;
+
+        if(!userId){
+            throw new Error ("Unauthorized. Please try again. ")
+        }
+
+        const communities = await Community.find({creator: userId}).sort({createdAt: -1}).populate("creator", "username name profileImage")
+        res.json(communities)
+
+    } catch (error) {
+        console.log("Error in get all communities", error)
+        return res.status(500).json({
+            message: "Failed to get communities",
+            error: error.message
+        })
+    }
+}

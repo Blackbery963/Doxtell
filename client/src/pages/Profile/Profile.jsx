@@ -29,7 +29,7 @@ export default function Profile() {
       
       <Header profileData={MOCK_USER} />
 
-      <main className="pt-20 pb-20 max-w-7xl mx-auto px-1 sm:px-6 lg:px-8">
+      <main className="pt-16 pb-20 max-w-7xl mx-auto px-1 sm:px-6 lg:px-8">
         
         {/* Cover Image */}
         <CoverSection coverImage={MOCK_USER.coverImage} />

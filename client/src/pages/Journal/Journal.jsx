@@ -6,7 +6,7 @@ import {
   LibraryBig, ArrowLeft
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import Logo from '../../assets/Logo.jpeg'; 
+import BrandLogo from '../../components/common/Brandlogo';
 import { getUserDiaries } from '../../service/diary.service';
 import { toast, Toaster } from 'sonner';
 
@@ -95,12 +95,10 @@ const JournalPage = () => {
                 <TextAlignStart className="h-5 w-5" />
               </button>
 
-              <Link to={'/'} className="flex items-center gap-2.5">
-                <div className="h-8 w-8 rounded-lg overflow-hidden bg-zinc-900 dark:bg-white flex items-center justify-center shadow-sm hidden sm:block">
-                  <img src={Logo} alt="Logo" className="w-full h-full object-cover" />
-                </div>
+              <Link to={'/'} className="flex items-center gap-2">
+              <BrandLogo/>
                 <h1 className="text-lg font-semibold tracking-tight font-Eagle">
-                  Hearthen
+                  Doxtell
                 </h1>
               </Link>
             </div>

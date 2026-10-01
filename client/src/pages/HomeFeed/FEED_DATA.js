@@ -1,3 +1,5 @@
+import { LucideKeyRound } from "lucide-react";
+
 export const FEED_DATA = [
   {
     id: "post_1",
@@ -24,8 +26,25 @@ export const FEED_DATA = [
       "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=80",
     liked: false,
     likes: 214,
+    likers: [{
+      name:"john",
+      avatar: "https://images.pexels.com/photos/29579758/pexels-photo-29579758.jpeg"
+    },
+  {
+      name:"john",
+      avatar: "https://images.pexels.com/photos/29579758/pexels-photo-29579758.jpeg"
+    },
+  {
+      name:"john",
+      avatar: "https://images.pexels.com/photos/29579758/pexels-photo-29579758.jpeg"
+    },
+  {
+      name:"john",
+      avatar: "https://images.pexels.com/photos/29579758/pexels-photo-29579758.jpeg"
+    }],
     views: 1840,
   },
+
   {
     id: "post_2",
     artist: "joren.atelier",
@@ -43,8 +62,13 @@ export const FEED_DATA = [
       "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=100&q=80",
     liked: false,
     likes: 89,
+    likers: ["helo"],
+    likersProfile: [
+      "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=900&q=80",
+    ],
     views: 632,
   },
+  
   {
     id: "post_3",
     artist: "mira.ink",
@@ -60,6 +84,7 @@ export const FEED_DATA = [
       "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=100&q=80",
     liked: true,
     likes: 347,
+    likers: ["world"],
     views: 2910,
   },
 ];

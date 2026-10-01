@@ -1,5 +1,5 @@
 import React from 'react';
-import Logo from "../../assets/Logo.jpeg"
+import BrandLogo from './Brandlogo.jsx';
 
 const Preloader = () => {
   return (
@@ -11,9 +11,9 @@ const Preloader = () => {
         {/* Placeholder Logo: A gradient circle */}
 
 <div className="p-[3px] rounded-full bg-gradient-to-tr from-indigo-500 via-purple-500 to-pink-500 ">
-  <div className="p-[4px] rounded-full bg-white dark:bg-zinc-900">
+  <div className="p-[4px] rounded-full">
     <div className="flex h-16 w-16 items-center justify-center rounded-full overflow-hidden shadow-2xl">
-      <img src={Logo} alt="Logo" className="h-full w-full object-cover" />
+    <BrandLogo className='w-full h-full'/>
     </div>
   </div>
 
@@ -23,8 +23,8 @@ const Preloader = () => {
 
       {/* 2. TEXT / BRAND NAME */}
       <div className=' flex flex-col items-center justify-center'>
-      <h1 className="mb-4 text-2xl font-semibold tracking-widest dark:text-gray-200 text-zinc-800 font-Eagle">
-        Hearthen
+      <h1 className="mb-4 text-2xl font-bold tracking-widest dark:text-gray-200 text-zinc-800 font-Eagle">
+        Doxtell
       </h1>
        <p className=' text-[12px] font-Playfair text-zinc-800 dark:text-zinc-100'>Loading Your Creative Space...</p>
       </div>

@@ -1,13 +1,15 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, Info, Trophy, Tag, DollarSign, Heart, MessageCircle, Share2, Eye, ChevronLeft, ChevronRight } from 'lucide-react';
+import ShareModal from '../../../components/models/share.model';
+
 
 const fmt = (n) => n ? Intl.NumberFormat('en-US', { notation: 'compact', maximumFractionDigits: 1 }).format(n) : '0';
 
 const STATS = [
   { key: 'likesCount',    icon: Heart,         hoverColor: 'hover:text-rose-500'    },
   { key: 'commentsCount', icon: MessageCircle, hoverColor: 'hover:text-blue-500'    },
-  { key: 'sharesCount',   icon: Share2,        hoverColor: 'hover:text-emerald-500' },
+  // { key: 'sharesCount',   icon: Share2,        hoverColor: 'hover:text-emerald-500' },
   { key: 'viewsCount',    icon: Eye,           hoverColor: 'hover:text-zinc-500'    },
 ];
 
@@ -15,6 +17,7 @@ export default function Lightbox({ item, onClose }) {
   const [showInfo, setShowInfo] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
   const [currentIndex, setCurrentIndex] = useState(0); // Slider state
+  const [openShare, setOpenShare] = useState(false)
 
   // Reset index when a new item is opened
   useEffect(() => {
@@ -199,6 +202,9 @@ export default function Lightbox({ item, onClose }) {
                       <span className="text-xs font-semibold text-zinc-200">{fmt(item[key])}</span>
                     </div>
                   ))}
+                  <div onClick={() => setOpenShare(true)}>
+                    <span><Share2/></span>
+                  </div>
                 </div>
 
                 <div>
@@ -222,6 +228,15 @@ export default function Lightbox({ item, onClose }) {
           </>
         )}
       </AnimatePresence>
+      {openShare && (
+              <ShareModal
+                isOpen={openShare}
+                onClose={() => setOpenShare(false)}
+                title={item?.title}
+                text={item?.description}
+                url={`${window.location.origin}/media/${item?._id}`}
+              />
+            )}
     </motion.div>
   );
 }

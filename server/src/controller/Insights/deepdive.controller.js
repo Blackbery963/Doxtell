@@ -206,11 +206,13 @@ export const getAllDeepdives = async (req, res) => {
     res.json(deepdive)
 
     } catch (error) {
-        console.error("Error in getAllDeepdives:", error);
-        res.status(500).json({
+       console.error("Error in getAllDeepdives:", error);
+       return res.status(500).json({
             message: "Failed to fetch deepdives",
             error: error.message
         })
     }
     
 }
+
+

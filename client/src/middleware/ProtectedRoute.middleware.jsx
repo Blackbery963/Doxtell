@@ -5,8 +5,7 @@ export default function ProtectedRoute() {
     const {accessToken, loading} = useAuth()
 
     if(loading){
-        return <div>
-            Hearthen Loading ...  </div>
+        return null
     }
 
     if(!accessToken){
@@ -14,3 +13,6 @@ export default function ProtectedRoute() {
     }
     return <Outlet/>
 }
+
+
+

@@ -90,7 +90,7 @@ const userSchema = new Schema(
         profession: {
             type: String,
             enum: ['Hobbyist', 'Professional', 'Student', 'Other'], // Enforces strict categories (optional, remove enum if they can type anything)
-            default: 'Artist'
+            // default: 'Artist'
         },
         location: {
             type: String,

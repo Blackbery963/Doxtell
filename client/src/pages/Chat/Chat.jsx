@@ -1,610 +1,35 @@
-// // // // import React, { useState, useRef, useEffect } from 'react';
-// // // // import EmojiPicker from 'emoji-picker-react';
-// // // // import { 
-// // // //   Send, Paperclip, Mic, Smile, X, Image as ImageIcon, 
-// // // //   FileText, ChevronLeft, ChevronRight, Settings,
-// // // //   Check, CheckCheck, PanelRight,
-// // // //   Phone, Video
-// // // // } from 'lucide-react';
-// // // // import { Link } from 'react-router-dom';
-// // // // import Logo from "../../assets/Logo.jpeg"
-
-// // // // // --- Click Outside Hook ---
-// // // // function useClickOutside(ref, handler) {
-// // // //   useEffect(() => {
-// // // //     const listener = (event) => {
-// // // //       if (!ref.current || ref.current.contains(event.target)) return;
-// // // //       handler(event);
-// // // //     };
-// // // //     document.addEventListener("mousedown", listener);
-// // // //     document.addEventListener("touchstart", listener);
-// // // //     return () => {
-// // // //       document.removeEventListener("mousedown", listener);
-// // // //       document.removeEventListener("touchstart", listener);
-// // // //     };
-// // // //   }, [ref, handler]);
-// // // // }
-
-// // // // // --- Data ---
-// // // // const CONTACTS = [
-// // // //   { id: 1, name: 'Sarah Wilson', avatar: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=150&h=150&fit=crop', status: 'online', role: 'Art Director', bio: 'Capturing moments 📸 | Design enthusiast', lastMsg: 'Sent the assets!', unread: 2 },
-// // // //   { id: 2, name: 'Alex Chen', avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&h=150&fit=crop', status: 'away', role: 'Lead Dev', bio: 'Full stack overflow.', lastMsg: 'Deploying now...', unread: 0 },
-// // // //   { id: 3, name: 'Emily Davis', avatar: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=150&h=150&fit=crop', status: 'online', role: 'Product Owner', bio: 'Coffee first, roadmap second.', lastMsg: 'Meeting at 3?', unread: 0 },
-// // // //   { id: 4, name: 'James Rod', avatar: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=150&h=150&fit=crop', status: 'offline', role: 'Manager', bio: 'Approved.', lastMsg: 'Approved.', unread: 0 },
-// // // //   { id: 5, name: 'Lisa Ray', avatar: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=150&h=150&fit=crop', status: 'online', role: 'Marketing', bio: 'Check email.', lastMsg: 'Check email.', unread: 1 },
-// // // //   { id: 6, name: 'Tom Baker', avatar: 'https://images.unsplash.com/photo-1599566150163-29194dcaad36?w=150&h=150&fit=crop', status: 'online', role: 'Sales', bio: 'Call me.', lastMsg: 'Call me.', unread: 0 },
-// // // // ];
-
-// // // // const WALLPAPERS = [
-// // // //   { id: 'light-clean', name: 'Light Clean', value: 'linear-gradient(to bottom right, #ffffff 0%, #f5f5f5 100%)' }, 
-// // // //   { id: 'dark-minimal', name: 'Dark Minimal', value: 'linear-gradient(to bottom right, #09090b 0%, #18181b 100%)' },
-// // // //   { id: 'zinc-subtle', name: 'Zinc Subtle', value: 'linear-gradient(to bottom right, #fafafa 0%, #f4f4f5 100%)' },
-// // // //   { id: 'slate-dark', name: 'Slate Dark', value: 'linear-gradient(to bottom right, #0f172a 0%, #1e293b 100%)' },
-// // // //   { id: 'neutral', name: 'Neutral Gray', value: 'linear-gradient(to bottom right, #7f8c8d 0%, #95a5a6 100%)' },
-// // // // ];
-
-// // // // const INITIAL_MESSAGES = [
-// // // //   { id: 1, senderId: 2, text: 'Hey! Did you see the new design concepts?', time: '10:30 AM', type: 'text', reactions: [], status: 'read' },
-// // // //   { id: 2, senderId: 0, text: 'Yes, looking sharp! ✨', time: '10:32 AM', type: 'text', reactions: ['❤️'], status: 'read' },
-// // // //   { id: 3, senderId: 2, text: 'Here is the revised background.', time: '10:35 AM', type: 'text', reactions: [], status: 'read' },
-// // // //   { id: 4, senderId: 2, url: 'https://images.unsplash.com/photo-1614850523060-8da1d56ae167?w=600', text: 'design_v2.jpg', time: '10:35 AM', type: 'image', reactions: [], status: 'read' },
-// // // // ];
-
-// // // // const ChatApp = () => {
-// // // //   // --- State ---
-// // // //   const [isSidebarExpanded, setIsSidebarExpanded] = useState(true);
-// // // //   const [showRightPanel, setShowRightPanel] = useState(false);
-// // // //   const [galleryTab, setGalleryTab] = useState('media');
-// // // //   const [selectedContact, setSelectedContact] = useState(CONTACTS[0]);
-// // // //   const [messages, setMessages] = useState(INITIAL_MESSAGES);
-// // // //   const [inputText, setInputText] = useState('');
-  
-// // // //   // --- Wallpaper with localStorage ---
-// // // //   const [currentWallpaper, setCurrentWallpaper] = useState(() => {
-// // // //     const saved = localStorage.getItem('chatWallpaper');
-// // // //     return saved ? JSON.parse(saved) : WALLPAPERS[1];
-// // // //   });
-
-// // // //   // --- Popups ---
-// // // //   const [showEmoji, setShowEmoji] = useState(false);
-// // // //   const [showAttachMenu, setShowAttachMenu] = useState(false);
-// // // //   const [showWallpaperMenu, setShowWallpaperMenu] = useState(false);
-
-// // // //   // --- Refs ---
-// // // //   const scrollRef = useRef(null);
-// // // //   const fileInputRef = useRef(null);
-// // // //   const emojiRef = useRef(null);
-// // // //   const attachRef = useRef(null);
-// // // //   const wpMenuRef = useRef(null);
-
-// // // //   useClickOutside(emojiRef, () => setShowEmoji(false));
-// // // //   useClickOutside(attachRef, () => setShowAttachMenu(false));
-// // // //   useClickOutside(wpMenuRef, () => setShowWallpaperMenu(false));
-
-// // // //   // --- Effects ---
-// // // //   useEffect(() => {
-// // // //     if (scrollRef.current) {
-// // // //       scrollRef.current.scrollTop = scrollRef.current.scrollHeight;
-// // // //     }
-// // // //   }, [messages]);
-
-// // // //   useEffect(() => {
-// // // //     localStorage.setItem('chatWallpaper', JSON.stringify(currentWallpaper));
-// // // //   }, [currentWallpaper]);
-
-// // // //   // --- Handlers ---
-// // // //   const handleSend = (e) => {
-// // // //     e.preventDefault();
-// // // //     if (!inputText.trim()) return;
-    
-// // // //     const newMsg = {
-// // // //       id: Date.now(),
-// // // //       senderId: 0,
-// // // //       text: inputText,
-// // // //       time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
-// // // //       type: 'text',
-// // // //       reactions: [],
-// // // //       status: 'sent'
-// // // //     };
-// // // //     setMessages(prev => [...prev, newMsg]);
-// // // //     setInputText('');
-// // // //     setShowEmoji(false);
-// // // //   };
-
-// // // //   const handleDoubleTap = (msgId) => {
-// // // //     setMessages(prev => prev.map(msg => {
-// // // //       if (msg.id === msgId) {
-// // // //         const hasLiked = msg.reactions.includes('❤️');
-// // // //         return { ...msg, reactions: hasLiked ? msg.reactions.filter(r => r !== '❤️') : [...msg.reactions, '❤️'] };
-// // // //       }
-// // // //       return msg;
-// // // //     }));
-// // // //   };
-
-// // // //   const handleFileUpload = () => {
-// // // //     if(fileInputRef.current) {
-// // // //       fileInputRef.current.click();
-// // // //       setShowAttachMenu(false);
-// // // //     }
-// // // //   };
-
-// // // //   return (
-// // // //     <div className="fixed inset-0 bg-gradient-to-br from-zinc-50 via-white to-zinc-50 dark:from-zinc-950 dark:via-zinc-900 dark:to-zinc-950 text-zinc-900 dark:text-zinc-100 font-sans overflow-hidden flex flex-col md:flex-row p-0 md:p-4 md:gap-4 gap-0 transition-all duration-500">
-      
-// // // //       {/* --- BACKGROUND WALLPAPER --- */}
-// // // //       <div className="absolute inset-0 z-0">
-// // // //         <div 
-// // // //           className="absolute inset-0 transition-all duration-1000 ease-in-out"
-// // // //           style={{ background: currentWallpaper.value }}
-// // // //         />
-// // // //         <div className="absolute inset-0 bg-white/40 dark:bg-black/60 backdrop-blur-sm" />
-// // // //       </div>
-
-// // // //       {/* --- SIDEBAR --- */}
-// // // //       <div className={`
-// // // //         relative z-20 flex transition-all duration-300 ease-out
-// // // //         bg-white/30 dark:bg-zinc-900/40 backdrop-blur-2xl 
-// // // //         border border-white/20 dark:border-zinc-800/50
-// // // //         shadow-xl
-// // // //         ${isSidebarExpanded ? 'md:w-80' : 'md:w-20'}
-// // // //         w-full h-[70px] md:h-auto md:rounded-2xl
-// // // //         flex-row md:flex-col items-center md:items-stretch
-// // // //       `}>
-        
-// // // //         {/* Logo Section */}
-// // // //         <div className={`
-// // // //           flex items-center lg:justify-start justify-center px-2 shrink-0 z-20
-// // // //           h-full md:h-20 w-[70px] md:w-auto
-// // // //           border-r border-white/10 md:border-none md:border-b md:border-white/10
-// // // //           transition-all duration-300
-// // // //         `}>
-// // // //           <Link to="/" className="group flex items-center gap-3">
-// // // //             <div className="h-10 w-10 rounded-lg overflow-hidden bg-gradient-to-br from-zinc-900 to-zinc-800 dark:from-white dark:to-zinc-100 shadow-lg group-hover:scale-110 transition-transform duration-300">
-// // // //               <img src={Logo} alt="Logo" className="w-full h-full object-cover" />
-// // // //             </div>
-// // // //             {isSidebarExpanded && (
-// // // //               <h1 className="hidden md:block font-medium text-base tracking-tight font-Eagle text-zinc-900 dark:text-white">
-// // // //                 Hearthen
-// // // //               </h1>
-// // // //             )}
-// // // //           </Link>
-// // // //         </div>
-
-// // // //         {/* Contacts List */}
-// // // //         <div className="
-// // // //           flex-1 min-w-0
-// // // //           flex md:flex-col 
-// // // //           overflow-x-auto md:overflow-x-hidden md:overflow-y-auto 
-// // // //           no-scrollbar
-// // // //           p-2 gap-2
-// // // //         ">
-// // // //           {CONTACTS.map((contact, idx) => (
-// // // //             <button
-// // // //               key={contact.id}
-// // // //               onClick={() => setSelectedContact(contact)}
-// // // //               className={`
-// // // //                 group relative flex items-center gap-3 p-2 rounded-xl transition-all duration-200 shrink-0
-// // // //                 hover:bg-white/40 dark:hover:bg-white/5
-// // // //                 ${selectedContact.id === contact.id 
-// // // //                   ? 'bg-white/50 dark:bg-white/10 border border-white/40 dark:border-white/10 shadow-md' 
-// // // //                   : 'border border-transparent'}
-// // // //               `}
-// // // //               style={{ animationDelay: `${idx * 30}ms` }}
-// // // //             >
-// // // //               <div className="relative">
-// // // //                 <img 
-// // // //                   src={contact.avatar} 
-// // // //                   className="w-10 h-10 md:w-11 md:h-11 rounded-lg object-cover shadow-sm group-hover:scale-105 transition-transform duration-200" 
-// // // //                   alt={contact.name} 
-// // // //                 />
-// // // //                 <span className={`
-// // // //                   absolute -bottom-1 -right-1 w-3 h-3 rounded-full border-2 border-white dark:border-zinc-900 transition-colors duration-200
-// // // //                   ${contact.status === 'online' ? 'bg-emerald-500' : contact.status === 'away' ? 'bg-amber-500' : 'bg-zinc-400'}
-// // // //                 `} />
-// // // //               </div>
-              
-// // // //               {isSidebarExpanded && (
-// // // //                 <div className="text-left hidden md:block">
-// // // //                   <h3 className="font-medium text-sm text-zinc-900 dark:text-white truncate max-w-[140px]">{contact.name}</h3>
-// // // //                   <p className="text-xs text-zinc-600 dark:text-zinc-400 truncate max-w-[140px]">{contact.lastMsg}</p>
-// // // //                 </div>
-// // // //               )}
-
-// // // //               {contact.unread > 0 && (
-// // // //                 <div className="absolute top-0 right-0 md:top-auto md:bottom-auto md:static w-4 h-4 md:w-5 md:h-5 bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 rounded-full text-[10px] flex items-center justify-center shadow-lg font-semibold">
-// // // //                   {contact.unread}
-// // // //                 </div>
-// // // //               )}
-// // // //             </button>
-// // // //           ))}
-// // // //         </div>
-
-// // // //         {/* Sidebar Toggle */}
-// // // //         <div className="hidden md:flex p-4 justify-center border-t border-white/10 shrink-0">
-// // // //           <button 
-// // // //             onClick={() => setIsSidebarExpanded(!isSidebarExpanded)}
-// // // //             className="p-2 rounded-lg hover:bg-white/20 dark:hover:bg-white/10 text-zinc-600 dark:text-zinc-400 transition-all duration-200"
-// // // //           >
-// // // //             {isSidebarExpanded ? <ChevronLeft size={20} /> : <ChevronRight size={20} />}
-// // // //           </button>
-// // // //         </div>
-// // // //       </div>
-
-// // // //       {/* --- CENTER CHAT --- */}
-// // // //       <div className={`
-// // // //         relative z-10 flex-1 flex flex-col 
-// // // //         bg-white/30 dark:bg-zinc-900/40 backdrop-blur-2xl
-// // // //         border border-white/20 dark:border-zinc-800/50
-// // // //         shadow-xl
-// // // //         md:rounded-2xl overflow-hidden
-// // // //         transition-all duration-300
-// // // //       `}>
-        
-// // // //         {/* Chat Header */}
-// // // //         <div className="h-16 px-4 md:px-6 flex items-center justify-between border-b border-white/10 bg-white/20 dark:bg-black/20">
-// // // //           <div className="flex items-center gap-4">
-// // // //             <div className="flex flex-col">
-// // // //               <h2 className="text-base md:text-lg font-semibold text-zinc-900 dark:text-white leading-tight">{selectedContact.name}</h2>
-// // // //               <div className="flex items-center gap-1.5 mt-0.5">
-// // // //                 <span className={`
-// // // //                   w-2 h-2 rounded-full 
-// // // //                   ${selectedContact.status === 'online' ? 'bg-emerald-500' : selectedContact.status === 'away' ? 'bg-amber-500' : 'bg-zinc-400'}
-// // // //                   animate-pulse
-// // // //                 `}/>
-// // // //                 <span className="text-xs text-zinc-500 dark:text-zinc-400 font-medium capitalize">{selectedContact.status}</span>
-// // // //               </div>
-// // // //             </div>
-// // // //           </div>
-
-// // // //           <div className="flex items-center gap-1 md:gap-2">
-// // // //             <button className="p-2 rounded-lg hover:bg-white/30 dark:hover:bg-white/10 text-zinc-600 dark:text-zinc-400 transition-all duration-200 hover:scale-110">
-// // // //               <Phone size={18}/>
-// // // //             </button>
-// // // //             <button className="p-2 rounded-lg hover:bg-white/30 dark:hover:bg-white/10 text-zinc-600 dark:text-zinc-400 transition-all duration-200 hover:scale-110">
-// // // //               <Video size={18}/>
-// // // //             </button>
-            
-// // // //             <div className="relative" ref={wpMenuRef}>
-// // // //               <button 
-// // // //                 onClick={() => setShowWallpaperMenu(!showWallpaperMenu)}
-// // // //                 className="p-2 rounded-lg hover:bg-white/30 dark:hover:bg-white/10 text-zinc-600 dark:text-zinc-400 transition-all duration-200 hover:scale-110"
-// // // //               >
-// // // //                 <Settings size={18}/>
-// // // //               </button>
-              
-// // // //               {showWallpaperMenu && (
-// // // //                 <div className="absolute top-12 right-0 w-72 p-4 bg-white/80 dark:bg-zinc-900/90 backdrop-blur-2xl border border-white/40 dark:border-white/10 rounded-2xl shadow-2xl z-50 animate-in fade-in slide-in-from-top-2 duration-200">
-// // // //                   <p className="text-xs font-semibold text-zinc-600 dark:text-zinc-400 uppercase tracking-wider mb-3">Theme</p>
-// // // //                   <div className="grid grid-cols-2 gap-2">
-// // // //                     {WALLPAPERS.map(wp => (
-// // // //                       <button
-// // // //                         key={wp.id}
-// // // //                         onClick={() => { setCurrentWallpaper(wp); setShowWallpaperMenu(false); }}
-// // // //                         className={`
-// // // //                           relative h-20 rounded-lg overflow-hidden border-2 transition-all duration-200 hover:scale-105
-// // // //                           ${currentWallpaper.id === wp.id 
-// // // //                             ? 'border-zinc-900 dark:border-white shadow-lg' 
-// // // //                             : 'border-transparent hover:border-zinc-300 dark:hover:border-zinc-700'}
-// // // //                         `}
-// // // //                       >
-// // // //                         <div className="absolute inset-0" style={{ background: wp.value }}/>
-// // // //                         <div className="absolute inset-0 bg-black/0 hover:bg-black/10 dark:hover:bg-white/5 transition-colors"/>
-// // // //                       </button>
-// // // //                     ))}
-// // // //                   </div>
-// // // //                 </div>
-// // // //               )}
-// // // //             </div>
-
-// // // //             <button 
-// // // //               onClick={() => setShowRightPanel(!showRightPanel)} 
-// // // //               className={`
-// // // //                 p-2 rounded-lg transition-all duration-200 hover:scale-110
-// // // //                 ${showRightPanel 
-// // // //                   ? 'bg-white/40 dark:bg-white/10 text-zinc-900 dark:text-white' 
-// // // //                   : 'hover:bg-white/30 dark:hover:bg-white/10 text-zinc-600 dark:text-zinc-400'}
-// // // //               `}
-// // // //             >
-// // // //               <PanelRight size={18}/>
-// // // //             </button>
-// // // //           </div>
-// // // //         </div>
-
-// // // //         {/* Messages Area */}
-// // // //         <div ref={scrollRef} className="flex-1 overflow-y-auto p-4 md:p-6 space-y-5 scroll-smooth">
-// // // //           {messages.map((msg, idx) => {
-// // // //             const isMe = msg.senderId === 0;
-// // // //             return (
-// // // //               <div 
-// // // //                 key={msg.id} 
-// // // //                 className={`flex ${isMe ? 'justify-end' : 'justify-start'} animate-in fade-in slide-in-from-bottom-2 duration-300`}
-// // // //                 style={{ animationDelay: `${idx * 50}ms` }}
-// // // //               >
-// // // //                 <div className={`flex flex-col max-w-[85%] md:max-w-[65%] ${isMe ? 'items-end' : 'items-start'}`}>
-                  
-// // // //                   <div 
-// // // //                     onDoubleClick={() => handleDoubleTap(msg.id)}
-// // // //                     className={`
-// // // //                       relative px-4 py-3 rounded-2xl cursor-pointer select-none transition-all duration-200 active:scale-95 group shadow-md hover:shadow-lg
-// // // //                       ${isMe 
-// // // //                         ? 'bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 rounded-br-none border border-zinc-800/50 dark:border-white/20' 
-// // // //                         : 'bg-white/60 dark:bg-zinc-800/60 backdrop-blur-lg text-zinc-900 dark:text-white border border-white/40 dark:border-white/10 rounded-bl-none'
-// // // //                       }
-// // // //                     `}
-// // // //                   >
-// // // //                     {msg.type === 'image' && (
-// // // //                       <div className="mb-2 rounded-lg overflow-hidden shadow-md">
-// // // //                         <img src={msg.url} alt="attachment" className="max-w-full h-auto object-cover max-h-64"/>
-// // // //                       </div>
-// // // //                     )}
-                    
-// // // //                     <p className="text-[15px] leading-relaxed whitespace-pre-wrap font-medium">{msg.text}</p>
-                    
-// // // //                     {msg.reactions.length > 0 && (
-// // // //                       <div className={`
-// // // //                         absolute -bottom-2.5 ${isMe ? '-left-3' : '-right-3'} 
-// // // //                         bg-white dark:bg-zinc-800 backdrop-blur-xl px-2 py-0.5 rounded-full shadow-lg 
-// // // //                         text-[12px] border border-white/40 dark:border-white/10
-// // // //                         transition-all duration-200 group-hover:scale-110
-// // // //                       `}>
-// // // //                         {msg.reactions.join('')}
-// // // //                       </div>
-// // // //                     )}
-// // // //                   </div>
-                  
-// // // //                   <div className="flex items-center gap-1.5 mt-1.5 px-2 opacity-70">
-// // // //                     <span className="text-[11px] font-medium text-zinc-600 dark:text-zinc-400">{msg.time}</span>
-// // // //                     {isMe && (
-// // // //                       msg.status === 'read' 
-// // // //                         ? <CheckCheck size={13} className="text-zinc-600 dark:text-zinc-400"/> 
-// // // //                         : <Check size={13} className="text-zinc-500 dark:text-zinc-500"/>
-// // // //                     )}
-// // // //                   </div>
-// // // //                 </div>
-// // // //               </div>
-// // // //             );
-// // // //           })}
-// // // //         </div>
-
-// // // //         {/* Input Area */}
-// // // //         <div className="p-4 md:p-6 border-t border-white/10">
-// // // //           <form 
-// // // //             onSubmit={handleSend}
-// // // //             className="
-// // // //               relative flex items-end gap-2 
-// // // //               bg-white/40 dark:bg-zinc-800/40 backdrop-blur-2xl 
-// // // //               border border-white/30 dark:border-white/10 
-// // // //               p-3 rounded-2xl shadow-lg
-// // // //               transition-all duration-200
-// // // //               focus-within:bg-white/50 dark:focus-within:bg-zinc-800/60
-// // // //               focus-within:border-white/40 dark:focus-within:border-white/20
-// // // //             "
-// // // //           >
-// // // //             <input type="file" ref={fileInputRef} className="hidden" />
-
-// // // //             <div className="relative" ref={attachRef}>
-// // // //               <button 
-// // // //                 type="button" 
-// // // //                 onClick={() => setShowAttachMenu(!showAttachMenu)}
-// // // //                 className={`
-// // // //                   p-2.5 rounded-lg transition-all duration-200 hover:scale-110
-// // // //                   ${showAttachMenu 
-// // // //                     ? 'bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 rotate-45' 
-// // // //                     : 'text-zinc-600 dark:text-zinc-400 hover:bg-white/30 dark:hover:bg-white/10'}
-// // // //                 `}
-// // // //               >
-// // // //                 <Paperclip size={20} />
-// // // //               </button>
-              
-// // // //               {showAttachMenu && (
-// // // //                 <div className="
-// // // //                   absolute bottom-14 left-0 flex flex-col gap-1 p-2 
-// // // //                   bg-white/80 dark:bg-zinc-900/90 backdrop-blur-2xl 
-// // // //                   border border-white/40 dark:border-white/10 
-// // // //                   rounded-xl shadow-xl w-48 
-// // // //                   animate-in fade-in slide-in-from-bottom-2 duration-200
-// // // //                 ">
-// // // //                   <button 
-// // // //                     type="button" 
-// // // //                     onClick={handleFileUpload} 
-// // // //                     className="flex items-center gap-3 p-2.5 hover:bg-black/5 dark:hover:bg-white/10 rounded-lg text-sm font-medium text-zinc-700 dark:text-zinc-200 transition-all duration-200"
-// // // //                   >
-// // // //                     <div className="p-1.5 bg-blue-100 dark:bg-blue-900/40 text-blue-600 dark:text-blue-400 rounded-md">
-// // // //                       <ImageIcon size={16}/>
-// // // //                     </div> 
-// // // //                     Photos
-// // // //                   </button>
-// // // //                   <button 
-// // // //                     type="button" 
-// // // //                     onClick={handleFileUpload}
-// // // //                     className="flex items-center gap-3 p-2.5 hover:bg-black/5 dark:hover:bg-white/10 rounded-lg text-sm font-medium text-zinc-700 dark:text-zinc-200 transition-all duration-200"
-// // // //                   >
-// // // //                     <div className="p-1.5 bg-pink-100 dark:bg-pink-900/40 text-pink-600 dark:text-pink-400 rounded-md">
-// // // //                       <Video size={16}/>
-// // // //                     </div> 
-// // // //                     Video
-// // // //                   </button>
-// // // //                   <button 
-// // // //                     type="button" 
-// // // //                     onClick={handleFileUpload}
-// // // //                     className="flex items-center gap-3 p-2.5 hover:bg-black/5 dark:hover:bg-white/10 rounded-lg text-sm font-medium text-zinc-700 dark:text-zinc-200 transition-all duration-200"
-// // // //                   >
-// // // //                     <div className="p-1.5 bg-amber-100 dark:bg-amber-900/40 text-amber-600 dark:text-amber-400 rounded-md">
-// // // //                       <FileText size={16}/>
-// // // //                     </div> 
-// // // //                     File
-// // // //                   </button>
-// // // //                 </div>
-// // // //               )}
-// // // //             </div>
-
-// // // //             <div className="flex-1 relative">
-// // // //               {showEmoji && (
-// // // //                 <div 
-// // // //                   ref={emojiRef} 
-// // // //                   className="absolute bottom-14 left-0 shadow-2xl rounded-2xl overflow-hidden border border-white/20 dark:border-white/10 animate-in fade-in scale-95 duration-200"
-// // // //                 >
-// // // //                   <EmojiPicker theme="auto" onEmojiClick={(e) => setInputText(prev => prev + e.emoji)} width={300} height={350}/>
-// // // //                 </div>
-// // // //               )}
-// // // //               <textarea
-// // // //                 value={inputText}
-// // // //                 onChange={(e) => setInputText(e.target.value)}
-// // // //                 onKeyDown={(e) => e.key === 'Enter' && !e.shiftKey && handleSend(e)}
-// // // //                 placeholder="Type something..."
-// // // //                 rows={1}
-// // // //                 className="
-// // // //                   w-full bg-transparent max-h-32 py-2.5 px-2 
-// // // //                   text-[15px] text-zinc-900 dark:text-white 
-// // // //                   placeholder-zinc-500 dark:placeholder-zinc-500
-// // // //                   focus:outline-none resize-none no-scrollbar
-// // // //                   font-medium
-// // // //                 "
-// // // //               />
-// // // //             </div>
-            
-// // // //             <div className="flex items-center gap-1">
-// // // //               <button 
-// // // //                 type="button" 
-// // // //                 onClick={() => setShowEmoji(!showEmoji)} 
-// // // //                 className="p-2.5 text-zinc-600 dark:text-zinc-400 hover:text-amber-500 dark:hover:text-amber-400 transition-colors duration-200 hover:scale-110"
-// // // //               >
-// // // //                 <Smile size={20}/>
-// // // //               </button>
-              
-// // // //               {inputText.trim() ? (
-// // // //                 <button 
-// // // //                   type="submit" 
-// // // //                   className="p-2.5 bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 rounded-lg shadow-lg hover:scale-110 active:scale-95 transition-all duration-200 font-semibold"
-// // // //                 >
-// // // //                   <Send size={18} fill="currentColor"/>
-// // // //                 </button>
-// // // //               ) : (
-// // // //                 <button 
-// // // //                   type="button" 
-// // // //                   className="p-2.5 text-zinc-600 dark:text-zinc-400 hover:scale-110 transition-all duration-200"
-// // // //                 >
-// // // //                   <Mic size={20}/>
-// // // //                 </button>
-// // // //               )}
-// // // //             </div>
-// // // //           </form>
-// // // //         </div>
-// // // //       </div>
-
-// // // //       {/* --- RIGHT PANEL (Profile) --- */}
-// // // //       {showRightPanel && (
-// // // //         <div className={`
-// // // //           fixed inset-y-0 right-0 z-50 w-full md:w-80 md:relative md:rounded-2xl 
-// // // //           flex flex-col overflow-hidden 
-// // // //           bg-white/30 dark:bg-zinc-900/40 backdrop-blur-2xl
-// // // //           border border-white/20 dark:border-zinc-800/50
-// // // //           shadow-xl
-// // // //           animate-in slide-in-from-right-full duration-300
-// // // //           md:animate-in md:fade-in md:duration-200
-// // // //         `}>
-// // // //           <div className="h-16 px-6 flex items-center justify-between border-b border-white/10">
-// // // //             <h3 className="font-semibold text-zinc-900 dark:text-white">Profile</h3>
-// // // //             <button 
-// // // //               onClick={() => setShowRightPanel(false)} 
-// // // //               className="p-2 hover:bg-white/20 dark:hover:bg-white/10 rounded-lg transition-all duration-200"
-// // // //             >
-// // // //               <X size={20} className="text-zinc-600 dark:text-zinc-400"/>
-// // // //             </button>
-// // // //           </div>
-
-// // // //           <div className="flex-1 flex flex-col overflow-y-auto no-scrollbar">
-// // // //             <div className="flex flex-col items-center p-6 border-b border-white/10">
-// // // //               <div className="relative mb-4 group cursor-pointer">
-// // // //                 <div className="absolute inset-0 bg-gradient-to-br from-zinc-800 to-zinc-900 dark:from-white dark:to-zinc-100 rounded-full blur-md opacity-0 group-hover:opacity-40 transition-opacity duration-300"/>
-// // // //                 <img 
-// // // //                   src={selectedContact.avatar} 
-// // // //                   className="relative w-24 h-24 rounded-full object-cover border-3 border-white/40 dark:border-white/10 group-hover:scale-105 transition-transform duration-300" 
-// // // //                   alt="profile" 
-// // // //                 />
-// // // //               </div>
-// // // //               <h2 className="text-xl font-semibold text-zinc-900 dark:text-white">{selectedContact.name}</h2>
-// // // //               <p className="text-sm text-zinc-600 dark:text-zinc-400 font-medium mb-4">{selectedContact.role}</p>
-              
-// // // //               <p className="text-center text-sm text-zinc-700 dark:text-zinc-300 bg-white/40 dark:bg-black/20 p-3 rounded-xl backdrop-blur-lg border border-white/20 dark:border-white/5">
-// // // //                 "{selectedContact.bio}"
-// // // //               </p>
-
-// // // //               <div className="flex gap-3 mt-6 w-full">
-// // // //                 <button className="flex-1 py-2.5 bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 rounded-lg text-sm font-semibold shadow-lg hover:opacity-90 transition-opacity duration-200">
-// // // //                   Message
-// // // //                 </button>
-// // // //                 <button className="flex-1 py-2.5 bg-white/40 dark:bg-white/10 border border-white/40 dark:border-white/10 rounded-lg text-sm font-semibold hover:bg-white/50 dark:hover:bg-white/15 transition-all duration-200 text-zinc-900 dark:text-white">
-// // // //                   Call
-// // // //                 </button>
-// // // //               </div>
-// // // //             </div>
-
-// // // //             <div className="p-4 space-y-4 flex-1">
-// // // //               <div className="flex gap-1 rounded-lg">
-// // // //                 {['media', 'files', 'links'].map(tab => (
-// // // //                   <button 
-// // // //                     key={tab} 
-// // // //                     onClick={() => setGalleryTab(tab)}
-// // // //                     className={`
-// // // //                       flex-1 py-2 text-xs font-semibold uppercase tracking-wider rounded-lg transition-all duration-200
-// // // //                       ${galleryTab === tab 
-// // // //                         ? 'bg-white/50 dark:bg-zinc-800/60 text-zinc-900 dark:text-white shadow-md' 
-// // // //                         : 'text-zinc-600 dark:text-zinc-400 hover:bg-white/30 dark:hover:bg-white/10'}
-// // // //                     `}
-// // // //                   >
-// // // //                     {tab}
-// // // //                   </button>
-// // // //                 ))}
-// // // //               </div>
-
-// // // //               <div className="grid grid-cols-3 gap-2">
-// // // //                 {[1,2,3,4,5,6].map((item) => (
-// // // //                   <div 
-// // // //                     key={item} 
-// // // //                     className="aspect-square rounded-lg overflow-hidden cursor-pointer hover:opacity-80 transition-opacity duration-200 border border-white/20 dark:border-white/10"
-// // // //                   >
-// // // //                     <img 
-// // // //                       src={`https://images.unsplash.com/photo-${1600000000000 + item}?w=200&fit=crop`} 
-// // // //                       className="w-full h-full object-cover hover:scale-105 transition-transform duration-300" 
-// // // //                       alt="media"
-// // // //                     />
-// // // //                   </div>
-// // // //                 ))}
-// // // //               </div>
-// // // //             </div>
-// // // //           </div>
-// // // //         </div>
-// // // //       )}
-
-// // // //       <style jsx>{`
-// // // //         .no-scrollbar::-webkit-scrollbar { display: none; }
-// // // //         .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-// // // //         @keyframes slide-in-from-bottom-2 {
-// // // //           from { opacity: 0; transform: translateY(8px); }
-// // // //           to { opacity: 1; transform: translateY(0); }
-// // // //         }
-// // // //         .animate-in {
-// // // //           animation: slide-in-from-bottom-2 0.3s ease-out forwards;
-// // // //         }
-// // // //       `}</style>
-// // // //     </div>
-// // // //   );
-// // // // };
-
-// // // // export default ChatApp;
-
-
-
-
 import React, { useState, useRef, useEffect, useMemo } from 'react';
+import { motion, AnimatePresence, MotionConfig } from 'framer-motion';
 import {
-  Search, Plus, Phone, Info, Settings, ArrowUp,
-  Paperclip, Smile, X, ChevronLeft, ImageIcon
+  Search, Plus, Phone, Info, ArrowUp, Paperclip, Smile,
+  ChevronLeft, Image as ImageIcon, BellOff, Palette,
+  Check, CheckCheck, Clock3, Upload, RotateCcw,
+  FileText, Camera, Video
 } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import BrandLogo from '../../components/common/BrandLogo';
 
-// --- click outside ---
+/* ------------------------------------------------------------------ *
+-  EMBER — the signature UI gradient
+- ------------------------------------------------------------------ */
+const EMBER = 'linear-gradient(135deg,#6B1B2A 0%,#B3354D 58%,#E59A5B 135%)';
+const EMBER_TEXT = 'linear-gradient(90deg,#B3354D,#E59A5B)';
+const SPARK_COLORS = ['#E59A5B', '#F6C177', '#B3354D', '#F2A65A'];
+
+/* ------------------------------ hooks ------------------------------ */
+function useMedia(query) {
+  const [match, setMatch] = useState(
+    () => typeof window !== 'undefined' && window.matchMedia(query).matches
+  );
+  useEffect(() => {
+    const mq = window.matchMedia(query);
+    const onChange = (e) => setMatch(e.matches);
+    setMatch(mq.matches);
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, [query]);
+  return match;
+}
+
 function useClickOutside(ref, handler) {
   useEffect(() => {
     const listener = (e) => {
@@ -616,327 +41,736 @@ function useClickOutside(ref, handler) {
   }, [ref, handler]);
 }
 
-// --- data ---
-const CURRENT_USER = { name: 'Swarnadip Biswas', initials: 'SB' };
-
-const CONTACTS = [
-  { id: 1, name: 'Sarah Wilson', initials: 'SW', status: 'online', role: 'Art Director', lastMsg: 'Sent the new assets.', date: 'Jul 1', unread: 2 },
-  { id: 2, name: 'Alex Chen', initials: 'AC', status: 'away', role: 'Lead Dev', lastMsg: 'Deploying the backend now.', date: 'Jun 28', unread: 0 },
-  { id: 3, name: 'Emily Davis', initials: 'ED', status: 'online', role: 'Product', lastMsg: 'Are you going to the meeting?', date: 'Jun 25', unread: 0 },
-  { id: 4, name: 'James Rod', initials: 'JR', status: 'offline', role: 'Manager', lastMsg: 'Can you please email me the...', date: 'Jun 20', unread: 0 },
+/* ------------------------------ data ------------------------------- */
+const INITIAL_CONTACTS = [
+  { id: 1, name: 'Sarah Wilson', initials: 'SW', status: 'online', role: 'Art Director', lastMsg: 'Sent the new assets.', date: 'Jul 1', unread: 2, g: ['#F2A65A', '#B3354D'] },
+  { id: 2, name: 'Alex Chen', initials: 'AC', status: 'away', role: 'Lead Dev', lastMsg: 'No rush — end of week is fine.', date: 'Jun 28', unread: 0, g: ['#7C8CF8', '#3B2A6B'] },
+  { id: 3, name: 'Emily Davis', initials: 'ED', status: 'online', role: 'Product', lastMsg: 'Are you going to the meeting?', date: 'Jun 25', unread: 0, g: ['#5EC4A8', '#1F5F6B'] },
+  { id: 4, name: 'James Rod', initials: 'JR', status: 'offline', role: 'Manager', lastMsg: 'Can you please email me the…', date: 'Jun 20', unread: 0, g: ['#B8B2AC', '#57534E'] },
 ];
 
-const INITIAL_MESSAGES = [
-  { id: 1, senderId: 2, text: 'Did you get a chance to look at the revised layouts?', time: '8:34 AM' },
-  { id: 2, senderId: 2, text: 'No rush — end of week is fine.', time: '8:35 AM' },
-  { id: 3, senderId: 0, text: 'Just went through them. The spacing feels a lot calmer now, nice work.', time: '9:15 AM' },
-  { id: 4, senderId: 0, text: 'Sending detailed notes shortly.', time: '9:16 AM' },
+const INITIAL_THREADS = {
+  1: [
+    { id: 'a1', from: 'them', text: 'Sent the new assets.', time: '9:02 AM' },
+    { id: 'a2', from: 'them', text: 'Let me know if the palette works for the gallery page.', time: '9:03 AM' },
+  ],
+  2: [
+    { id: 'b1', from: 'them', text: 'Did you get a chance to look at the revised layouts?', time: '8:34 AM' },
+    { id: 'b2', from: 'them', text: 'No rush — end of week is fine.', time: '8:35 AM' },
+    { id: 'b3', from: 'me', text: 'Just went through them. The spacing feels a lot calmer now, nice work.', time: '9:15 AM', status: 'seen' },
+    { id: 'b4', from: 'me', text: 'Sending detailed notes shortly.', time: '9:16 AM', status: 'delivered' },
+  ],
+  3: [{ id: 'c1', from: 'them', text: 'Are you going to the meeting?', time: 'Yesterday' }],
+  4: [{ id: 'd1', from: 'them', text: 'Can you please email me the final brief?', time: 'Jun 20' }],
+};
+
+const REPLIES = ['Love that 🎨', 'Makes sense — give me a minute.', 'Perfect, thank you!', 'Let’s go with it ✨'];
+const EMOJIS = ['🎨', '🖌️', '🔥', '✨', '👏', '🖤', '😮', '🙏'];
+
+// const WALLPAPERS = [
+//   { id: 'dusk', name: 'Dusk', bg: 'radial-gradient(60% 45% at 15% 5%,#E59A5B 0%,transparent 70%),radial-gradient(55% 50% at 95% 40%,#B3354D 0%,transparent 70%),linear-gradient(160deg,#3a1a3f,#6B1B2A)' },
+//   { id: 'lagoon', name: 'Lagoon', bg: 'radial-gradient(60% 45% at 85% 5%,#5EC4A8 0%,transparent 70%),radial-gradient(55% 50% at 5% 85%,#7C8CF8 0%,transparent 70%),linear-gradient(160deg,#1F5F6B,#2a2a63)' },
+//   { id: 'blush', name: 'Blush', bg: 'radial-gradient(60% 45% at 80% 0%,#F6C177 0%,transparent 70%),radial-gradient(55% 50% at 10% 70%,#F2A6B8 0%,transparent 70%),linear-gradient(160deg,#f4d9d0,#e8c3cf)' },
+//   { id: 'ink', name: 'Ink', bg: 'radial-gradient(70% 50% at 50% 0%,#57534E 0%,transparent 75%),linear-gradient(180deg,#27272a,#0c0a09)' },
+// ];
+
+const WALLPAPERS = [
+  { id: 'dusk', name: 'Dusk', bg: 'radial-gradient(60% 45% at 15% 5%,#E59A5B 0%,transparent 70%),radial-gradient(55% 50% at 95% 40%,#B3354D 0%,transparent 70%),linear-gradient(160deg,#3a1a3f,#6B1B2A)' },
+  { id: 'lagoon', name: 'Lagoon', bg: 'radial-gradient(60% 45% at 85% 5%,#5EC4A8 0%,transparent 70%),radial-gradient(55% 50% at 5% 85%,#7C8CF8 0%,transparent 70%),linear-gradient(160deg,#1F5F6B,#2a2a63)' },
+  { id: 'blush', name: 'Blush', bg: 'radial-gradient(60% 45% at 80% 0%,#F6C177 0%,transparent 70%),radial-gradient(55% 50% at 10% 70%,#F2A6B8 0%,transparent 70%),linear-gradient(160deg,#f4d9d0,#e8c3cf)' },
+  { id: 'ink', name: 'Ink', bg: 'radial-gradient(70% 50% at 50% 0%,#57534E 0%,transparent 75%),linear-gradient(180deg,#27272a,#0c0a09)' },
+  // New Additions:
+  { id: 'nebula', name: 'Nebula', bg: 'radial-gradient(60% 45% at 15% 15%,#C084FC 0%,transparent 70%),radial-gradient(55% 50% at 90% 80%,#F472B6 0%,transparent 70%),linear-gradient(160deg,#312E81,#1E1B4B)' },
+  { id: 'flora', name: 'Flora', bg: 'radial-gradient(60% 45% at 20% 10%,#A3E635 0%,transparent 70%),radial-gradient(55% 50% at 85% 85%,#10B981 0%,transparent 70%),linear-gradient(160deg,#064E3B,#022C22)' }
 ];
 
-const statusColor = (s) => (s === 'online' ? 'bg-emerald-500' : s === 'away' ? 'bg-amber-500' : 'bg-zinc-300 dark:bg-white/25');
+
+const WP_KEY = 'hearthen-chat-wallpaper';
+const STATUS_LABEL = { sending: 'Sending', sent: 'Sent', delivered: 'Delivered', seen: 'Seen' };
+
 const statusLabel = (s) => (s === 'online' ? 'Active now' : s === 'away' ? 'Away' : 'Offline');
+const nowTime = () => new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
 
+/* ---------------------------- small parts -------------------------- */
+const Avatar = ({ c, size = 44 }) => (
+  <div className="relative shrink-0" style={{ width: size, height: size }}>
+    <div
+      className="flex h-full w-full items-center justify-center rounded-full font-semibold text-white shadow-sm"
+      style={{ background: `linear-gradient(145deg,${c.g[0]},${c.g[1]})`, fontSize: size * 0.3 }}
+    >
+      {c.initials}
+    </div>
+  </div>
+);
+
+const TypingEmbers = () => (
+  <div className="flex items-center gap-1 px-1 py-2.5">
+    {[0, 1, 2].map((i) => (
+      <motion.span
+        key={i}
+        className="h-1.5 w-1.5 rounded-full"
+        style={{ background: EMBER }}
+        animate={{ y: [0, -4, 0], opacity: [0.45, 1, 0.45] }}
+        transition={{ duration: 0.9, repeat: Infinity, delay: i * 0.15, ease: 'easeInOut' }}
+      />
+    ))}
+  </div>
+);
+
+const Ticks = ({ status }) => (
+  <span
+    className={`inline-flex items-center ${
+      status === "seen"
+        ? "text-[#D6566D]"
+        : "text-zinc-400 dark:text-zinc-500"
+    }`}
+  >
+    {status === "sending" ? (
+      <Clock3 size={11} strokeWidth={1.8} />
+    ) : (
+      <CheckCheck
+        size={13}
+        strokeWidth={1.8}
+      />
+    )}
+  </span>
+);
+
+/* ------------------------------ page ------------------------------- */
 const ChatApp = () => {
-  const [selectedContact, setSelectedContact] = useState(null);
+  const isDesktop = useMedia('(min-width: 768px)');
+
+  const [contacts, setContacts] = useState(INITIAL_CONTACTS);
+  const [threads, setThreads] = useState(INITIAL_THREADS);
+  const [activeId, setActiveId] = useState(null);
   const [query, setQuery] = useState('');
-  const [messages, setMessages] = useState(INITIAL_MESSAGES);
-  const [inputText, setInputText] = useState('');
+  const [draft, setDraft] = useState('');
   const [showEmoji, setShowEmoji] = useState(false);
-  const [showDetails, setShowDetails] = useState(false);
+  const [showAttach, setShowAttach] = useState(false);
+  const [showInfo, setShowInfo] = useState(false);
+  const [typingId, setTypingId] = useState(null);
+  const [sparks, setSparks] = useState([]);
+  const [wp, setWp] = useState(() => {
+    try {
+      const v = JSON.parse(localStorage.getItem(WP_KEY));
+      if (v && 'bg' in v) return { bg: v.bg, dim: v.dim ?? 45 };
+    } catch {}
+    return { bg: WALLPAPERS[0].bg, dim: 45 };
+  });
+  const fileRef = useRef(null);
 
   const emojiRef = useRef(null);
+  const attachRef = useRef(null);
   const scrollRef = useRef(null);
+  const taRef = useRef(null);
+  const timers = useRef([]);
+  
   useClickOutside(emojiRef, () => setShowEmoji(false));
+  useClickOutside(attachRef, () => setShowAttach(false));
+  useEffect(() => () => timers.current.forEach(clearTimeout), []);
+
+  const contact = contacts.find((c) => c.id === activeId) || null;
+  const thread = threads[activeId] || [];
+  const hasText = draft.trim().length > 0;
 
   useEffect(() => {
-    const handleResize = () => {
-      if (window.innerWidth >= 768 && !selectedContact) setSelectedContact(CONTACTS[0]);
-    };
-    handleResize();
-    window.addEventListener('resize', handleResize);
-    return () => window.removeEventListener('resize', handleResize);
-  }, [selectedContact]);
+    if (isDesktop && activeId == null) setActiveId(INITIAL_CONTACTS[0].id);
+  }, [isDesktop, activeId]);
 
   useEffect(() => {
-    if (scrollRef.current) scrollRef.current.scrollTop = scrollRef.current.scrollHeight;
-  }, [messages, selectedContact]);
+    scrollRef.current?.scrollTo({ top: scrollRef.current.scrollHeight, behavior: 'smooth' });
+  }, [thread.length, typingId, activeId]);
 
-  const filteredContacts = useMemo(
-    () => CONTACTS.filter((c) => c.name.toLowerCase().includes(query.toLowerCase())),
-    [query]
+  const filtered = useMemo(
+    () => contacts.filter((c) => c.name.toLowerCase().includes(query.toLowerCase())),
+    [contacts, query]
   );
-  const unreadTotal = CONTACTS.reduce((s, c) => s + c.unread, 0);
+
+  const onlineContacts = useMemo(
+    () => contacts.filter((c) => c.status === 'online'),
+    [contacts]
+  );
 
   const grouped = useMemo(
     () =>
-      messages.map((m, i) => {
-        const prev = messages[i - 1];
-        return { ...m, startsGroup: !prev || prev.senderId !== m.senderId };
-      }),
-    [messages]
+      thread.map((m, i) => ({
+        ...m,
+        start: !thread[i - 1] || thread[i - 1].from !== m.from,
+        end: !thread[i + 1] || thread[i + 1].from !== m.from,
+      })),
+    [thread]
   );
 
-  const handleSend = (e) => {
-    e.preventDefault();
-    if (!inputText.trim()) return;
-    setMessages((p) => [
-      ...p,
-      { id: Date.now(), senderId: 0, text: inputText.trim(), time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) },
-    ]);
-    setInputText('');
-    setShowEmoji(false);
+  const push = (id, msg) =>
+    setThreads((t) => ({ ...t, [id]: [...(t[id] || []), { id: `${Date.now()}-${Math.random()}`, time: nowTime(), ...msg }] }));
+
+  const setStatus = (id, mid, status) =>
+    setThreads((t) => ({ ...t, [id]: (t[id] || []).map((m) => (m.id === mid ? { ...m, status } : m)) }));
+
+  const markSeen = (id) =>
+    setThreads((t) => ({ ...t, [id]: (t[id] || []).map((m) => (m.from === 'me' ? { ...m, status: 'seen' } : m)) }));
+
+  const saveWp = (patch) =>
+    setWp((prev) => {
+      const next = { ...prev, ...patch };
+      try { localStorage.setItem(WP_KEY, JSON.stringify(next)); } catch {}
+      return next;
+    });
+
+  const onPickFile = (e) => {
+    const file = e.target.files?.[0];
+    e.target.value = '';
+    if (!file || !file.type.startsWith('image/')) return;
+    const url = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = () => {
+      const s = Math.min(1, 1400 / Math.max(img.width, img.height));
+      const cv = document.createElement('canvas');
+      cv.width = Math.round(img.width * s);
+      cv.height = Math.round(img.height * s);
+      cv.getContext('2d').drawImage(img, 0, 0, cv.width, cv.height);
+      URL.revokeObjectURL(url);
+      saveWp({ bg: `url("${cv.toDataURL('image/jpeg', 0.82)}") center / cover no-repeat` });
+    };
+    img.src = url;
   };
 
   const openContact = (c) => {
-    setSelectedContact(c);
-    setShowDetails(false);
+    setActiveId(c.id);
+    setShowInfo(false);
+    setContacts((cs) => cs.map((x) => (x.id === c.id ? { ...x, unread: 0 } : x)));
+  };
+
+  const burst = () => {
+    const batch = Array.from({ length: 8 }, (_, i) => {
+      const a = (-Math.PI * (0.1 + 0.8 * (i / 7))) + (Math.random() - 0.5) * 0.3;
+      const r = 28 + Math.random() * 20;
+      return { id: `${Date.now()}-${i}`, x: Math.cos(a) * r, y: Math.sin(a) * r, c: SPARK_COLORS[i % SPARK_COLORS.length] };
+    });
+    setSparks(batch);
+    timers.current.push(setTimeout(() => setSparks([]), 700));
+  };
+
+  const send = (e) => {
+    if (e) e.preventDefault();
+    const text = draft.trim();
+    if (!text || !activeId) return;
+    const id = activeId;
+    const mid = `${Date.now()}-${Math.random()}`;
+    push(id, { id: mid, from: 'me', text, status: 'sending' });
+    setContacts((cs) => cs.map((c) => (c.id === id ? { ...c, lastMsg: text, date: 'Now' } : c)));
+    setDraft('');
+    setShowEmoji(false);
+    setShowAttach(false);
+    if (taRef.current) taRef.current.style.height = 'auto';
+    burst();
+
+    const later = (ms, fn) => timers.current.push(setTimeout(fn, ms));
+    later(450, () => setStatus(id, mid, 'sent'));
+    later(1100, () => setStatus(id, mid, 'delivered'));
+    if (contact.status !== 'offline') {
+      later(1900, () => { markSeen(id); setTypingId(id); });
+      later(3600, () => {
+        setTypingId(null);
+        push(id, { from: 'them', text: REPLIES[Math.floor(Math.random() * REPLIES.length)] });
+      });
+    }
+  };
+
+  const onInput = (e) => {
+    setDraft(e.target.value);
+    e.target.style.height = 'auto';
+    e.target.style.height = Math.min(e.target.scrollHeight, 112) + 'px';
+  };
+
+  const onKeyDown = (e) => {
+    // Prevent default newline behavior and send message
+    if (e.key === 'Enter' && !e.shiftKey) {
+      e.preventDefault();
+      send();
+    }
+  };
+
+  const radius = (mine, m) => {
+    const sharp = '6px';
+    const tl = !mine && !m.start ? sharp : '20px';
+    const tr = mine && !m.start ? sharp : '20px';
+    const bl = !mine && m.end ? sharp : !mine && !m.end ? sharp : '20px';
+    const br = mine && m.end ? sharp : mine && !m.end ? sharp : '20px';
+    return `${tl} ${tr} ${br} ${bl}`;
   };
 
   return (
-    // Background routing: mobile gets zinc-100/zinc-950, desktop gets zinc-100/#111827
-    <div className="h-screen w-full mx-auto flex font-sans overflow-hidden shadow-xl bg-zinc-100 dark:bg-zinc-950 md:dark:bg-[#111827] ">
+    <MotionConfig reducedMotion="user">
+      <div className="relative flex h-[100dvh] w-full overflow-hidden bg-[#FAF7F5] font-Quicksand text-zinc-900 dark:bg-[#0D0A0B] dark:text-zinc-100">
 
-      {/* ============ SIDEBAR ============ */}
-      <div className={`${selectedContact ? 'hidden md:flex' : 'flex'} w-full md:w-[300px] flex-col shrink-0 text-zinc-900 dark:text-white`}>
+        {/* ===================== CONVERSATION LIST ===================== */}
+        <aside className={`relative z-0 h-full w-full shrink-0 flex-col md:w-[300px] md:min-w-[300px] ${activeId ? 'hidden md:flex' : 'flex'}`}>
+          <div className="flex items-center justify-between px-5 pb-3 pt-5">
+            <BrandLogo />
+            <motion.button
+              whileTap={{ scale: 0.88, rotate: 90 }}
+              aria-label="New conversation"
+              className="flex h-9 w-9 items-center justify-center rounded-full text-zinc-500 transition-colors hover:bg-black/5 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-white/10 dark:hover:text-white"
+            >
+              <Plus size={18} />
+            </motion.button>
+          </div>
 
-        {/* brand row */}
-        <div className="flex items-center justify-between px-5 pt-5 pb-4">
-          <div className="flex items-center gap-2.5">
-            <div className="h-8 w-8 rounded-lg bg-zinc-200 dark:bg-white/10 flex items-center justify-center">
-              <span className="font-bold text-[13px] tracking-widest text-zinc-900 dark:text-white">H</span>
+          <div className="px-4 pb-3">
+            <label className="flex items-center gap-2 rounded-full bg-black/[0.04] px-3.5 py-2.5 transition-colors focus-within:bg-black/[0.07] dark:bg-white/[0.05] dark:focus-within:bg-white/[0.09]">
+              <Search size={14} className="shrink-0 text-zinc-400" />
+              <input
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                placeholder="Search people"
+                className="w-full bg-transparent text-[13px] outline-none placeholder:text-zinc-400"
+              />
+            </label>
+          </div>
+
+          {/* ONLINE NOW HORIZONTAL SCROLL LIST */}
+          {query === '' && onlineContacts.length > 0 && (
+            <div className="px-4 pb-3 shrink-0">
+              <p className="mb-2 text-[12px] font-semibold text-zinc-500">Online now</p>
+              <div className="no-scrollbar flex gap-4 overflow-x-auto pb-2">
+                {onlineContacts.map((c) => (
+                  <button
+                    key={`online-${c.id}`}
+                    onClick={() => openContact(c)}
+                    className="flex min-w-[56px] flex-col items-center gap-1.5 outline-none transition-transform active:scale-95"
+                  >
+                    <Avatar c={c} size={56} />
+                    <span className="w-full truncate text-center text-[11.5px] font-medium text-zinc-700 dark:text-zinc-300">
+                      {c.name.split(' ')[0]}
+                    </span>
+                  </button>
+                ))}
+              </div>
             </div>
-            <Link to='/' className="font-semibold text-lg font-Lugrasimo tracking-tight">Hearthen</Link>
-            {unreadTotal > 0 && (
-              <span className="ml-1 min-w-[18px] h-[18px] px-1 rounded-full bg-[#5C1A24] text-white text-[10px] font-bold flex items-center justify-center">
-                {unreadTotal}
-              </span>
+          )}
+
+          <div className="no-scrollbar flex-1 space-y-0.5 overflow-y-auto px-2 pb-4">
+            {filtered.length === 0 && (
+              <p className="px-4 py-10 text-center text-[12.5px] text-zinc-400">No one matches “{query}”.</p>
             )}
-          </div>
-          <button className="p-1.5 rounded-lg text-zinc-500 dark:text-white/50 hover:text-zinc-900 dark:hover:text-white hover:bg-zinc-200 dark:hover:bg-white/10 transition-colors">
-            <Plus size={16} />
-          </button>
-        </div>
-
-        {/* search */}
-        <div className="px-5 pb-4">
-          <div className="relative flex items-center bg-zinc-200 dark:bg-black/25 rounded-xl px-3 py-2.5 focus-within:bg-zinc-300 dark:focus-within:bg-black/35 transition-colors">
-            <Search size={14} className="text-zinc-500 dark:text-white/40 shrink-0" />
-            <input
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              placeholder="Search"
-              className="w-full bg-transparent text-[13px] px-2.5 focus:outline-none placeholder:text-zinc-500 dark:placeholder:text-white/40 text-zinc-900 dark:text-white"
-            />
-          </div>
-        </div>
-
-        {/* contact list */}
-        <div className="flex-1 overflow-y-auto no-scrollbar px-2.5 space-y-0.5">
-          {filteredContacts.length === 0 ? (
-            <p className="px-4 py-8 text-center text-[12px] text-zinc-500 dark:text-white/40">No conversations match.</p>
-          ) : (
-            filteredContacts.map((c) => {
-              const active = selectedContact?.id === c.id;
+            {filtered.map((c) => {
+              const active = activeId === c.id;
               return (
                 <button
                   key={c.id}
                   onClick={() => openContact(c)}
-                  className={`w-full flex items-start gap-3 p-2.5 rounded-xl text-left transition-colors ${active ? 'bg-[#111827] dark:bg-red-950 text-white' : 'hover:bg-zinc-200 dark:hover:bg-white/5'}`}
+                  className="relative flex w-full items-center gap-3 rounded-2xl px-3 py-2.5 text-left outline-none transition-colors focus-visible:ring-2 focus-visible:ring-[#B3354D]/50"
                 >
-                  <div className="relative shrink-0 mt-0.5">
-                    <div className={`w-10 h-10 rounded-xl flex items-center justify-center text-[11.5px] font-semibold ${active ? 'bg-white/20 text-white' : 'bg-zinc-200 dark:bg-white/10 text-zinc-700 dark:text-white/70'}`}>
-                      {c.initials}
+                  {active && (
+                    <motion.span
+                      layoutId="row-active"
+                      className="absolute inset-0 rounded-2xl bg-black/[0.05] dark:bg-white/[0.07]"
+                      transition={{ type: 'spring', stiffness: 420, damping: 36 }}
+                    >
+                      <span className="absolute left-0 top-1/2 h-5 w-[3px] -translate-y-1/2 rounded-full" style={{ background: EMBER }} />
+                    </motion.span>
+                  )}
+                  <span className="relative"><Avatar c={c} size={44} /></span>
+                  <div className="relative min-w-0 flex-1">
+                    <div className="flex items-baseline justify-between gap-2">
+                      <span className={`truncate text-[14px] ${c.unread ? 'font-semibold' : 'font-medium'}`}>{c.name}</span>
+                      <span className="shrink-0 text-[10.5px] text-zinc-400">{c.date}</span>
                     </div>
-                    <span className={`absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full border-2 ${active ? 'border-[#5C1A24]' : 'border-zinc-100 dark:border-zinc-950 md:dark:border-[#111827]'} ${statusColor(c.status)}`} />
-                  </div>
-                  <div className="flex-1 min-w-0">
-                    <div className="flex justify-between items-baseline gap-2">
-                      <span className={`text-[13.5px] font-semibold truncate ${active ? 'text-white' : 'text-zinc-900 dark:text-white'}`}>{c.name}</span>
-                      <span className={`text-[10.5px] shrink-0 ${active ? 'text-white/70' : 'text-zinc-500 dark:text-white/40'}`}>{c.date}</span>
-                    </div>
-                    <div className="flex items-center justify-between gap-2">
-                      <span className={`text-[12px] truncate leading-snug ${active ? 'text-white/80' : 'text-zinc-500 dark:text-white/50'}`}>{c.lastMsg}</span>
+                    <div className="mt-0.5 flex items-center justify-between gap-2">
+                      <span className={`truncate text-[12.5px] ${c.unread ? 'text-zinc-700 dark:text-zinc-300' : 'text-zinc-500'}`}>{c.lastMsg}</span>
                       {c.unread > 0 && (
-                        <span className={`shrink-0 min-w-[16px] h-[16px] px-1 rounded-full text-[9.5px] font-bold flex items-center justify-center ${active ? 'bg-white text-[#5C1A24]' : 'bg-[#5C1A24] text-white'}`}>
+                        <motion.span
+                          initial={{ scale: 0 }}
+                          animate={{ scale: 1 }}
+                          className="flex h-[18px] min-w-[18px] shrink-0 items-center justify-center rounded-full px-1.5 pt-0.5 text-[10px] font-bold text-white"
+                          style={{ background: EMBER }}
+                        >
                           {c.unread}
-                        </span>
+                        </motion.span>
                       )}
                     </div>
                   </div>
                 </button>
               );
-            })
-          )}
-        </div>
-
-        {/* current user strip, pinned bottom */}
-        <div className="flex items-center gap-2.5 px-5 py-4 border-t border-zinc-200 dark:border-white/10 mt-2">
-          <div className="w-8 h-8 rounded-lg bg-zinc-200 dark:bg-white/10 flex items-center justify-center text-[11px] font-semibold text-zinc-800 dark:text-white shrink-0">
-            {CURRENT_USER.initials}
+            })}
           </div>
-          <span className="text-[12.5px] font-medium text-zinc-800 dark:text-white/80 truncate flex-1">{CURRENT_USER.name}</span>
-          <button className="p-1.5 rounded-lg text-zinc-500 dark:text-white/50 hover:text-zinc-900 dark:hover:text-white hover:bg-zinc-200 dark:hover:bg-white/10 transition-colors">
-            <Settings size={15} />
-          </button>
-        </div>
-      </div>
+        </aside>
 
-      {/* ============ CHAT + DETAILS SURFACE ============ */}
-      <div className={`${!selectedContact ? 'hidden md:flex' : 'flex'} flex-1 bg-white dark:bg-zinc-950 md:rounded-l-[28px] overflow-hidden relative lg:m-4 border-l md:border md:border-zinc-200/50 dark:border-transparent md:shadow-2xl`}>
-
-        {/* ---- main chat ---- */}
-        <div className="flex-1 flex flex-col min-w-0 relative">
-          {selectedContact ? (
-            <>
-              {/* header */}
-              <div className="h-16 px-4 md:px-7 flex items-center justify-between border-b border-zinc-200/60 dark:border-zinc-900 shrink-0">
-                <div className="flex items-center gap-3 min-w-0">
-                  <button onClick={() => setSelectedContact(null)} className="md:hidden p-1.5 -ml-1 text-zinc-500">
-                    <ChevronLeft size={20} />
-                  </button>
-                  <div className="w-10 h-10 rounded-xl bg-zinc-100 dark:bg-zinc-900 flex items-center justify-center text-[12px] font-semibold text-zinc-600 dark:text-zinc-300 shrink-0">
-                    {selectedContact.initials}
-                  </div>
-                  <div className="min-w-0">
-                    <h2 className="text-[14.5px] font-semibold text-zinc-900 dark:text-white truncate leading-tight">{selectedContact.name}</h2>
-                    <div className="flex items-center gap-1.5">
-                      <span className={`w-1.5 h-1.5 rounded-full ${statusColor(selectedContact.status)}`} />
-                      <span className="text-[11.5px] text-zinc-500">{statusLabel(selectedContact.status)}</span>
-                    </div>
-                  </div>
-                </div>
-                <div className="flex items-center gap-1 shrink-0">
-                  <button className="p-2 rounded-lg text-zinc-500 hover:text-zinc-900 dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-zinc-900 transition-colors">
-                    <Phone size={16} />
-                  </button>
-                  <button
-                    onClick={() => setShowDetails((v) => !v)}
-                    className={`p-2 rounded-lg transition-colors ${showDetails ? 'bg-zinc-900 dark:bg-white text-white dark:text-zinc-900' : 'text-zinc-500 hover:text-zinc-900 dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-zinc-900'}`}
-                  >
-                    <Info size={16} />
-                  </button>
-                </div>
+        {/* ========================== CHAT ========================== */}
+        <AnimatePresence>
+          {contact && (
+            <motion.section
+              key="chat"
+              initial={isDesktop ? false : { x: '100%' }}
+              animate={{ x: 0 }}
+              exit={isDesktop ? undefined : { x: '100%' }}
+              transition={{ type: 'spring', damping: 34, stiffness: 330, mass: 0.9 }}
+              className="absolute inset-0 z-20 flex min-w-0 flex-col overflow-hidden bg-[#FDFCFB] dark:bg-[#130F11] md:relative md:inset-auto md:z-0 md:m-3 md:ml-0 md:flex-1 md:rounded-3xl md:shadow-[0_20px_60px_-30px_rgba(107,27,42,0.35)] md:ring-1 md:ring-black/5 md:dark:ring-white/[0.06]"            >
+              {/* wallpaper + softening veil */}
+              <input ref={fileRef} type="file" accept="image/*" className="hidden" onChange={onPickFile} />
+              <div aria-hidden className="pointer-events-none absolute inset-0 z-0">
+                <AnimatePresence initial={false}>
+                  {wp.bg && (
+                    <motion.div
+                      key={wp.bg.slice(0, 40) + wp.bg.length}
+                      initial={{ opacity: 0 }}
+                      animate={{ opacity: 1 }}
+                      exit={{ opacity: 0 }}
+                      transition={{ duration: 0.5 }}
+                      className="absolute inset-0"
+                      style={{ background: wp.bg }}
+                    />
+                  )}
+                </AnimatePresence>
+                {wp.bg && <div className="absolute inset-0 bg-[#FDFCFB] dark:bg-[#130F11]" style={{ opacity: wp.dim / 100 }} />}
               </div>
 
-              {/* messages */}
-              <div ref={scrollRef} className="flex-1 overflow-y-auto px-4 md:px-8 py-4 space-y-3 no-scrollbar">
-                {grouped.map((m) => {
-                  const isMe = m.senderId === 0;
-                  return (
-                    <div key={m.id} className={`flex ${isMe ? 'justify-end' : 'justify-start'} ${m.startsGroup ? 'mt-3' : ''}`}>
-                      <div className={`flex flex-col max-w-[82%] md:max-w-[62%] ${isMe ? 'items-end' : 'items-start'}`}>
-                        {!isMe && m.startsGroup && (
-                          <span className="text-[12px] font-semibold text-zinc-700 dark:text-zinc-300 mb-1 px-1">{selectedContact.name}</span>
+              {/* header */}
+              <header className="z-20 flex h-14 shrink-0 items-center justify-between gap-2 border-b border-white/40 bg-white/55 px-2 backdrop-blur-xl backdrop-saturate-150 dark:border-white/[0.06] dark:bg-[#130F11]/45 md:px-4">
+                <div className="flex min-w-0 items-center gap-2">
+                  <button
+                    onClick={() => setActiveId(null)}
+                    aria-label="Back"
+                    className="flex h-9 w-9 items-center justify-center rounded-full text-zinc-500 active:bg-black/5 dark:active:bg-white/10 md:hidden"
+                  >
+                    <ChevronLeft size={22} />
+                  </button>
+                  <Avatar c={contact} size={36} />
+                  <div className="min-w-0 leading-tight">
+                    <h2 className="truncate text-[14px] font-semibold">{contact.name}</h2>
+                    <AnimatePresence mode="wait" initial={false}>
+                      <motion.p
+                        key={typingId === contact.id ? 't' : 's'}
+                        initial={{ opacity: 0, y: 4 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={{ opacity: 0, y: -4 }}
+                        transition={{ duration: 0.15 }}
+                        className="text-[11.5px] text-zinc-500"
+                      >
+                        {typingId === contact.id ? (
+                          <span className="font-medium" style={{ background: EMBER_TEXT, WebkitBackgroundClip: 'text', color: 'transparent' }}>typing…</span>
+                        ) : (
+                          statusLabel(contact.status)
                         )}
+                      </motion.p>
+                    </AnimatePresence>
+                  </div>
+                </div>
+                <div className="flex shrink-0 items-center">
+                  <button aria-label="Call" className="flex h-9 w-9 items-center justify-center rounded-full text-zinc-500 transition-colors hover:bg-black/5 dark:hover:bg-white/10">
+                    <Phone size={17} />
+                  </button>
+                  <button
+                    onClick={() => setShowInfo((v) => !v)}
+                    aria-label="Details"
+                    aria-pressed={showInfo}
+                    className={`flex h-9 w-9 items-center justify-center rounded-full transition-colors ${showInfo ? 'text-white' : 'text-zinc-500 hover:bg-black/5 dark:hover:bg-white/10'}`}
+                    style={showInfo ? { background: EMBER } : undefined}
+                  >
+                    <Info size={17} />
+                  </button>
+                </div>
+              </header>
+
+              {/* messages */}
+              <div ref={scrollRef} className="no-scrollbar relative z-10 flex-1 overflow-y-auto px-3 pb-2 pt-4 md:px-6">
+                <div className="mb-3 flex justify-center">
+                  <span className="rounded-full bg-white/50 px-3 py-1 text-[10.5px] font-medium text-zinc-600 ring-1 ring-white/50 backdrop-blur-md dark:bg-white/[0.07] dark:text-zinc-300 dark:ring-white/10">Today</span>
+                </div>
+
+                <AnimatePresence initial={false}>
+                  {grouped.map((m) => {
+                    const mine = m.from === "me";
+
+                    return (
+                      <motion.div
+                        key={m.id}
+                        layout="position"
+                        initial={{ opacity: 0, y: 7 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{
+                          opacity: { duration: 0.18, ease: "easeOut" },
+                          y: { duration: 0.22, ease: "easeOut" },
+                          layout: { type: "spring", stiffness: 420, damping: 36 },
+                        }}
+                        style={{
+                          transformOrigin: mine ? "bottom right" : "bottom left",
+                        }}
+                        className={`flex flex-col ${
+                          mine ? "items-end" : "items-start"
+                        } ${m.start ? "mt-3" : "mt-1"}`}
+                      >
                         <div
-                          className={`px-4 py-2 text-[14px] leading-relaxed rounded-3xl ${
-                            isMe
-                              ? 'bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-900 rounded-br-lg'
-                              : 'bg-zinc-100 dark:bg-zinc-900 text-zinc-900 dark:text-white rounded-bl-lg'
+                          className={`max-w-[85%] px-3.5 py-2 text-[14px] leading-[1.5] md:max-w-[62%] ${
+                            mine
+                              ? "text-white ring-1 ring-white/20 shadow-[0_3px_12px_-5px_rgba(179,53,77,0.35)]"
+                              : "bg-white/65 text-zinc-900 ring-1 ring-white/60 shadow-sm backdrop-blur-md backdrop-saturate-150 dark:bg-white/[0.09] dark:text-zinc-100 dark:ring-white/10"
                           }`}
+                          style={{
+                            borderRadius: radius(mine, m),
+                            ...(mine ? { background: EMBER } : {}),
+                          }}
                         >
                           {m.text}
                         </div>
-                        <span className="text-[10.5px] text-zinc-400 mt-1 px-1">{m.time}</span>
-                      </div>
-                    </div>
-                  );
-                })}
+
+                        {m.end && (
+                          <div className="mt-1 flex items-center gap-1.5 px-1">
+                            <span className="text-[10px] font-medium tabular-nums text-zinc-400 dark:text-zinc-500">
+                              {m.time}
+                            </span>
+
+                            {mine && (
+                              <Ticks status={m.status || "sent"} />
+                            )}
+                          </div>
+                        )}
+                      </motion.div>
+                    );
+                  })}
+
+                  {typingId === contact.id && (
+                    <motion.div
+                      key="typing"
+                      initial={{ opacity: 0, y: 8, scale: 0.9 }}
+                      animate={{ opacity: 1, y: 0, scale: 1 }}
+                      exit={{ opacity: 0, scale: 0.9 }}
+                      style={{ transformOrigin: 'bottom left' }}
+                      className="mt-3 inline-flex rounded-[20px] rounded-bl-[6px] bg-white/65 px-3 ring-1 ring-white/60 backdrop-blur-md dark:bg-white/[0.09] dark:ring-white/10"
+                    >
+                      <TypingEmbers />
+                    </motion.div>
+                  )}
+                </AnimatePresence>
               </div>
 
-              {/* input */}
-              <div className="px-4 md:px-8 py-4 border-t border-zinc-200/60 dark:border-zinc-900 bg-white dark:bg-zinc-950">
-                <form onSubmit={handleSend} className="flex items-center gap-2.5">
-                  <div className="w-10 h-10 rounded-xl bg-zinc-100 dark:bg-zinc-900 flex items-center justify-center text-[11px] font-semibold text-zinc-600 dark:text-zinc-300 shrink-0 hidden sm:flex">
-                    {CURRENT_USER.initials}
-                  </div>
-                  <div className="flex-1 relative flex items-center bg-zinc-100 dark:bg-zinc-900 rounded-2xl px-2">
+              {/* composer */}
+              <form onSubmit={send} className="relative z-10 shrink-0 px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-1 md:px-6 md:pb-4">
+                <div className="relative flex items-end gap-0.5 rounded-[26px] bg-white/60 p-1.5 shadow-[0_10px_30px_-14px_rgba(107,27,42,0.4)] ring-1 ring-white/60 backdrop-blur-xl backdrop-saturate-150 transition-shadow focus-within:ring-[#B3354D]/40 dark:bg-white/[0.07] dark:ring-white/10">
+                  <AnimatePresence>
                     {showEmoji && (
-                      <div ref={emojiRef} className="absolute bottom-14 left-0 p-2 grid grid-cols-6 gap-1 bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-xl shadow-lg z-20">
-                        {['🖤','👍','🔥','😂','😮','🙏','🎉','✅','👀','💯','☕','✨'].map((em) => (
-                          <button key={em} type="button" onClick={() => setInputText((p) => p + em)} className="w-7 h-7 flex items-center justify-center rounded-md hover:bg-zinc-100 dark:hover:bg-zinc-800 text-[15px]">
+                      <motion.div
+                        ref={emojiRef}
+                        initial={{ opacity: 0, y: 8, scale: 0.95 }}
+                        animate={{ opacity: 1, y: 0, scale: 1 }}
+                        exit={{ opacity: 0, y: 8, scale: 0.95 }}
+                        transition={{ duration: 0.16 }}
+                        style={{ transformOrigin: 'bottom left' }}
+                        className="absolute bottom-full left-0 mb-2 grid grid-cols-4 gap-0.5 rounded-2xl bg-white p-1.5 shadow-xl ring-1 ring-black/5 dark:bg-[#1c1618] dark:ring-white/10"
+                      >
+                        {EMOJIS.map((em) => (
+                          <button
+                            key={em}
+                            type="button"
+                            onClick={() => setDraft((p) => p + em)}
+                            className="flex h-9 w-9 items-center justify-center rounded-xl text-[18px] transition-transform hover:bg-black/5 active:scale-90 dark:hover:bg-white/10"
+                          >
                             {em}
                           </button>
                         ))}
-                      </div>
+                      </motion.div>
                     )}
-                    <button type="button" className="p-2 text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200 transition-colors">
-                      <Paperclip size={17} />
+                  </AnimatePresence>
+
+                  {/* Attachment Dropdown logic */}
+                  <div className="relative" ref={attachRef}>
+                    <button 
+                      type="button" 
+                      aria-label="Attach" 
+                      onClick={() => setShowAttach(!showAttach)} 
+                      className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full transition-colors ${showAttach ? 'text-[#B3354D]' : 'text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200'}`}
+                    >
+                      <Paperclip size={18} />
                     </button>
-                    <input
-                      value={inputText}
-                      onChange={(e) => setInputText(e.target.value)}
-                      placeholder="Type something here…"
-                      className="flex-1 bg-transparent py-3 px-1 text-[13.5px] text-zinc-900 dark:text-white placeholder-zinc-500 focus:outline-none"
-                    />
-                    <button type="button" onClick={() => setShowEmoji((v) => !v)} className="p-2 text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200 transition-colors">
-                      <Smile size={17} />
-                    </button>
+                    <AnimatePresence>
+                      {showAttach && (
+                        <motion.div
+                          initial={{ opacity: 0, y: 8, scale: 0.95 }}
+                          animate={{ opacity: 1, y: 0, scale: 1 }}
+                          exit={{ opacity: 0, y: 8, scale: 0.95 }}
+                          transition={{ duration: 0.16 }}
+                          style={{ transformOrigin: 'bottom left' }}
+                          className="absolute bottom-full left-0 mb-2 flex w-48 flex-col gap-1 rounded-2xl bg-white p-1.5 shadow-xl ring-1 ring-black/5 dark:bg-[#1c1618] dark:ring-white/10"
+                        >
+                          {[
+                            { icon: ImageIcon, label: 'Photos & Videos' },
+                            { icon: FileText, label: 'Document' },
+                            { icon: Camera, label: 'Camera' }
+                          ].map(({ icon: Icon, label }) => (
+                            <button
+                              key={label}
+                              type="button"
+                              onClick={() => setShowAttach(false)}
+                              className="flex items-center gap-3 rounded-xl px-3 py-2 text-[13px] font-medium text-zinc-700 transition-colors hover:bg-black/5 dark:text-zinc-300 dark:hover:bg-white/10"
+                            >
+                              <Icon size={16} className="text-[#B3354D]" />
+                              {label}
+                            </button>
+                          ))}
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
                   </div>
+
+                  <textarea
+                    ref={taRef}
+                    rows={1}
+                    value={draft}
+                    onChange={onInput}
+                    onKeyDown={onKeyDown}
+                    placeholder="Write a message"
+                    className="max-h-28 min-w-0 flex-1 resize-none bg-transparent py-[11px] text-[14px] leading-5 outline-none placeholder:text-zinc-400"
+                  />
+
                   <button
-                    type="submit"
-                    className="w-11 h-11 rounded-2xl bg-[#5C1A24] hover:opacity-90 text-white flex items-center justify-center shrink-0 transition-opacity shadow-sm"
+                    type="button"
+                    aria-label="Emoji"
+                    onClick={() => setShowEmoji((v) => !v)}
+                    className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-zinc-400 transition-colors hover:text-zinc-700 dark:hover:text-zinc-200"
                   >
-                    <ArrowUp size={18} strokeWidth={2.5} />
+                    <Smile size={18} />
                   </button>
-                </form>
-              </div>
-            </>
-          ) : (
-            <div className="flex-1 flex flex-col items-center justify-center text-center px-6">
-              <h3 className="text-xl font-semibold text-zinc-900 dark:text-white">Hearthen</h3>
-              <p className="text-zinc-500 text-[13px] mt-1.5">Select a conversation to view messages.</p>
-            </div>
-          )}
-        </div>
 
-        {/* ---- details panel: inline on desktop, drawer on mobile/tablet ---- */}
-        {showDetails && selectedContact && (
-          <>
-            <div onClick={() => setShowDetails(false)} className="fixed inset-0 bg-black/30 z-30 lg:hidden" />
-            <div className="fixed inset-y-0 right-0 z-40 w-80 lg:static lg:z-auto flex flex-col shrink-0 bg-white dark:bg-zinc-950 border-l border-zinc-200/60 dark:border-zinc-900">
-              <div className="h-16 px-5 flex items-center justify-between border-b border-zinc-200/60 dark:border-zinc-900 shrink-0">
-                <span className="text-[13px] font-semibold text-zinc-900 dark:text-white">Details</span>
-                <button onClick={() => setShowDetails(false)} className="p-1.5 rounded-lg text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-900">
-                  <X size={15} />
-                </button>
-              </div>
-
-              <div className="flex flex-col items-center text-center px-6 py-8 border-b border-zinc-200/60 dark:border-zinc-900">
-                <div className="w-16 h-16 rounded-2xl bg-zinc-100 dark:bg-zinc-900 flex items-center justify-center text-[16px] font-semibold text-zinc-600 dark:text-zinc-300 mb-3">
-                  {selectedContact.initials}
-                </div>
-                <h3 className="text-[15px] font-semibold text-zinc-900 dark:text-white">{selectedContact.name}</h3>
-                <p className="text-[12px] text-zinc-500 mt-0.5">{selectedContact.role}</p>
-                <span className="inline-flex items-center gap-1.5 mt-2.5 text-[11.5px] text-zinc-500">
-                  <span className={`w-1.5 h-1.5 rounded-full ${statusColor(selectedContact.status)}`} />
-                  {statusLabel(selectedContact.status)}
-                </span>
-              </div>
-
-              <div className="p-5">
-                <p className="text-[10.5px] font-semibold uppercase tracking-wider text-zinc-400 mb-3">Shared media</p>
-                <div className="grid grid-cols-2 gap-2">
-                  {[1, 2].map((i) => (
-                    <div key={i} className="aspect-square rounded-xl bg-zinc-100 dark:bg-zinc-900 flex items-center justify-center">
-                      <ImageIcon size={15} className="text-zinc-400" />
-                    </div>
-                  ))}
-                  <div className="col-span-2 aspect-[2/1] rounded-xl bg-zinc-100 dark:bg-zinc-900 flex items-center justify-center">
-                    <ImageIcon size={15} className="text-zinc-400" />
+                  <div className="relative">
+                    {sparks.map((s) => (
+                      <motion.span
+                        key={s.id}
+                        className="pointer-events-none absolute left-1/2 top-1/2 -ml-[3px] -mt-[3px] h-1.5 w-1.5 rounded-full"
+                        style={{ background: s.c }}
+                        initial={{ x: 0, y: 0, opacity: 1, scale: 1 }}
+                        animate={{ x: s.x, y: s.y, opacity: 0, scale: 0 }}
+                        transition={{ duration: 0.6, ease: 'easeOut' }}
+                      />
+                    ))}
+                    <motion.button
+                      type="submit"
+                      aria-label="Send"
+                      disabled={!hasText}
+                      whileTap={{ scale: 0.86 }}
+                      animate={{ scale: hasText ? 1 : 0.92 }}
+                      transition={{ type: 'spring', stiffness: 500, damping: 24 }}
+                      className={`flex h-10 w-10 items-center justify-center rounded-full transition-[box-shadow,color,background-color] duration-300 ${
+                        hasText
+                          ? 'text-white shadow-[0_8px_20px_-6px_rgba(179,53,77,0.8)]'
+                          : 'bg-black/[0.05] text-zinc-400 dark:bg-white/10'
+                      }`}
+                      style={hasText ? { background: EMBER } : undefined}
+                    >
+                      <ArrowUp size={18} strokeWidth={2.6} />
+                    </motion.button>
                   </div>
                 </div>
-              </div>
-            </div>
-          </>
-        )}
-      </div>
+              </form>
 
-      <style>{`
-        .no-scrollbar::-webkit-scrollbar { display: none; }
-        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-      `}</style>
-    </div>
+              {/* details: bottom sheet on mobile, side panel on desktop */}
+              <AnimatePresence>
+                {showInfo && (
+                  <>
+                    <motion.div
+                      key="scrim"
+                      initial={{ opacity: 0 }}
+                      animate={{ opacity: 1 }}
+                      exit={{ opacity: 0 }}
+                      onClick={() => setShowInfo(false)}
+                      className="absolute inset-0 z-30 bg-black/40 backdrop-blur-[2px]"
+                    />
+                    <motion.aside
+                      key="sheet"
+                      drag={isDesktop ? false : 'y'}
+                      dragConstraints={{ top: 0, bottom: 0 }}
+                      dragElastic={{ top: 0, bottom: 0.6 }}
+                      onDragEnd={(_, i) => i.offset.y > 80 && setShowInfo(false)}
+                      initial={isDesktop ? { x: '100%' } : { y: '100%' }}
+                      animate={{ x: 0, y: 0 }}
+                      exit={isDesktop ? { x: '100%' } : { y: '100%' }}
+                      transition={{ type: 'spring', damping: 34, stiffness: 340 }}
+                      className="absolute inset-x-0 bottom-0 z-40 rounded-t-[28px] bg-white/75 px-5 backdrop-blur-2xl backdrop-saturate-150 ring-1 ring-white/50 dark:ring-white/10 pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-3 shadow-2xl dark:bg-[#1a1416]/80 md:inset-x-auto md:inset-y-0 md:right-0 md:w-96 md:rounded-none md:pt-8 overflow-x-auto"
+                    >
+                      <div className="mx-auto mb-4 h-1 w-9 rounded-full bg-zinc-300 dark:bg-white/20 md:hidden" />
+                      <div className="flex flex-col items-center text-center">
+                        <Avatar c={contact} size={68} />
+                        <h3 className="mt-3 text-[16px] font-semibold">{contact.name}</h3>
+                        <p className="text-[12.5px] text-zinc-500">{contact.role}</p>
+                      </div>
+
+                      <div className="mt-5 grid grid-cols-3 gap-2">
+                        {[
+                          { icon: Phone, label: 'Call' },
+                          { icon: BellOff, label: 'Mute' },
+                          { icon: Palette, label: 'Gallery' },
+                        ].map(({ icon: Icon, label }) => (
+                          <button key={label} className="flex flex-col items-center gap-1.5 rounded-2xl bg-black/[0.04] py-3 text-[11.5px] font-medium text-zinc-600 transition-transform active:scale-95 dark:bg-white/[0.06] dark:text-zinc-300">
+                            <Icon size={17} />
+                            {label}
+                          </button>
+                        ))}
+                      </div>
+
+                      <div className="mt-6" onPointerDown={(e) => e.stopPropagation()}>
+                        <div className="mb-2 flex items-center justify-between">
+                          <p className="text-[12px] font-semibold text-zinc-500">Chat background</p>
+                          {wp.bg && (
+                            <button type="button" onClick={() => saveWp({ bg: null })} className="flex items-center gap-1 text-[11px] font-medium text-zinc-500 hover:text-zinc-900 dark:hover:text-white">
+                              <RotateCcw size={11} /> Reset
+                            </button>
+                          )}
+                        </div>
+                        <div className="flex items-center gap-4 flex-col">
+                          <div className=' flex items-center gap-2'>
+                          {WALLPAPERS.map((w) => (
+                            <button
+                              key={w.id}
+                              type="button"
+                              aria-label={w.name}
+                              onClick={() => saveWp({ bg: w.bg })}
+                              className={`h-11 w-11 shrink-0 rounded-xl transition-transform active:scale-90 ${wp.bg === w.bg ? 'ring-2 ring-[#B3354D] ring-offset-2 ring-offset-white dark:ring-offset-[#1a1416]' : 'ring-1 ring-black/10 dark:ring-white/15'}`}
+                              style={{ background: w.bg }}
+                            />
+                          ))}
+                          </div>
+                          <button
+                            type="button"
+                            onClick={() => fileRef.current?.click()}
+                            className="flex w-[95%] py-2 flex-1 items-center justify-center gap-1.5 rounded-xl bg-black/[0.05] text-[12px] font-medium text-zinc-600 transition-transform active:scale-95 dark:bg-white/[0.08] dark:text-zinc-300"
+                          >
+                            <Upload size={14} /> Upload
+                          </button>
+                        </div>
+                        {wp.bg && (
+                          <label className="mt-3 flex items-center gap-3 text-[11.5px] text-zinc-500">
+                            Softness
+                            <input type="range" min={0} max={85} value={wp.dim} onChange={(e) => saveWp({ dim: +e.target.value })} className="h-1 flex-1 accent-[#B3354D]" />
+                          </label>
+                        )}
+                      </div>
+
+                      <p className="mb-2 mt-6 text-[12px] font-semibold text-zinc-500 md:block">Shared media</p>
+                      <div className=" grid grid-cols-3 gap-2 ">
+                        {contact.g.concat(['#8a8a8a']).map((col, i) => (
+                          <div
+                            key={i}
+                            className="flex aspect-square items-center justify-center rounded-2xl opacity-80"
+                            style={{ background: `linear-gradient(145deg,${col}55,${col}15)` }}
+                          >
+                            <ImageIcon size={16} className="text-zinc-400" />
+                          </div>
+                        ))}
+                      </div>
+                    </motion.aside>
+                  </>
+                )}
+              </AnimatePresence>
+            </motion.section>
+          )}
+        </AnimatePresence>
+
+        <style>{`
+          .no-scrollbar::-webkit-scrollbar { display: none; }
+          .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        `}</style>
+      </div>
+    </MotionConfig>
   );
 };
 

@@ -1,5 +1,6 @@
 import { Community } from "../models/createCommunity.model.js";
 import { uploadCommunityToCloudinary } from "../service/cloudinary/community.service.js";
+import mongoose from "mongoose";
 
 export const createCommunity = async (req, res) => {
     try {
@@ -129,3 +130,37 @@ export const getAllCommunities = async (req, res) => {
         })
     }
 }
+
+
+
+export const getCommunitiesById = async (req, res) => {
+  try {
+    const { id } = req.params;
+
+    if (!mongoose.Types.ObjectId.isValid(id)) {
+      return res.status(400).json({ message: "Invalid community ID format." });
+    }
+
+    const community = await Community.findOne({ _id: id, isDeleted: false })
+      .populate("creator", "username name avatar")
+      .populate("members.user", "username name avatar location")
+      .populate("joinRequests.user", "username name avatar");
+
+    if (!community) {
+      return res.status(404).json({ message: "Community not found." });
+    }
+
+    const isCreator = community.creator?._id?.toString() === req.user?._id?.toString();
+    if (community.privacyType === "private" && !isCreator) {
+      return res.status(403).json({ message: "This community is private." });
+    }
+
+    return res.status(200).json(community);
+  } catch (error) {
+    console.error("Failed to fetch community by ID:", error);
+    return res.status(500).json({
+      message: "Failed to fetch the community.",
+      error: error.message,
+    });
+  }
+};

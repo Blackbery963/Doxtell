@@ -1,257 +1,229 @@
-import React, { useState } from 'react';
+import React, { useState, useMemo, useCallback } from 'react';
 import { Link } from 'react-router-dom';
-import { 
-  Search, Bell, Trash2, ArrowLeft, 
-  MessageSquare, Send, ShieldCheck, Info, User
-} from 'lucide-react';
+import { ArrowLeft, Trash2, Mail, Phone, Copy, ShoppingBag, X, CircleLetterC } from 'lucide-react';
 import { toast, Toaster } from 'sonner';
+import Header from '../../components/common/Header';
 
-export default function MultiArtistInquiryPage() {
-  // Mock Cart Data - Notice two items are from Aarav, one from Elena
-  const [cartItems, setCartItems] = useState([
-    { 
-      id: 1, title: "Charcoal Study I", artist: "Aarav K.", price: 4500, 
-      image: "https://images.unsplash.com/photo-1547826039-bfc35e0f1ea8?auto=format&fit=crop&q=80&w=200&grayscale" 
-    },
-    { 
-      id: 2, title: "Noir Portrait", artist: "Aarav K.", price: 5500, 
-      image: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&q=80&w=200&grayscale" 
-    },
-    { 
-      id: 3, title: "Zinc Abstract", artist: "Elena R.", price: 3200, 
-      image: "https://images.unsplash.com/photo-1500462918059-b1a0cb512f1d?auto=format&fit=crop&q=80&w=200&grayscale" 
+/* ---------- mock data: replace with your API / cart context ---------- */
+
+const CREATORS = {
+  aarav: { id: 'aarav', name: 'Aarav K.', email: 'aarav@example.com', phone: '+91 98765 43210' },
+  elena: { id: 'elena', name: 'Elena R.', email: 'elena@example.com', phone: '+91 91234 56789' },
+};
+
+const INITIAL_CART = [
+  {
+    id: 1, title: 'Charcoal Study I', price: 4500, creator: CREATORS.aarav,
+    image: 'https://images.unsplash.com/photo-1547826039-bfc35e0f1ea8?auto=format&fit=crop&q=60&w=160&grayscale',
+  },
+  {
+    id: 2, title: 'Noir Portrait', price: 5500, creator: CREATORS.aarav,
+    image: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&q=60&w=160&grayscale',
+  },
+  {
+    id: 3, title: 'Zinc Abstract', price: 3200, creator: CREATORS.elena,
+    image: 'https://images.unsplash.com/photo-1500462918059-b1a0cb512f1d?auto=format&fit=crop&q=60&w=160&grayscale',
+  },
+];
+
+const formatPrice = (n) => `₹${n.toLocaleString('en-IN')}`;
+
+/* ---------- small pieces ---------- */
+
+function ContactRow({ icon: Icon, href, value, label }) {
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(value);
+      toast.success(`${label} copied`);
+    } catch {
+      toast.error('Couldn’t copy. Select and copy it manually.');
     }
-  ]);
-
-  // Form State
-  const [buyerInfo, setBuyerInfo] = useState({ name: '', email: '', phone: '' });
-  const [artistMessages, setArtistMessages] = useState({}); // Stores messages per artist
-  const [isProcessing, setIsProcessing] = useState(false);
-
-  // Group cart items by Artist
-  const groupedCart = cartItems.reduce((acc, item) => {
-    if (!acc[item.artist]) {
-      acc[item.artist] = [];
-    }
-    acc[item.artist].push(item);
-    return acc;
-  }, {});
-
-  const estimatedTotal = cartItems.reduce((sum, item) => sum + item.price, 0);
-
-  const handleRemove = (id) => {
-    setCartItems(cartItems.filter(item => item.id !== id));
-    toast.success("Item removed");
   };
-
-  const handleMessageChange = (artist, text) => {
-    setArtistMessages(prev => ({ ...prev, [artist]: text }));
-  };
-
-  const handleSendRequest = (e) => {
-    e.preventDefault();
-    if (cartItems.length === 0) return toast.error("Your cart is empty!");
-    
-    setIsProcessing(true);
-    // Simulate API routing messages to different artists
-    setTimeout(() => {
-      setIsProcessing(false);
-      toast.success("Requests sent! The artists will contact you shortly.");
-      setCartItems([]);
-      setBuyerInfo({ name: '', email: '', phone: '' });
-      setArtistMessages({});
-    }, 1500);
-  };
-
-  const cardStyle = "bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-xl shadow-sm p-6";
-  const inputStyle = "w-full bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 rounded-lg px-4 py-2.5 text-sm outline-none focus:border-zinc-900 dark:focus:border-white transition-colors";
 
   return (
-    <div className="min-h-screen bg-zinc-50 dark:bg-zinc-950 text-zinc-900 dark:text-zinc-50 font-sans transition-colors duration-300 pb-12">
-      <Toaster position="top-center" richColors theme="system" />
+    <div className="flex items-center gap-2.5">
+      <Icon size={15} className="shrink-0 text-zinc-400" />
+      <a
+        href={href}
+        className="min-w-0 flex-1 truncate text-[13px] font-medium text-zinc-700 hover:text-zinc-950 dark:text-zinc-300 dark:hover:text-white"
+      >
+        {value}
+      </a>
+      <button
+        type="button"
+        onClick={copy}
+        aria-label={`Copy ${label.toLowerCase()}`}
+        className="grid h-7 w-7 shrink-0 place-items-center rounded-md text-zinc-400 transition-colors hover:bg-zinc-200/70 hover:text-zinc-900 dark:hover:bg-zinc-800 dark:hover:text-white"
+      >
+        <CircleLetterC size={14} />
+      </button>
+    </div>
+  );
+}
 
-      {/* Navbar */}
-      <nav className="sticky top-0 z-40 w-full backdrop-blur-xl bg-white/80 dark:bg-zinc-950/80 border-b border-zinc-200 dark:border-zinc-800 px-4 md:px-6 py-3 flex items-center justify-between">
-        <Link to="/" className="flex items-center gap-3">
-          <div className="w-8 h-8 bg-zinc-900 dark:bg-zinc-100 rounded-lg flex items-center justify-center">
-            <span className="text-white dark:text-zinc-900 font-bold text-lg">P</span>
-          </div>
-          <span className="font-bold text-lg tracking-tight hidden sm:block" style={{ fontFamily: "'Quicksand', sans-serif" }}>
-            Hearthen
-          </span>
+function CartItem({ item, onRemove }) {
+  return (
+    <li className="flex items-center gap-3 px-3.5 py-3">
+      <img
+        src={item.image}
+        alt=""
+        width={56}
+        height={56}
+        loading="lazy"
+        decoding="async"
+        className="h-14 w-14 shrink-0 rounded-lg bg-zinc-200 object-cover dark:bg-zinc-800"
+      />
+      <div className="min-w-0 flex-1">
+        <p className="truncate text-sm font-semibold">{item.title}</p>
+        <p className="mt-0.5 text-[13px] text-zinc-500">{formatPrice(item.price)}</p>
+      </div>
+      <button
+        type="button"
+        onClick={() => onRemove(item.id)}
+        aria-label={`Remove ${item.title}`}
+        className="grid h-8 w-8 shrink-0 place-items-center rounded-full text-zinc-400 transition-colors hover:bg-zinc-100 hover:text-zinc-900 dark:hover:bg-zinc-800 dark:hover:text-white"
+      >
+        <X size={16} />
+      </button>
+    </li>
+  );
+}
+
+/* ---------- page ---------- */
+
+export default function CartPage() {
+  const [cartItems, setCartItems] = useState(INITIAL_CART);
+
+  // group by creator once per cart change
+  const groups = useMemo(() => {
+    const map = new Map();
+    for (const item of cartItems) {
+      const g = map.get(item.creator.id) ?? { creator: item.creator, items: [], subtotal: 0 };
+      g.items.push(item);
+      g.subtotal += item.price;
+      map.set(item.creator.id, g);
+    }
+    return [...map.values()];
+  }, [cartItems]);
+
+  const total = useMemo(() => cartItems.reduce((s, i) => s + i.price, 0), [cartItems]);
+
+  const removeItem = useCallback((id) => {
+    let removed;
+    setCartItems((prev) => {
+      removed = prev.find((i) => i.id === id);
+      return prev.filter((i) => i.id !== id);
+    });
+    toast('Removed from cart', {
+      action: {
+        label: 'Undo',
+        onClick: () =>
+          removed && setCartItems((prev) => [...prev, removed].sort((a, b) => a.id - b.id)),
+      },
+    });
+  }, []);
+
+  const clearAll = useCallback(() => {
+    let previous;
+    setCartItems((prev) => {
+      previous = prev;
+      return [];
+    });
+    toast('Cart cleared', { action: { label: 'Undo', onClick: () => setCartItems(previous) } });
+  }, []);
+
+  return (
+    <div className="min-h-screen bg-zinc-50 font-Quicksand text-zinc-900 dark:bg-zinc-950 dark:text-zinc-50">
+      <Toaster position="top-center" theme="system" richColors/>
+      <Header />
+
+      <main className="mx-auto max-w-3xl px-2 pb-16 pt-20 sm:px-4 sm:pt-24">
+        <Link
+          to="/"
+          className="mb-3 inline-flex items-center gap-1.5 px-1 text-sm font-medium text-zinc-500 transition-colors hover:text-zinc-900 dark:hover:text-white"
+        >
+          <ArrowLeft size={15} /> Gallery
         </Link>
-        
-        <div className="flex items-center gap-4">
-          <button className="p-2 text-zinc-500 hover:text-zinc-900 dark:hover:text-white transition-colors"><Search size={20} /></button>
-          <button className="p-2 text-zinc-500 hover:text-zinc-900 dark:hover:text-white transition-colors"><Bell size={20} /></button>
-        </div>
-      </nav>
 
-      {/* Main Content */}
-      <main className="max-w-6xl mx-auto px-4 sm:px-6 py-8">
-        
-        {/* Header */}
-        <div className="mb-8">
-          <Link to="/" className="inline-flex items-center gap-2 text-sm font-bold text-zinc-500 hover:text-zinc-900 dark:hover:text-white transition-colors mb-4">
-            <ArrowLeft size={16} /> Back to Gallery
-          </Link>
-          <h1 className="text-3xl font-black" style={{ fontFamily: "'Quicksand', sans-serif" }}>Review & Request</h1>
-          <p className="text-zinc-500 text-sm mt-2 font-medium">Message the producers directly to arrange payment and delivery details.</p>
-        </div>
-
-        <form onSubmit={handleSendRequest} className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-          
-          {/* ══ LEFT COLUMN (Buyer Info & Grouped Artists) ══ */}
-          <div className="lg:col-span-7 space-y-6">
-            
-            {/* 1. Buyer Contact Info */}
-            <div className={cardStyle}>
-              <h2 className="text-lg font-bold mb-4" style={{ fontFamily: "'Quicksand', sans-serif" }}>Your Contact Details</h2>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div className="md:col-span-2">
-                  <label className="block text-xs font-bold text-zinc-500 mb-1.5">Full Name</label>
-                  <input type="text" required placeholder="e.g. Sarah Jenkins" value={buyerInfo.name} onChange={e => setBuyerInfo({...buyerInfo, name: e.target.value})} className={inputStyle} />
-                </div>
-                <div>
-                  <label className="block text-xs font-bold text-zinc-500 mb-1.5">Email Address</label>
-                  <input type="email" required placeholder="sarah@example.com" value={buyerInfo.email} onChange={e => setBuyerInfo({...buyerInfo, email: e.target.value})} className={inputStyle} />
-                </div>
-                <div>
-                  <label className="block text-xs font-bold text-zinc-500 mb-1.5">Phone Number</label>
-                  <input type="tel" required placeholder="+91 98765 43210" value={buyerInfo.phone} onChange={e => setBuyerInfo({...buyerInfo, phone: e.target.value})} className={inputStyle} />
-                </div>
-              </div>
-            </div>
-
-            {/* 2. Grouped Artworks & Messages */}
-            {Object.keys(groupedCart).length === 0 ? (
-              <div className={`${cardStyle} text-center py-8 text-zinc-500`}>
-                <p className="font-bold mb-2">No artworks selected.</p>
-                <Link to="/" className="text-sm underline decoration-zinc-400 hover:text-zinc-900 dark:hover:text-white">Explore gallery</Link>
-              </div>
-            ) : (
-              Object.entries(groupedCart).map(([artistName, items]) => (
-                <div key={artistName} className={`${cardStyle} border-l-4 border-l-zinc-900 dark:border-l-zinc-100`}>
-                  
-                  {/* Producer Header */}
-                  <div className="flex items-center gap-3 mb-5 border-b border-zinc-100 dark:border-zinc-800 pb-4">
-                    <div className="w-10 h-10 bg-zinc-100 dark:bg-zinc-800 rounded-full flex items-center justify-center">
-                      <User size={18} className="text-zinc-600 dark:text-zinc-400" />
-                    </div>
-                    <div>
-                      <p className="text-xs text-zinc-500 font-bold uppercase tracking-wider">Producer / Artist</p>
-                      <h3 className="text-lg font-bold" style={{ fontFamily: "'Quicksand', sans-serif" }}>{artistName}</h3>
-                    </div>
-                  </div>
-
-                  {/* Producer's Items */}
-                  <div className="space-y-3 mb-5">
-                    {items.map((item) => (
-                      <div key={item.id} className="flex gap-4 p-3 bg-zinc-50 dark:bg-zinc-950/50 border border-zinc-100 dark:border-zinc-800/60 rounded-lg">
-                        <img src={item.image} alt={item.title} className="w-16 h-16 object-cover rounded-md border border-zinc-200 dark:border-zinc-800" />
-                        <div className="flex-1 flex flex-col justify-between py-0.5">
-                          <div>
-                            <h4 className="font-bold text-sm">{item.title}</h4>
-                            <p className="font-semibold text-xs text-zinc-500 mt-1">₹{item.price.toLocaleString()}</p>
-                          </div>
-                        </div>
-                        <button type="button" onClick={() => handleRemove(item.id)} className="text-zinc-400 hover:text-red-500 self-start p-1"><Trash2 size={16} /></button>
-                      </div>
-                    ))}
-                  </div>
-
-                  {/* Message specifically to this Producer */}
-                  <div>
-                    <label className="flex items-center gap-2 text-xs font-bold text-zinc-900 dark:text-white mb-2">
-                      <MessageSquare size={14} /> Message to {artistName}
-                    </label>
-                    <textarea 
-                      required 
-                      rows={3}
-                      placeholder={`Hello ${artistName}, I want to buy these artworks. Can you ship to Kolkata?`} 
-                      value={artistMessages[artistName] || ''} 
-                      onChange={e => handleMessageChange(artistName, e.target.value)}
-                      className={`${inputStyle} resize-none`} 
-                    />
-                  </div>
-
-                </div>
-              ))
-            )}
-          </div>
-
-          {/* ══ RIGHT COLUMN (Summary & Workflow Details) ══ */}
-          <div className="lg:col-span-5 space-y-6">
-            
-            {/* 3. Request Summary */}
-            <div className={cardStyle}>
-              <h2 className="text-lg font-bold mb-5" style={{ fontFamily: "'Quicksand', sans-serif" }}>Estimated Total</h2>
-              
-              <div className="space-y-3 text-sm mb-4 pb-4 border-b border-zinc-100 dark:border-zinc-800">
-                <div className="flex justify-between text-zinc-600 dark:text-zinc-400">
-                  <span>Selected Artworks ({cartItems.length})</span>
-                  <span className="font-semibold text-zinc-900 dark:text-white">₹{estimatedTotal.toLocaleString()}</span>
-                </div>
-                <div className="flex justify-between text-zinc-600 dark:text-zinc-400">
-                  <span>Producers Contacted</span>
-                  <span className="font-semibold text-zinc-900 dark:text-white">{Object.keys(groupedCart).length}</span>
-                </div>
-              </div>
-
-              <div className="flex justify-between items-end mb-2">
-                <span className="font-bold">Total Value</span>
-                <span className="text-2xl font-black tracking-tight" style={{ fontFamily: "'Quicksand', sans-serif" }}>
-                  ₹{estimatedTotal.toLocaleString()}
-                </span>
-              </div>
-            </div>
-
-            {/* 4. How it Works */}
-            <div className="bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-xl p-5">
-              <div className="flex items-center gap-2 mb-4 text-zinc-900 dark:text-white">
-                <Info size={18} />
-                <h3 className="font-bold text-sm">What happens next?</h3>
-              </div>
-              
-              <ul className="space-y-4 relative before:absolute before:inset-y-0 before:left-3 before:w-px before:bg-zinc-300 dark:before:bg-zinc-700 ml-1">
-                <li className="relative pl-8">
-                  <span className="absolute left-1.5 top-1 w-3 h-3 rounded-full bg-zinc-900 dark:bg-zinc-100 border-4 border-zinc-100 dark:border-zinc-900"></span>
-                  <h4 className="text-xs font-bold text-zinc-900 dark:text-white mb-0.5">1. Send Inquiries</h4>
-                  <p className="text-[11px] text-zinc-500 leading-relaxed">Your message and contact details are sent directly to each respective producer.</p>
-                </li>
-                <li className="relative pl-8">
-                  <span className="absolute left-1.5 top-1 w-3 h-3 rounded-full bg-zinc-300 dark:bg-zinc-700 border-4 border-zinc-100 dark:border-zinc-900"></span>
-                  <h4 className="text-xs font-bold text-zinc-900 dark:text-white mb-0.5">2. Discuss & Confirm</h4>
-                  <p className="text-[11px] text-zinc-500 leading-relaxed">The producer will reply to confirm availability, shipping details to your location, and the final price.</p>
-                </li>
-                <li className="relative pl-8">
-                  <span className="absolute left-1.5 top-1 w-3 h-3 rounded-full bg-zinc-300 dark:bg-zinc-700 border-4 border-zinc-100 dark:border-zinc-900"></span>
-                  <h4 className="text-xs font-bold text-zinc-900 dark:text-white mb-0.5">3. Secure Delivery</h4>
-                  <p className="text-[11px] text-zinc-500 leading-relaxed">You arrange payment privately with the producer, and they dispatch your order securely.</p>
-                </li>
-              </ul>
-            </div>
-
-            {/* Submit Button */}
-            <button 
-              type="submit" 
-              disabled={isProcessing || cartItems.length === 0}
-              className="w-full bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 py-3.5 rounded-xl text-sm font-bold shadow-md hover:bg-zinc-800 dark:hover:bg-zinc-200 transition-all flex items-center justify-center gap-2 disabled:opacity-70 disabled:cursor-not-allowed"
-            >
-              {isProcessing ? (
-                <span className="animate-pulse flex items-center gap-2">Sending Inquiries...</span>
-              ) : (
-                <>Send {Object.keys(groupedCart).length} Requests <Send size={16} /></>
-              )}
-            </button>
-            
-            <p className="text-center text-[11px] font-medium text-zinc-500 mt-4 flex items-center justify-center gap-1.5">
-              <ShieldCheck size={14} /> No payment required at this step.
+        <div className="mb-4 flex items-end justify-between gap-3 px-1">
+          <div>
+            <h1 className="text-xl font-semibold tracking-tight">Your cart</h1>
+            <p className="mt-0.5 text-[13px] text-zinc-500">
+              Contact each creator to arrange payment and delivery.
             </p>
-
           </div>
-        </form>
+          {cartItems.length > 0 && (
+            <button
+              type="button"
+              onClick={clearAll}
+              className="shrink-0 rounded-full px-2.5 py-1.5 text-xs font-medium text-zinc-500 transition-colors hover:bg-zinc-200/70 hover:text-zinc-900 dark:hover:bg-zinc-800 dark:hover:text-white"
+            >
+              Clear all
+            </button>
+          )}
+        </div>
 
+        {groups.length === 0 ? (
+          <div className="flex flex-col items-center gap-3 rounded-2xl border border-zinc-200/80 bg-white py-16 text-center dark:border-zinc-800 dark:bg-zinc-900">
+            <ShoppingBag size={24} className="text-zinc-300 dark:text-zinc-600" />
+            <p className="text-sm text-zinc-500">Your cart is empty.</p>
+            <Link
+              to="/"
+              className="rounded-full bg-zinc-900 px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-zinc-700 dark:bg-white dark:text-zinc-900 dark:hover:bg-zinc-200"
+            >
+              Browse artworks
+            </Link>
+          </div>
+        ) : (
+          <div className="space-y-4">
+            {groups.map(({ creator, items, subtotal }) => (
+              <section
+                key={creator.id}
+                className="overflow-hidden rounded-2xl border border-zinc-200/80 bg-white dark:border-zinc-800 dark:bg-zinc-900"
+              >
+                {/* creator header */}
+                <div className="flex items-center gap-3 px-3.5 pb-2.5 pt-3.5">
+                  <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-zinc-100 text-sm font-semibold text-zinc-600 dark:bg-zinc-800 dark:text-zinc-300">
+                    {creator.name.charAt(0)}
+                  </span>
+                  <div className="min-w-0 flex-1">
+                    <h2 className="truncate text-[15px] font-semibold">{creator.name}</h2>
+                    <p className="text-xs text-zinc-500">
+                      {items.length} {items.length === 1 ? 'artwork' : 'artworks'}
+                    </p>
+                  </div>
+                  <p className="text-sm font-semibold">{formatPrice(subtotal)}</p>
+                </div>
+
+                {/* contact info */}
+                <div className="mx-3.5 mb-1 space-y-0.5 rounded-xl bg-zinc-50 px-3 py-2 dark:bg-zinc-800/50">
+                  <ContactRow icon={Mail} href={`mailto:${creator.email}`} value={creator.email} label="Email" />
+                  <ContactRow
+                    icon={Phone}
+                    href={`tel:${creator.phone.replace(/\s/g, '')}`}
+                    value={creator.phone}
+                    label="Phone"
+                  />
+                </div>
+
+                {/* items */}
+                <ul className="divide-y divide-zinc-100 dark:divide-zinc-800">
+                  {items.map((item) => (
+                    <CartItem key={item.id} item={item} onRemove={removeItem} />
+                  ))}
+                </ul>
+              </section>
+            ))}
+
+            {/* total */}
+            <div className="flex items-center justify-between rounded-2xl border border-zinc-200/80 bg-white px-4 py-3.5 dark:border-zinc-800 dark:bg-zinc-900">
+              <span className="text-sm text-zinc-500">
+                Total · {cartItems.length} {cartItems.length === 1 ? 'artwork' : 'artworks'}
+              </span>
+              <span className="text-lg font-semibold tracking-tight">{formatPrice(total)}</span>
+            </div>
+          </div>
+        )}
       </main>
     </div>
   );

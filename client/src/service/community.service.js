@@ -58,29 +58,34 @@ export const createCommunity = async (communityData) => {
 
 
 
-export const getAllCommunities = async (req, res, error ) => {
-    const token = accessTokenStore.get()
-    if(!token){
-        throw new Error("No Token Provided. Please Login first. ")
-    }
+export const getAllCommunities = async () => {
+  const token = accessTokenStore.get();
+  if (!token) throw new Error("No token provided. Please login first.");
 
-    try {
-        const res = await fetch (`${BASE_URL}/api/community/get-community`, {
-            method: "GET",
-            headers: {Authorization: `Bearer ${token}`}
-        })
+  const res = await fetch(`${BASE_URL}/api/community/get-community`, {
+    method: "GET",
+    headers: { Authorization: `Bearer ${token}` },
+  });
 
-        const data = await res.json()
-        if(!res.ok){
-            throw new Error ( error.message || "failed to fetch communities")
-        }
-
-        return data;
-
-    } catch (error) {
-        res.status(500).json()({ message: "Server error", error: error.message})
-    }
-
-}
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(data.message || "Failed to fetch communities");
+  return data;
+};
 
 
+
+export const getCommunitiesById = async (id) => {
+  const token = accessTokenStore.get();
+  if (!token) throw new Error("No token provided. Please login first.");
+
+  const res = await fetch(`${BASE_URL}/api/community/${id}`, {
+    method: "GET",
+    headers: { Authorization: `Bearer ${token}` },
+  });
+
+  const data = await res.json().catch(() => ({}));
+
+  if (!res.ok) throw new Error(data.message || "Failed to fetch community");
+  return data;
+
+};

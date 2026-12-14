@@ -1,1 +1,1 @@
-export const DB_NAME = "PaintersDiaryDB";
+export const DB_NAME = 'PaintersDiaryDB'

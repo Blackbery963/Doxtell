@@ -22,3 +22,5 @@ export const getUserPosts = async (req, res) => {
         });
     }
 }
+
+

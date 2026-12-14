@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
 
-import Header from './components/ProfleHeader';
-import CoverSection from './components/CoverSection';
-import ProfileInfo from './components/ProfileInfo';
+import Header from './ProfileComponents/ProfleHeader';
+import CoverSection from './ProfileComponents/CoverSection';
+import ProfileInfo from './ProfileComponents/ProfileInfo';
 import UserCollection from './UserCollection';
 
 // --- MOCK DATA ---
@@ -25,7 +25,7 @@ export default function Profile() {
 
   return (
     // Dynamic background and text colors for light/dark mode
-    <div className="min-h-screen bg-white dark:bg-[#09090b] text-zinc-900 dark:text-zinc-100 font-sans transition-colors duration-300">
+    <div className="min-h-screen bg-white dark:bg-[#09090b] text-zinc-900 dark:text-zinc-100 font-Quicksand transition-colors duration-300">
       
       <Header profileData={MOCK_USER} />
 

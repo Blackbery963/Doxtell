@@ -34,10 +34,10 @@ const diarySchema = new Schema(
             }
         ],
 
-        vibe: {
-            type: String,
-            enum: ["Joyful", "Calm", "Inspired", "Grateful", "Reflective", "Adventurous", "Melancholic"]
-        },
+        // vibe: {
+        //     type: String,
+        //     enum: ["Joyful", "Calm", "Inspired", "Grateful", "Reflective", "Adventurous", "Melancholic"]
+        // },
         tags: [
             {
                 type: String,
@@ -51,11 +51,64 @@ const diarySchema = new Schema(
             type: String,
             trim: true
         },
+
+        // weather: {
+        //     type: String,
+        //     enum: ["Sunny", "Cloudy", "Raining", "Clear", "Windy", "Snow"],
+        //     trim: true
+        // },
+
+
         weather: {
-            type: String,
-            enum: ["Sunny", "Cloudy", "Rainy", "Clear", "Windy", "Snow"],
-            trim: true
-        },
+    type: String,
+    enum: [
+        "Sunny",
+        "Cloudy",
+        "Raining",
+        "Snowing",
+        "Windy",
+        "Stormy",
+        "Partly Cloudy",
+        "Foggy",
+        "Drizzling",
+        "Thunderstorm",
+        "Hail",
+        "Mist",
+        "Sunset",
+        "Sunrise",
+        "Night Sky",
+        "Freezing",
+        "Hot",
+        "Clear"
+    ],
+    trim: true
+},
+
+vibe: {
+    type: String,
+    enum: [
+        "Joyful",
+        "Melancholic",
+        "Inspired",
+        "Peaceful",
+        "Excited",
+        "Nostalgic",
+        "Curious",
+        "Grateful",
+        "Hopeful",
+        "Lonely",
+        "Anxious",
+        "Adventurous",
+        "Reflective",
+        "Dreamy",
+        "Confident",
+        "Loved",
+        "Exhausted",
+        "Motivated",
+        "Calm"
+    ],
+    trim: true
+},
         travelDate: {
             type: Date, // Keep as Date for powerful querying
             required: function() {

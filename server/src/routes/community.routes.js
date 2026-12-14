@@ -21,4 +21,10 @@ communityRouter.get(
     communityController.getAllCommunities
 )
 
+communityRouter.get(
+    "/:id",
+    authMiddleware,
+    communityController.getCommunitiesById
+)
+
 export default communityRouter;

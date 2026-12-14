@@ -1,558 +1,71 @@
-// // import { useEffect, useState, useCallback } from "react";
-// // import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import { useEffect, useState, useCallback, lazy, Suspense } from "react";
+import { BrowserRouter as Router, Routes, Route, Navigate } from "react-router-dom";
+import { AnimatePresence } from "framer-motion";
+import { useAuth } from "./context/Auth.context";
 
-// // // Common
-// // import Preloader from "./components/common/Preloader";
-// // import OfflinePage from "./components/common/Offline";
 
-// // // Pages
-// // // import LandingPage from "./pages/Home/LandingPage";
-// // import Home from "./pages/Home/Home"
-
-// // // for authentication 
-// // import Signup from "./pages/Auth/Signup";
-// // import Login from "./pages/Auth/Login";
-// // import EmailVerification from "./pages/Auth/EmailVerification";
-// // import ResetPassword from "./pages/Auth/ResetPassword";
-// // import ForgotPassword from "./pages/Auth/ForgotPassword";
-// // import Enable2FA from "./pages/Auth/2fa/Enable2FA";
-
-// // // important pages
-// // import Profile from "./pages/Profile/Profile";
-// // import EditProfile from "./pages/Profile/EditProfile";
-
-// // //features related pages
-// // import Dashboard from "./features/dashboard/pages/Dashboard";
-// // import StudioManager from "./features/studio/pages/StudioManager";
-
-// // import Upload from "./pages/Upload/Upload";
-// // import Settings from "./pages/Settings/Settings";
-
-// // // legal pages
-// // import FAQs from "./pages/Legal/FAQs";
-// // import Help from "./pages/Legal/Help";
-// // import TermsAndConditions from "./pages/Legal/TermsAndConditions";
-// // import CookiePolicy from "./pages/Legal/Cookies";
-// // import SecurityPolicy from "./pages/Legal/ScurityPolicy";
-// // import About from "./pages/Legal/About";
-
-// // import ProtectedRoute from "./middleware/ProtectedRoute.middleware";
-
-// // import SearchPage from "./pages/Search/Search";
-// // import GalleryPage from "./pages/Gallery/Gallery";
-// // import Saved from "./pages/Save/SavedFiles";
-// // import { ImageOff } from "lucide-react";
-// // import FeedbackPage from "./pages/Legal/Feedback";
-// // import MiniChatBar from "./pages/Chat/MiniChatBar";
-// // import ChatApp from "./pages/Chat/Chat";
-// // import JournalPage from "./pages/Journal/Journal";
-// // import CreateJournal from "./pages/Journal/CreateJournal";
-// // import Artist from "./pages/Artist/Artist";
-// // import CreateCommunityPage from "./pages/Community/CreateCommunity";
-// // import Community from "./pages/Community/Community";
-// // import CommunityDashboard from "./pages/Community/CommunityDashboard";
-// // import StorePage from "./pages/Store/Store";
-// // import OrderDashboard from "./pages/OrderDashboard/OrderDashboard";
-// // import NotificationsPage from "./pages/Notification/Notification";
-// // import CartDashboard from "./pages/CartDashboard/CartDashboard";
-// // import CommunityHub from "./pages/Community/CommunityHub";
-// // import InsightHub from "./pages/Insights/InsightHub"
-// // import CreateInsight from "./pages/Insights/CreateInsight"
-// // import MediaDetailsPage from "./pages/mediaDetails/MediaDetailPage";
-
-// // // ─── Connection quality check ─────────────────────────────────────────────────
-// // // Pings a tiny resource and measures round-trip time.
-// // // Returns: "online" | "slow" | "offline"
-// // async function measureConnection() {
-// //   try {
-// //     const start = Date.now();
-
-// //     // Cache-busted tiny fetch — won't hit your own server at all
-// //     await fetch(`https://www.gstatic.com/generate_204?_=${Date.now()}`, {
-// //       method: "HEAD",
-// //       mode: "no-cors",
-// //       cache: "no-store",
-// //       signal: AbortSignal.timeout(5000), // give up after 5 s
-// //     });
-
-// //     const ms = Date.now() - start;
-// //     if (ms > 2000) return "slow";   // reachable but painfully slow
-// //     return "online";
-// //   } catch {
-// //     return "offline";
-// //   }
-// // }
-
-// // // ─── App ──────────────────────────────────────────────────────────────────────
-// // export default function App() {
-// //   const [isLoading, setIsLoading] = useState(true);
-
-// //   // "online" | "slow" | "offline"
-// //   const [connStatus, setConnStatus] = useState("online");
-
-// //   // ── Initial preloader (2 s) ──────────────────────────────────────────────
-// //   useEffect(() => {
-// //     const timer = setTimeout(() => setIsLoading(false), 2000);
-// //     return () => clearTimeout(timer);
-// //   }, []);
-
-// //   // ── Connection detection ─────────────────────────────────────────────────
-// //   const checkConnection = useCallback(async () => {
-// //     // navigator.onLine is unreliable (stays true on captive portals / airplane
-// //     // mode on some OSes), so we always follow up with a real ping.
-// //     if (!navigator.onLine) {
-// //       setConnStatus("offline");
-// //       return;
-// //     }
-// //     const quality = await measureConnection();
-// //     setConnStatus(quality);
-// //   }, []);
-
-// //   useEffect(() => {
-// //     // Run once on mount
-// //     // checkConnection();
-
-// //     // Browser online/offline events
-// //     const handleOnline  = () => checkConnection(); // re-ping, don't trust the event alone
-// //     const handleOffline = () => setConnStatus("offline");
-
-// //     window.addEventListener("online",  handleOnline);
-// //     window.addEventListener("offline", handleOffline);
-
-// //     // Poll every 30 s to catch slow / flaky connections between events
-// //     const poll = setInterval(checkConnection, 30_000);
-
-// //     return () => {
-// //       window.removeEventListener("online",  handleOnline);
-// //       window.removeEventListener("offline", handleOffline);
-// //       clearInterval(poll);
-// //     };
-// //   }, [checkConnection]);
-
-// //   // ── Render gates ─────────────────────────────────────────────────────────
-
-// //   // 1. Always show preloader first (before any network check matters)
-// //   if (isLoading) return <Preloader />;
-
-// //   // 2. Offline or airplane mode → full offline page
-// //   if (connStatus === "offline") return <OfflinePage status="offline" onRetry={checkConnection} />;
-
-// //   // 3. Slow connection → same offline page but with "slow" variant
-// //   //    (OfflinePage should handle the `status` prop to show the right message)
-// //   if (connStatus === "slow") return <OfflinePage status="slow" onRetry={checkConnection} />;
-
-// //   // 4. Normal — render the app
-// //   return (
-// //     <Router>
-// //       <Routes>
-// //         <Route path="/"                          element={<Home />} />
-        
-//         // {/* Auth */}
-
-//         // <Route path="/auth/signup"               element={<Signup />} />
-//         // <Route path="/auth/login"                element={<Login />} />
-//         // <Route path="/auth/email-verification"   element={<EmailVerification />} />
-//         // <Route path="/auth/reset-password"       element={<ResetPassword />} />
-//         // <Route path="/auth/forgot-password"      element={<ForgotPassword />} />
-//         // <Route path="/auth/2fa/enable2fa"        element={<Enable2FA />} />
-
-
-//         // < Route element = {<ProtectedRoute/>}>
-//         // {/* App */}
-//         // <Route path="/profile"                   element={<Profile />} />
-//         // <Route path="/profile/edit"              element={<EditProfile />} />
-       
-//         // <Route path="/feature/dashboard"         element={<Dashboard/>}/>
-//         // <Route path="/feature/studio-manager"    element={<StudioManager/>}/>
-
-
-
-//         // <Route path="/settings"                  element={<Settings />} />
-//         // <Route path="/upload"                    element={<Upload />} />
-
-//         // {/* Legal */}
-//         // <Route path="/about"                     element={<About />} />
-//         // <Route path="/legal/faqs"                element={<FAQs />} />
-//         // <Route path="/legal/help"                element={<Help />} />
-//         // <Route path="/legal/terms"               element={<TermsAndConditions />} />
-//         // <Route path="/legal/privacy"             element={<SecurityPolicy />} />
-//         // <Route path="/legal/cookies"             element={<CookiePolicy />} />
-//         // <Route path="/legal/feedback"            element={<FeedbackPage/>}/>
-
-//         // {/* Chat and chat bar routes */}
-//         // <Route path="/chat"                      element={<ChatApp/>}/>
-
-//         // {/* Search Pages  */}
-//         // <Route path="/search"                    element={<SearchPage/>}/>
-
-//         // {/* Gallery Page */}
-//         // <Route path="/gallery"                   element={<GalleryPage/>}/>
-
-//         // {/* Saved page */}
-//         // <Route path="/saved"                     element={<Saved />} />
-
-//         // {/* Finding user according to your interest */}
-//         // <Route path="/discover-artist"           element={<Artist/>}/>
-
-//         // {/* for the diaries or journals  */}
-//         // <Route path="/journal"                   element={<JournalPage/>}/>
-//         // <Route path="/journal/create"            element={<CreateJournal/>}/>
-
-
-
-//         // {/* For community related routes  */}
-//         // <Route path="/community"                element={<Community/>}/>
-//         // <Route path="/community/create"         element={<CreateCommunityPage/>}/>
-//         // <Route path="/community/dashboard"      element={<CommunityDashboard/>}/>
-//         // <Route path="/community/hub"            element={<CommunityHub/>}/>
-
-
-//         // <Route path="/insights/hub"             element={<InsightHub/>}/>
-//         // <Route path="/insights/create"          element={<CreateInsight/>}/>
-//         // {/* for store page */}
-//         // <Route path="/artstore"                 element={<StorePage/>}/>
-//         // <Route path="/order-dashboard"          element={<OrderDashboard/>}/>
-//         // <Route path="/notification"             element={<NotificationsPage/>}/>
-//         // <Route path="/cart-dashboard"           element={<CartDashboard/>}/>
-
-
-//         // {/* for shared compoenets  */}
-//         // <Route path="/share/media"             element={<MediaDetailsPage/>}/>
-// //         </Route>
-
-// //       </Routes>
-// //     </Router>
-// //   );
-// // }
-
-
-
-
-
-// import { useEffect, useState, useCallback } from "react";
-// import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
-
-// // Common
-// import Preloader from "./components/common/Preloader";
-// // import OfflinePage from "./components/common/Offline"; // No longer needed as a blocking page
-
-// // Pages
-// import Home from "./pages/Home/Home"
-
-// // [ ... KEEP ALL YOUR OTHER IMPORTS EXACTLY AS THEY WERE ... ]\
-
-// // for authentication 
-// import Signup from "./pages/Auth/Signup";
-// import Login from "./pages/Auth/Login";
-// import EmailVerification from "./pages/Auth/EmailVerification";
-// import ResetPassword from "./pages/Auth/ResetPassword";
-// import ForgotPassword from "./pages/Auth/ForgotPassword";
-// import Enable2FA from "./pages/Auth/2fa/Enable2FA";
-
-// // important pages
-// import Profile from "./pages/Profile/Profile";
-// import EditProfile from "./pages/Profile/EditProfile";
-
-// //features related pages
-// import Dashboard from "./features/dashboard/pages/Dashboard";
-// import StudioManager from "./features/studio/pages/StudioManager";
-
-// import Upload from "./pages/Upload/Upload";
-// import Settings from "./pages/Settings/Settings";
-
-// // legal pages
-// import FAQs from "./pages/Legal/FAQs";
-// import Help from "./pages/Legal/Help";
-// import TermsAndConditions from "./pages/Legal/TermsAndConditions";
-// import CookiePolicy from "./pages/Legal/Cookies";
-// import SecurityPolicy from "./pages/Legal/ScurityPolicy";
-// import About from "./pages/Legal/About";
-
-// import ProtectedRoute from "./middleware/ProtectedRoute.middleware";
-
-// import SearchPage from "./pages/Search/Search";
-// import GalleryPage from "./pages/Gallery/Gallery";
-// import Saved from "./pages/Save/SavedFiles";
-// import { ImageOff } from "lucide-react";
-// import FeedbackPage from "./pages/Legal/Feedback";
-// import MiniChatBar from "./pages/Chat/MiniChatBar";
-// import ChatApp from "./pages/Chat/Chat";
-// import JournalPage from "./pages/Journal/Journal";
-// import CreateJournal from "./pages/Journal/CreateJournal";
-// import Artist from "./pages/Artist/Artist";
-// import CreateCommunityPage from "./pages/Community/CreateCommunity";
-// import Community from "./pages/Community/Community";
-// import CommunityDashboard from "./pages/Community/CommunityDashboard";
-// import StorePage from "./pages/Store/Store";
-// import OrderDashboard from "./pages/OrderDashboard/OrderDashboard";
-// import NotificationsPage from "./pages/Notification/Notification";
-// import CartDashboard from "./pages/CartDashboard/CartDashboard";
-// import CommunityHub from "./pages/Community/CommunityHub";
-// import InsightHub from "./pages/Insights/InsightHub"
-// import CreateInsight from "./pages/Insights/CreateInsight"
-// import MediaDetailsPage from "./pages/mediaDetails/MediaDetailPage";
-
-
-// // ─── Connection quality check ─────────────────────────────────────────────────
-// async function measureConnection() {
-//   try {
-//     const start = Date.now();
-//     await fetch(`https://www.gstatic.com/generate_204?_=${Date.now()}`, {
-//       method: "HEAD",
-//       mode: "no-cors",
-//       cache: "no-store",
-//       signal: AbortSignal.timeout(5000), 
-//     });
-
-//     const ms = Date.now() - start;
-//     if (ms > 2000) return "slow";   
-//     return "online";
-//   } catch {
-//     return "offline";
-//   }
-// }
-
-// // ─── App ──────────────────────────────────────────────────────────────────────
-// export default function App() {
-//   const [isLoading, setIsLoading] = useState(true);
-//   const [connStatus, setConnStatus] = useState("online");
-
-//   useEffect(() => {
-//     const timer = setTimeout(() => setIsLoading(false), 2000);
-//     return () => clearTimeout(timer);
-//   }, []);
-
-//   const checkConnection = useCallback(async () => {
-//     if (!navigator.onLine) {
-//       setConnStatus("offline");
-//       return;
-//     }
-//     const quality = await measureConnection();
-//     setConnStatus(quality);
-//   }, []);
-
-//   useEffect(() => {
-//     // Run once on mount
-//     checkConnection();
-
-//     const handleOnline  = () => checkConnection(); 
-//     const handleOffline = () => setConnStatus("offline");
-
-//     window.addEventListener("online",  handleOnline);
-//     window.addEventListener("offline", handleOffline);
-
-//     const poll = setInterval(checkConnection, 30_000);
-
-//     return () => {
-//       window.removeEventListener("online",  handleOnline);
-//       window.removeEventListener("offline", handleOffline);
-//       clearInterval(poll);
-//     };
-//   }, [checkConnection]);
-
-//   // 1. Always show preloader first
-//   if (isLoading) return <Preloader />;
-
-//   // 2. Render the app with a floating network status banner
-//   return (
-//     <>
-//       {/* Non-intrusive Network Status Toast */}
-//       {connStatus !== "online" && (
-//         <div style={{
-//           width: "92%",
-//           position: "fixed",
-//           top: "20px",
-//           left: "50%",
-//           transform: "translateX(-50%)",
-//           zIndex: 9999,
-//           backgroundColor: connStatus === "offline" ? "#ef4444" : "#f59e0b", // Red for offline, Amber for slow
-//           color: "#fff",
-//           padding: "12px 24px",
-//           borderRadius: "8px",
-//           boxShadow: "0 4px 6px rgba(0,0,0,0.1)",
-//           fontWeight: "500",
-//           fontSize: "14px",
-//           display: "flex",
-//           alignItems: "center",
-//           gap: "10px",
-//           transition: "all 0.3s ease-in-out"
-//         }}>
-//           {connStatus === "offline" ? (
-//             <span><strong>No internet!</strong> You've gone off the grid. We'll hold down the fort until you return.</span>
-//           ) : (
-//             <span><strong>Slow connection.</strong> Things might take a little longer to load. Hang tight!</span>
-//           )}
-//         </div>
-//       )}
-
-//       {/* Main Routing */}
-//       <Router>
-//         <Routes>
-//           <Route path="/" element={<Home />} />
-          
-//           {/* Auth */}
-//           {/* [ ... KEEP ALL YOUR OTHER ROUTES EXACTLY AS THEY WERE ... ] */}
-
-//         {/* Auth */}
-
-//         <Route path="/auth/signup"               element={<Signup />} />
-//         <Route path="/auth/login"                element={<Login />} />
-//         <Route path="/auth/email-verification"   element={<EmailVerification />} />
-//         <Route path="/auth/reset-password"       element={<ResetPassword />} />
-//         <Route path="/auth/forgot-password"      element={<ForgotPassword />} />
-//         <Route path="/auth/2fa/enable2fa"        element={<Enable2FA />} />
-
-
-//         < Route element = {<ProtectedRoute/>}>
-//         {/* App */}
-//         <Route path="/profile"                   element={<Profile />} />
-//         <Route path="/profile/edit"              element={<EditProfile />} />
-       
-//         <Route path="/feature/dashboard"         element={<Dashboard/>}/>
-//         <Route path="/feature/studio-manager"    element={<StudioManager/>}/>
-
-
-
-//         <Route path="/settings"                  element={<Settings />} />
-//         <Route path="/upload"                    element={<Upload />} />
-
-//         {/* Legal */}
-//         <Route path="/about"                     element={<About />} />
-//         <Route path="/legal/faqs"                element={<FAQs />} />
-//         <Route path="/legal/help"                element={<Help />} />
-//         <Route path="/legal/terms"               element={<TermsAndConditions />} />
-//         <Route path="/legal/privacy"             element={<SecurityPolicy />} />
-//         <Route path="/legal/cookies"             element={<CookiePolicy />} />
-//         <Route path="/legal/feedback"            element={<FeedbackPage/>}/>
-
-//         {/* Chat and chat bar routes */}
-//         <Route path="/chat"                      element={<ChatApp/>}/>
-
-//         {/* Search Pages  */}
-//         <Route path="/search"                    element={<SearchPage/>}/>
-
-//         {/* Gallery Page */}
-//         <Route path="/gallery"                   element={<GalleryPage/>}/>
-
-//         {/* Saved page */}
-//         <Route path="/saved"                     element={<Saved />} />
-
-//         {/* Finding user according to your interest */}
-//         <Route path="/discover-artist"           element={<Artist/>}/>
-
-//         {/* for the diaries or journals  */}
-//         <Route path="/journal"                   element={<JournalPage/>}/>
-//         <Route path="/journal/create"            element={<CreateJournal/>}/>
-
-
-
-//         {/* For community related routes  */}
-//         <Route path="/community"                element={<Community/>}/>
-//         <Route path="/community/create"         element={<CreateCommunityPage/>}/>
-//         <Route path="/community/dashboard"      element={<CommunityDashboard/>}/>
-//         <Route path="/community/hub"            element={<CommunityHub/>}/>
-
-
-//         <Route path="/insights/hub"             element={<InsightHub/>}/>
-//         <Route path="/insights/create"          element={<CreateInsight/>}/>
-//         {/* for store page */}
-//         <Route path="/artstore"                 element={<StorePage/>}/>
-//         <Route path="/order-dashboard"          element={<OrderDashboard/>}/>
-//         <Route path="/notification"             element={<NotificationsPage/>}/>
-//         <Route path="/cart-dashboard"           element={<CartDashboard/>}/>
-
-
-//         {/* for shared compoenets  */}
-//         <Route path="/share/media"             element={<MediaDetailsPage/>}/>
-//         </Route>
-//         </Routes>
-//       </Router>
-//     </>
-//   );
-// }
-
-
-
-import { useEffect, useState, useCallback } from "react";
-import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
-
-// Common
+// Eagerly loaded (needed immediately on first paint)
 import Preloader from "./components/common/Preloader";
+import RouteErrorBoundary from "./components/common/RouteErrorBoundary";
 import ConnectionStatus from "./components/common/ConnectionStatus";
-
-// Pages
-import Home from "./pages/Home/Home"
-
-// for authentication
-import Signup from "./pages/Auth/Signup";
-import Login from "./pages/Auth/Login";
-import EmailVerification from "./pages/Auth/EmailVerification";
-import ResetPassword from "./pages/Auth/ResetPassword";
-import ForgotPassword from "./pages/Auth/ForgotPassword";
-import Enable2FA from "./pages/Auth/2fa/Enable2FA";
-
-// important pages
-import Profile from "./pages/Profile/Profile";
-import EditProfile from "./pages/Profile/EditProfile";
-
-//features related pages
-import Dashboard from "./features/dashboard/pages/Dashboard";
-import StudioManager from "./features/studio/pages/StudioManager";
-
-import Upload from "./pages/Upload/Upload";
-import Settings from "./pages/Settings/Settings";
-
-// legal pages
-import FAQs from "./pages/Legal/FAQs";
-import Help from "./pages/Legal/Help";
-import TermsAndConditions from "./pages/Legal/TermsAndConditions";
-import CookiePolicy from "./pages/Legal/Cookies";
-import SecurityPolicy from "./pages/Legal/ScurityPolicy";
-import About from "./pages/Legal/About";
-
 import ProtectedRoute from "./middleware/ProtectedRoute.middleware";
+import Home from "./pages/Home/Home";
 
-import SearchPage from "./pages/Search/Search";
-import GalleryPage from "./pages/Gallery/Gallery";
-import Saved from "./pages/Save/SavedFiles";
-import FeedbackPage from "./pages/Legal/Feedback";
-import ChatApp from "./pages/Chat/Chat";
-import JournalPage from "./pages/Journal/Journal";
-import CreateJournal from "./pages/Journal/CreateJournal";
-import Artist from "./pages/Artist/Artist";
-import CreateCommunityPage from "./pages/Community/CreateCommunity";
-import Community from "./pages/Community/Community";
-import CommunityDashboard from "./pages/Community/CommunityDashboard";
-import StorePage from "./pages/Store/Store";
-import OrderDashboard from "./pages/OrderDashboard/OrderDashboard";
-import NotificationsPage from "./pages/Notification/Notification";
-import CartDashboard from "./pages/CartDashboard/CartDashboard";
-import CommunityHub from "./pages/Community/CommunityHub";
-import InsightHub from "./pages/Insights/InsightHub"
-import CreateInsight from "./pages/Insights/CreateInsight"
-import MediaDetailsPage from "./pages/mediaDetails/MediaDetailPage";
+// Lazy-loaded pages (split into separate chunks by Vite)
+const Signup = lazy(() => import("./pages/Auth/Signup"));
+const Login = lazy(() => import("./pages/Auth/Login"));
+const EmailVerification = lazy(() => import("./pages/Auth/EmailVerification"));
+const ResetPassword = lazy(() => import("./pages/Auth/ResetPassword"));
+const ForgotPassword = lazy(() => import("./pages/Auth/ForgotPassword"));
+const Enable2FA = lazy(() => import("./pages/Auth/2fa/Enable2FA"));
 
-// ─── Connection quality check ─────────────────────────────────────────────────
-// async function measureConnection() {
-//   try {
-//     const start = Date.now();
-//     await fetch(`https://www.gstatic.com/generate_204?_=${Date.now()}`, {
-//       method: "HEAD",
-//       mode: "no-cors",
-//       cache: "no-store",
-//       signal: AbortSignal.timeout(5000),
-//     });
-//     const ms = Date.now() - start;
-//     if (ms > 2000) return "slow";
-//     return "online";
-//   } catch {
-//     return "offline";
-//   }
-// }
+const Profile = lazy(() => import("./pages/Profile/Profile"));
+const EditProfile = lazy(() => import("./pages/Profile/EditProfile"));
+const Dashboard = lazy(() => import("./features/dashboard/Dashboard"));
+const Upload = lazy(() => import("./pages/Upload/Upload"));
+const Settings = lazy(() => import("./pages/Settings/Settings"));
+
+const FAQs = lazy(() => import("./pages/Legal/FAQs"));
+const Help = lazy(() => import("./pages/Legal/Help"));
+const TermsAndConditions = lazy(() => import("./pages/Legal/TermsAndConditions"));
+const CookiePolicy = lazy(() => import("./pages/Legal/Cookies"));
+const SecurityPolicy = lazy(() => import("./pages/Legal/ScurityPolicy"));
+const About = lazy(() => import("./pages/Legal/About"));
+const FeedbackPage = lazy(() => import("./pages/Legal/Feedback"));
+
+const SearchPage = lazy(() => import("./pages/Gallery/Gallery"));
+const Saved = lazy(() => import("./pages/Save/SavedFiles"));
+const ChatApp = lazy(() => import("./pages/Chat/Chat"));
+const JournalPage = lazy(() => import("./pages/Moments/Moments"));
+const CreateJournal = lazy(() => import("./pages/Moments/CreateJournal"));
+const Artist = lazy(() => import("./pages/Artist/Artist"));
+const Community = lazy(() => import("./pages/Community/Community"));
+const CreateCommunityPage = lazy(() => import("./pages/Community/CreateCommunity"));
+const CommunityDashboard = lazy(() => import("./pages/Community/CommunityDashboard"));
+const InsightHub = lazy(() => import("./pages/Insights/InsightHub"));
+const CreateInsight = lazy(() => import("./pages/Insights/CreateInsight"));
+
+const StorePage = lazy(() => import("./pages/Store/Store"));
+const OrderDashboard = lazy(() => import("./pages/OrderDashboard/OrderDashboard"));
+const NotificationsPage = lazy(() => import("./pages/Notification/Notification"));
+const CartDashboard = lazy(() => import("./pages/CartDashboard/CartDashboard"));
+
+const MediaDetailsPage = lazy(() => import("./pages/SharedDetails/Media.detail"));
+const SharedProfilePage = lazy(() => import("./pages/SharedDetails/Profile.detail"));
+const InstallApp = lazy(() => import("./pages/AppExperience/InstallApp"))
+const WhatsNew = lazy(() => import("./pages/AppExperience/What'snew"))
+
+// ─── Minimal fallback while a lazy chunk downloads ───────────────────────────
+function RouteFallback() {
+  return (
+    <div className="fixed inset-x-0 top-0 z-40 h-[2px] overflow-hidden bg-zinc-200 dark:bg-zinc-800">
+      <div className="h-full w-1/3 animate-pulse bg-zinc-900 dark:bg-zinc-100" />
+    </div>
+  );
+}
 
 // ─── Connection quality check ─────────────────────────────────────────────────
 async function measureConnection() {
-  // If the browser OS specifically knows there is no network, trust it immediately.
   if (!navigator.onLine) return "offline";
 
   try {
@@ -561,35 +74,40 @@ async function measureConnection() {
       method: "HEAD",
       mode: "no-cors",
       cache: "no-store",
-      signal: AbortSignal.timeout(5000), 
+      signal: AbortSignal.timeout(5000),
     });
-    
+
     const ms = Date.now() - start;
     if (ms > 2000) return "slow";
     return "online";
-    
   } catch (error) {
-    // If the 5-second timeout was triggered, it throws a TimeoutError/AbortError.
-    // This means the internet exists, but it's just too slow to finish in 5 seconds.
-    if (error.name === 'AbortError' || error.name === 'TimeoutError') {
+    if (error.name === "AbortError" || error.name === "TimeoutError") {
       return "slow";
     }
-
-    // For any other network failure (e.g., DNS error, firewall blocking the ping),
-    // fallback to your requested rule: if navigator.onLine is true, assume it's just "slow".
     return navigator.onLine ? "slow" : "offline";
   }
 }
 
 // ─── App ──────────────────────────────────────────────────────────────────────
 export default function App() {
-  const [isLoading, setIsLoading] = useState(true);
+  const { loading: authLoading } = useAuth();
+  const [minTimeElapsed, setMinTimeElapsed] = useState(false);
   const [connStatus, setConnStatus] = useState("online");
 
   useEffect(() => {
-    const timer = setTimeout(() => setIsLoading(false), 2000);
+    const timer = setTimeout(() => setMinTimeElapsed(true), 3000);
     return () => clearTimeout(timer);
   }, []);
+
+  const showPreloader = authLoading || !minTimeElapsed;
+
+  // Lock scroll only while the curtain is up
+  useEffect(() => {
+    document.body.style.overflow = showPreloader ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [showPreloader]);
 
   const checkConnection = useCallback(async () => {
     if (!navigator.onLine) {
@@ -601,6 +119,8 @@ export default function App() {
   }, []);
 
   useEffect(() => {
+    checkConnection();
+
     const handleOnline = () => checkConnection();
     const handleOffline = () => setConnStatus("offline");
 
@@ -616,84 +136,82 @@ export default function App() {
     };
   }, [checkConnection]);
 
-  // Only the preloader still blocks the whole page — connection issues no
-  // longer do. They surface as a banner/toast that sits on top of whatever
-  // the user is already looking at.
-  if (isLoading) return <Preloader />;
-
   return (
-    <Router>
-      <ConnectionStatus status={connStatus} onRetry={checkConnection} />
+    <>
+      <AnimatePresence mode="wait">
+        {showPreloader && <Preloader key="preloader" />}
+      </AnimatePresence>
 
-      <Routes>
-        <Route path="/"                          element={<Home />} />
+      <Router>
+        <ConnectionStatus status={connStatus} onRetry={checkConnection} />
+        <RouteErrorBoundary>
+        <Suspense fallback={<RouteFallback />}>
+          <Routes>
+            {/* Public */}
 
-        {/* Auth */}
-        <Route path="/auth/signup"               element={<Signup />} />
-        <Route path="/auth/login"                element={<Login />} />
-        <Route path="/auth/email-verification"   element={<EmailVerification />} />
-        <Route path="/auth/reset-password"       element={<ResetPassword />} />
-        <Route path="/auth/forgot-password"      element={<ForgotPassword />} />
-        <Route path="/auth/2fa/enable2fa"        element={<Enable2FA />} />
+            {/* Auth */}
+            <Route path="/auth/signup" element={<Signup />} />
+            <Route path="/auth/login" element={<Login />} />
+            <Route path="/auth/email-verification" element={<EmailVerification />} />
+            <Route path="/auth/forgot-password" element={<ForgotPassword />} />
+            <Route path="/auth/reset-password" element={<ResetPassword />} />
+            <Route path="/auth/2fa/enable2fa" element={<Enable2FA />} />
 
-        <Route element={<ProtectedRoute />}>
-          {/* App */}
-          <Route path="/profile"                   element={<Profile />} />
-          <Route path="/profile/edit"              element={<EditProfile />} />
+            <Route element={<ProtectedRoute />}>
 
-          <Route path="/feature/dashboard"         element={<Dashboard />} />
-          <Route path="/feature/studio-manager"    element={<StudioManager />} />
+            <Route path="/" element={<Home />} />
 
-          <Route path="/settings"                  element={<Settings />} />
-          <Route path="/upload"                    element={<Upload />} />
+            {/* Legal & Info (public) */}
+            <Route path="/about" element={<About />} />
+            <Route path="/legal/faqs" element={<FAQs />} />
+            <Route path="/legal/help" element={<Help />} />
+            <Route path="/legal/terms" element={<TermsAndConditions />} />
+            <Route path="/legal/privacy" element={<SecurityPolicy />} />
+            <Route path="/legal/cookies" element={<CookiePolicy />} />
+            <Route path="/legal/feedback" element={<FeedbackPage />} />
 
-          {/* Legal */}
-          <Route path="/about"                     element={<About />} />
-          <Route path="/legal/faqs"                element={<FAQs />} />
-          <Route path="/legal/help"                element={<Help />} />
-          <Route path="/legal/terms"               element={<TermsAndConditions />} />
-          <Route path="/legal/privacy"             element={<SecurityPolicy />} />
-          <Route path="/legal/cookies"             element={<CookiePolicy />} />
-          <Route path="/legal/feedback"            element={<FeedbackPage />} />
+            {/* Shared links (public) */}
+            <Route path="/share/media" element={<MediaDetailsPage />} />
+            <Route path="/share/profile" element={<SharedProfilePage />} />
 
-          {/* Chat */}
-          <Route path="/chat"                      element={<ChatApp />} />
+            {/* Protected */}
+              <Route path="/profile" element={<Profile />} />
+              <Route path="/profile/edit" element={<EditProfile />} />
+              <Route path="/profile/dashboard" element={<Dashboard />} />
+              <Route path="/settings" element={<Settings />} />
+              <Route path="/upload" element={<Upload />} />
 
-          {/* Search */}
-          <Route path="/search"                    element={<SearchPage />} />
+              <Route path="/chat" element={<ChatApp />} />
+              <Route path="/gallery" element={<SearchPage />} />
+              <Route path="/saved" element={<Saved />} />
+              <Route path="/discover-artist" element={<Artist />} />
 
-          {/* Gallery */}
-          <Route path="/gallery"                   element={<GalleryPage />} />
+              <Route path="/moments" element={<JournalPage />} />
+              <Route path="/moments/create" element={<CreateJournal />} />
 
-          {/* Saved */}
-          <Route path="/saved"                     element={<Saved />} />
+              <Route path="/community" element={<Community />} />
+              <Route path="/community/:id" element={<CommunityDashboard/>}/>
+              <Route path="/community/create" element={<CreateCommunityPage />} />
+              {/* <Route path="/community/dashboard" element={<CommunityDashboard />} /> */}
 
-          {/* Discover */}
-          <Route path="/discover-artist"           element={<Artist />} />
+              <Route path="/insights/hub" element={<InsightHub />} />
+              <Route path="/insights/create" element={<CreateInsight />} />
 
-          {/* Journals */}
-          <Route path="/journal"                   element={<JournalPage />} />
-          <Route path="/journal/create"            element={<CreateJournal />} />
+              <Route path="/artstore" element={<StorePage />} />
+              <Route path="/order-dashboard" element={<OrderDashboard />} />
+              <Route path="/notification" element={<NotificationsPage />} />
+              <Route path="/cart" element={<CartDashboard />} />
 
-          {/* Community */}
-          <Route path="/community"                 element={<Community />} />
-          <Route path="/community/create"          element={<CreateCommunityPage />} />
-          <Route path="/community/dashboard"       element={<CommunityDashboard />} />
-          <Route path="/community/hub"             element={<CommunityHub />} />
+              <Route path="/install" element={<InstallApp/>}/>
+              <Route path="/whats-new" element={<WhatsNew/>}/>
+            </Route>
 
-          <Route path="/insights/hub"              element={<InsightHub />} />
-          <Route path="/insights/create"           element={<CreateInsight />} />
-
-          {/* Store */}
-          <Route path="/artstore"                  element={<StorePage />} />
-          <Route path="/order-dashboard"           element={<OrderDashboard />} />
-          <Route path="/notification"              element={<NotificationsPage />} />
-          <Route path="/cart-dashboard"            element={<CartDashboard />} />
-
-          {/* Shared components */}
-          <Route path="/share/media"               element={<MediaDetailsPage />} />
-        </Route>
-      </Routes>
-    </Router>
+            {/* Fallback */}
+            <Route path="*" element={<Navigate to="/" replace />} />
+          </Routes>
+        </Suspense>
+        </RouteErrorBoundary>
+      </Router>
+    </>
   );
 }

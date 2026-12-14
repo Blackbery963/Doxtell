@@ -65,6 +65,7 @@ export const fetchPostsService = async () => {
       // price:         hasPrice ? `${item.currency || 'INR'} ${item.price}` : null,
       price: item.price ? new Intl.NumberFormat('en-IN', 
       { style: 'currency', currency: item.currency || 'INR',}).format(item.price): null,
+      stocks: item.stocks || 1,
 
       // isAwardWinning: item.isAwardWinning || false,
       likesCount:    item.likesCount   || 0,

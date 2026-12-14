@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import { WifiOff, WifiLow, RotateCw } from "lucide-react";
+import { WifiOff, WifiLow, RotateCw, Wifi, X } from "lucide-react";
 
 /**
  * ConnectionStatus
@@ -117,17 +117,18 @@ export default function ConnectionStatus({ status, onRetry }) {
   <div
     role="status"
     aria-live="polite"
-    className="fixed md:w-xl w-[95%]  left-1/2 -translate-x-1/2 z-110 bg-amber-500 text-white px-4 py-2 rounded-lg shadow-lg flex items-center gap-2 text-xs sm:text-sm max-w-[calc(100vw-2rem)]"
+    className="fixed md:w-xl w-[95%]  left-1/2 -translate-x-1/2 z-110 bg-amber-500 text-white px-4 py-2 rounded-lg shadow-lg flex items-center justify-between text-xs sm:text-sm max-w-[calc(100vw-2rem)]"
     style={{ top: "calc(env(safe-area-inset-top) + 1rem)" }}
   >
-    <WifiLow size={16} className="shrink-0" />
-    <span>Connection is slow — things may take a moment</span>
+    <div className=" flex items-center justify-normal gap-2">    
+    <Wifi size={16} className="shrink-0" />
+    <span>Connection is slow — things may take a moment</span></div>
     <button
       onClick={() => setShowSlowToast(false)}
       className="ml-1 text-white/80 hover:text-white text-xs shrink-0"
       aria-label="Dismiss"
     >
-      ✕
+    <X/>
     </button>
   </div>
 )}

@@ -1,7 +1,6 @@
 import React from 'react'
 import {Toaster} from 'sonner'
 import Sidebar from './Components/Sidebar'
-import Header from './Components/Header';
 import Hero from './Components/Hero';
 import LandingFeed from '../HomeFeed/ImageCard';
 import MiniChatBar from '../Chat/MiniChatBar';

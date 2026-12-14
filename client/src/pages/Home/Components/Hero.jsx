@@ -813,6 +813,7 @@ import { Link } from "react-router-dom";
 import { Bell, ShoppingCart, User } from "lucide-react";
 
 import { getProfileInfo } from "../../../service/profile.service";
+import BrandLogo from "../../../components/common/BrandLogo";
 
 // ─────────────────────────────────────────────────────────────
 // PAIRED HERO CONTENT
@@ -945,9 +946,9 @@ export default function PremiumHeroHeader() {
         />
 
         <div className="relative max-w-full mx-auto h-16 px-4 sm:px-6 lg:px-8 flex items-center justify-between">
-          <Link to="/" className="flex items-center gap-2.5 group select-none">
+          {/* <Link to="/" className="flex items-center gap-2.5 group select-none">
             
-            {/* INLINE SVG LOGO */}
+            INLINE SVG LOGO
             <div className="w-8 h-8 flex items-center justify-center transition-transform duration-300 group-hover:scale-105">
               <svg 
                 xmlns="http://www.w3.org/2000/svg" 
@@ -974,7 +975,8 @@ export default function PremiumHeroHeader() {
             >
               Doxtell
             </span>
-          </Link>
+          </Link> */}
+          <BrandLogo/>
 
           {isAuthenticated ? (
             <div className="flex items-center gap-1">
@@ -982,7 +984,7 @@ export default function PremiumHeroHeader() {
                 <Link to="/notification">
                   <HeaderIcon icon={Bell} badge light={!isScrolled} />
                 </Link>
-                <Link to="/cart-dashboard">
+                <Link to="/cart">
                   <HeaderIcon icon={ShoppingCart} badge light={!isScrolled} />
                 </Link>
               </div>

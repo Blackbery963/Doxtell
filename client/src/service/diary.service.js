@@ -72,6 +72,7 @@ export const getUserDiaries = async ( req, res) => {
 
         const res = await fetch (`${BASE_URL}/api/diary/get-diary`, {
         method: "GET",
+        
         headers: {Authorization: `Bearer ${token}`}
     })
 
